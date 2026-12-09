@@ -1,5 +1,5 @@
 import { db } from "./db.js";
-import { ai, LOCK } from "./ai.js";
+import { ai, LOCK, AI_ENABLED } from "./ai.js";
 import { produce, pickMime, extFor } from "./producer.js";
 
 const app = document.getElementById("app");
@@ -26,7 +26,8 @@ async function route() {
   cleanup?.();
   cleanup = null;
   for (const k of Object.keys(actions)) delete actions[k];
-  if (!localStorage.getItem("hs_pass")) return lockView();
+  if (AI_ENABLED && !localStorage.getItem("hs_pass")) return lockView();
+  if (!AI_ENABLED) await seedDemo();
   const [, view, id] = location.hash.split("/");
   try {
     if (view === "p") await projectView(id);
@@ -45,6 +46,24 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-act]");
   if (el && actions[el.dataset.act]) actions[el.dataset.act](el, e);
 });
+
+// ---------- demo content (builds without AI) ----------
+let seeded = false;
+async function seedDemo(force) {
+  if (seeded && !force) return;
+  const { demoRecords, DEMO_VERSION } = await import("./demo-data.js");
+  if (force || prefs.get("demo", 0) !== DEMO_VERSION) {
+    const { projects, items } = demoRecords();
+    for (const p of projects) if (force || !(await db.get("projects", p.id))) await db.put("projects", p);
+    for (const it of items) {
+      const old = await db.get("items", it.id);
+      if (!old) await db.put("items", it);
+      else if (force) await db.put("items", { ...it, status: old.status === "scripted" || old.status === "idea" ? "scripted" : old.status });
+    }
+    prefs.set("demo", DEMO_VERSION);
+  }
+  seeded = true;
+}
 
 // ---------- lock ----------
 function lockView() {
@@ -88,23 +107,26 @@ async function homeView() {
   const items = await db.all("items");
   app.innerHTML = `
   <div class="page">
-    <header class="top"><h1>Hyp Shoot</h1><button class="link" data-act="lock">Lock</button></header>
-    <section class="card">
+    <header class="top"><h1>Hyp Shoot</h1>${AI_ENABLED ? `<button class="link" data-act="lock">Lock</button>` : `<em>Demo</em>`}</header>
+    ${AI_ENABLED ? "" : `<p class="muted">Pick a content plan, open a video, and tap Start recording. Your script scrolls over the camera while you film.</p>`}
+    <section class="card" ${AI_ENABLED ? "" : "hidden"}>
       <h2>What do you want to create?</h2>
       <textarea id="prompt" rows="4" placeholder="Describe your brand or the company you're creating for, and how many videos you want.">${esc(prefs.get("draft", ""))}</textarea>
       <div class="chips">${EXAMPLES.map((x, i) => `<button class="chip" data-act="example" data-i="${i}">${esc(x.length > 48 ? x.slice(0, 46) + "…" : x)}</button>`).join("")}</div>
       <button class="btn primary" data-act="create" ${creating ? "disabled" : ""}>${creating ? "Planning your content…" : "Create content plan"}</button>
     </section>
-    <h2 class="sect">Your projects</h2>
+    <h2 class="sect">${AI_ENABLED ? "Your projects" : "Content plans"}</h2>
     ${projects.length ? projects.map((p) => {
       const mine = items.filter((i) => i.projectId === p.id);
       const done = mine.filter((i) => i.status === "finished").length;
       return `<a class="row" href="#/p/${p.id}"><div><strong>${esc(p.name)}</strong><span class="muted">${mine.length} videos · ${done} finished</span></div><span class="chev">›</span></a>`;
     }).join("") : `<p class="muted">Nothing yet. Describe what you want above and your scripts will appear here.</p>`}
+    ${AI_ENABLED ? "" : `<button class="link" data-act="resetdemo">Restore the demo content</button>`}
   </div>`;
   const ta = document.getElementById("prompt");
   ta.oninput = () => prefs.set("draft", ta.value);
   actions.example = (el) => { ta.value = EXAMPLES[el.dataset.i]; prefs.set("draft", ta.value); ta.focus(); };
+  actions.resetdemo = async () => { await seedDemo(true); toast("Demo content restored"); homeView(); };
   actions.lock = () => { localStorage.removeItem("hs_pass"); route(); };
   actions.create = async () => {
     const prompt = ta.value.trim();
@@ -235,7 +257,7 @@ async function itemView(id) {
     <p class="hook">“${esc(item.hook)}”</p>
     <p class="muted">${esc(item.concept)}</p>
     ${busy ? `<div class="banner"><span class="spin"></span> Writing this script…</div>` : ""}
-    ${!s && !busy ? `<button class="btn primary" data-act="write">Write the script</button>` : ""}
+    ${!s && !busy && AI_ENABLED ? `<button class="btn primary" data-act="write">Write the script</button>` : ""}
     ${s ? `
       ${video ? `<section class="card"><h2>Finished video</h2><video id="final" controls playsinline></video>
         <div class="two"><button class="btn primary" data-act="share">Save / share</button><a class="btn" href="#/make/${id}">Remake</a></div></section>` : ""}
@@ -253,7 +275,7 @@ async function itemView(id) {
           <a class="link" href="#/rec/${id}/${i}">${has(i) ? "Retake this scene" : "Record this scene"}</a>
         </section>`).join("")}
       <section class="card"><h2>Caption</h2><p id="cap">${esc(s.caption)}</p><p class="muted">${s.hashtags.map((h) => "#" + esc(String(h).replace(/^#/, ""))).join(" ")}</p><button class="btn" data-act="copycap">Copy caption</button></section>
-      <section class="card"><h2>Rewrite with AI</h2><input id="tweak" placeholder="Optional: funnier, shorter, mention the sale…"><button class="btn" data-act="write" ${busy ? "disabled" : ""}>Rewrite script</button></section>
+      <section class="card" ${AI_ENABLED ? "" : "hidden"}><h2>Rewrite with AI</h2><input id="tweak" placeholder="Optional: funnier, shorter, mention the sale…"><button class="btn" data-act="write" ${busy ? "disabled" : ""}>Rewrite script</button></section>
     ` : ""}
     <button class="link danger" data-act="delitem">Delete this video</button>
   </div>`;
