@@ -356,6 +356,32 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translate(-50%,20px);background:var(--text);color:var(--bg);font:600 14.5px/1.2 var(--body);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100% - 36px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #dock.hide{display:none}
+.ready{display:flex;flex-direction:column;gap:8px}
+.ready .lbl{margin-top:2px}
+.ready button{text-align:left;background:var(--raised);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.ready b{font:600 16px/1.25 var(--display);letter-spacing:-.01em}
+.ready small{color:var(--muted);font-size:13.5px;line-height:1.35}
+.hooks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:h}
+.hooks li{counter-increment:h;display:flex;gap:10px;font:600 15.5px/1.35 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.hooks li::before{content:counter(h,upper-alpha);flex:none;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.32);display:grid;place-items:center;font:700 12px/1 var(--body);margin-top:1px}
+.proof{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.proof-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted)}
+.proof-list{display:flex;flex-direction:column;gap:8px}
+.pitem{display:flex;align-items:center;gap:12px}
+.pthumb{width:52px;height:52px;border-radius:14px;flex:none;background:var(--raised) center/cover no-repeat;display:grid;place-items:center;border:1.5px dashed rgba(255,255,255,.22)}
+.pthumb.has{border:0}
+.pthumb svg{width:20px;height:20px}
+.pitem span{font-size:14.5px;overflow-wrap:anywhere}
+.ed{margin-left:6px;width:32px;height:32px;border-radius:50%;background:var(--raised);display:grid;place-items:center;flex:none}
+.ed svg{width:15px;height:15px}
+.secs+.ed{margin-left:6px}
+.vers{display:flex;flex-direction:column;gap:10px}
+.ver{display:flex;align-items:center;gap:12px}
+.ver>div{flex:1;min-width:0}
+.ver b{font-size:14.5px;font-weight:600;display:block;margin-bottom:2px}
+.ver p{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.finish h3{font:600 14px/1 var(--body);color:var(--muted);margin-top:6px}
+.cut li.pr .take{border:1.5px dashed rgba(255,255,255,.22)}
 .keyrow{display:flex;gap:8px}
 .keyrow input{flex:1;min-width:0}
 #shVideo{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
@@ -493,6 +519,7 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
   <p class="err" id="plErr" role="alert"></p>
   <div class="busy hide" id="plBusy" role="status"><span class="spin" aria-hidden="true"></span><span id="plBusyT">Planning…</span></div>
   <button class="btn primary wide" type="submit" id="plGo">Plan it with Claude</button>
+  <div class="ready hide" id="plReady"></div>
   <button class="btn ghost wide" type="button" id="plLog">Make a log-only channel instead</button>
 </form></dialog>
 
@@ -540,6 +567,14 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
   </div>
 </div></dialog>
 
+<!-- Edit the words of a shot -->
+<dialog id="dlgEdit"><form class="sheet" id="formEdit">
+  <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2 id="edTitle">Edit the words</h2><button type="button" class="iconbtn" data-close aria-label="Cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="field"><label class="lbl" for="edLines">What you say</label><textarea id="edLines" rows="6"></textarea></div>
+  <p class="small" id="edNote"></p>
+  <button class="btn primary wide" type="submit">Save</button>
+</form></dialog>
+<input type="file" id="pickProof" accept="image/*,video/*" class="hide">
 <div class="toast" id="toast" role="status"></div>
 
 <!-- Settings -->
@@ -624,7 +659,7 @@ const store = {
   delPrefix(name, pre) { return this.db ? this.tx(name, 'readwrite', s => { s.delete(IDBKeyRange.bound(pre, pre + '\uffff')); }) : Promise.resolve(void [...this.mem[name].keys()].filter(k => String(k).startsWith(pre)).forEach(k => this.mem[name].delete(k))); }
 };
 
-const state = { channels: [], entries: [], calMonth: null, activeId: null, takes: [], scripts: new Map(), tab: {}, apiKey: '' };
+const state = { channels: [], entries: [], calMonth: null, activeId: null, takes: [], scripts: new Map(), tab: {}, apiKey: '', proof: [] };
 const chById = id => state.channels.find(c => c.id === id);
 const entriesOf = id => state.entries.filter(e => e.channelId === id);
 // A kept take from the guided recorder counts as logging that day too.
@@ -1237,8 +1272,13 @@ function normPlan(o, prompt) {
   if (!o || !Array.isArray(o.videos) || !o.videos.length) throw new Error("Claude's reply didn't include a list of videos.");
   const themes = (o.themes || []).filter(t => t && t.name).slice(0, 6).map(t => ({ name: String(t.name), about: String(t.about || '') }));
   const base = uid();
-  const videos = o.videos.filter(v => v && v.title).map((v, i) => ({ id: `${base}v${i}`, n: i + 1, title: String(v.title), hook: String(v.hook || ''), format: String(v.format || 'talking head'), seconds: clampInt(v.seconds, 5, 180, 30), theme: String(v.theme || ''), day: Math.max(0, parseInt(v.day, 10) || 0) }));
-  return { name: String(o.name || '').slice(0, 40), objective: String(o.objective || ''), plan: { prompt, audience: String(o.audience || ''), tone: String(o.tone || ''), pace: String(o.pace || ''), themes, videos, createdAt: Date.now() } };
+  const videos = o.videos.filter(v => v && v.title).map((v, i) => {
+    const out = { id: `${base}v${i}`, n: i + 1, title: String(v.title), hook: String(v.hook || ''), format: String(v.format || 'talking head'), seconds: clampInt(v.seconds, 5, 180, 30), theme: String(v.theme || ''), day: Math.max(0, parseInt(v.day, 10) || 0) };
+    if (Array.isArray(v.hooks) && v.hooks.length > 1) out.hooks = v.hooks.map(String).filter(Boolean).slice(0, 9);
+    return out;
+  });
+  const proofLibrary = (Array.isArray(o.proofLibrary) ? o.proofLibrary : []).filter(x => x && x.key).map(x => ({ key: String(x.key), label: String(x.label || x.key) }));
+  return { name: String(o.name || '').slice(0, 40), objective: String(o.objective || ''), plan: { prompt, audience: String(o.audience || ''), tone: String(o.tone || ''), pace: String(o.pace || ''), themes, videos, proofLibrary, createdAt: Date.now() } };
 }
 function normScript(o) {
   if (!o || !Array.isArray(o.groups)) throw new Error("Claude's reply didn't include a shot list.");
@@ -1247,10 +1287,11 @@ function normScript(o) {
     k++;
     return { id: 's' + k, order: clampInt(s.order, 1, 99, k), camera: s.camera === 'back' ? 'back' : 'front', frame: FRAMES[s.frame] ? s.frame : 'chest',
       framing: String(s.framing || ''), seconds: clampInt(s.seconds, 1, 120, 5), lines: String(s.lines || '').trim(), direction: String(s.direction || ''), tip: String(s.tip || ''),
-      checks: (Array.isArray(s.checks) ? s.checks : []).map(String).filter(Boolean).slice(0, 4), edit: String(s.edit || ''), group: String(g.name || '') };
+      checks: (Array.isArray(s.checks) ? s.checks : []).map(String).filter(Boolean).slice(0, 4), edit: String(s.edit || ''), group: String(g.name || ''),
+      hook: clampInt(s.hook, 0, 9, 0), role: String(s.role || '') };
   }) }));
   if (!k) throw new Error("Claude's reply didn't include any shots.");
-  return { groups, caption: String(o.caption || '') };
+  return { groups, caption: String(o.caption || ''), proof: (Array.isArray(o.proof) ? o.proof : []).map(String) };
 }
 const planPrompt = (text, c) => c
   ? `Channel: ${c.name}${c.objective ? '\nObjective: ' + c.objective : ''}\n\nWhat the person asked for:\n${text}`
@@ -1282,7 +1323,7 @@ function openPlan(c) {
   $('#plEx').innerHTML = PLAN_EXAMPLES.map(x => `<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('');
   $('#plNoKey').classList.toggle('hide', !!state.apiKey);
   setPlanBusy(false); $('#plErr').textContent = '';
-  $('#dlgPlan').showModal();
+  $('#dlgPlan').showModal(); showReady();
 }
 function setPlanBusy(on, text) {
   planBusy = on;
@@ -1299,6 +1340,46 @@ async function deletePlanData(c) {
     if (state.scripts.has(v.id)) { state.scripts.delete(v.id); try { await store.del('meta', 'script:' + v.id); } catch (e) {} }
   }
 }
+async function applyPlan(r, scripts, readyMade) {
+  let c = planFor;
+  if (!c) {
+    const used = state.channels.map(x => x.color);
+    c = { id: uid(), createdAt: Date.now(), name: r.name || 'New channel', objective: r.objective, color: COLORS.find(x => !used.includes(x)) || COLORS[state.channels.length % COLORS.length] };
+    state.channels.push(c);
+  } else await deletePlanData(c);
+  c.plan = r.plan; if (!c.objective || readyMade) c.objective = r.objective;
+  await store.put('channels', c.id, c);
+  if (scripts) for (let i = 0; i < c.plan.videos.length; i++) {
+    const sc = scripts[i]; if (!sc) continue;
+    const vid = c.plan.videos[i].id; sc.videoId = vid; sc.createdAt = Date.now();
+    await store.put('meta', 'script:' + vid, sc); state.scripts.set(vid, sc);
+  }
+  state.tab[c.id] = 'content'; state.activeId = c.id;
+  setPlanBusy(false); $('#dlgPlan').close();
+  if (location.hash === '#c-' + c.id) route(); else location.hash = '#c-' + c.id;
+  toast(`Planned ${c.plan.videos.length} videos`);
+}
+let readyList = null;
+async function showReady() {
+  const box = $('#plReady');
+  try {
+    if (!readyList) { const res = await fetch('plans/index.json', { cache: 'no-cache' }); if (!res.ok) throw 0; readyList = await res.json(); }
+    if (!readyList.length) throw 0;
+    box.innerHTML = '<span class="lbl">Or load a ready-made plan</span>' + readyList.map(x => `<button type="button" data-ready="${esc(x.file)}"><b>${esc(x.title)}</b><small>${esc(x.about || '')}</small></button>`).join('');
+    box.classList.remove('hide');
+  } catch (e) { box.classList.add('hide'); }
+}
+$('#plReady').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-ready]'); if (!b || planBusy) return;
+  $('#plErr').textContent = ''; setPlanBusy(true, 'Loading the plan…');
+  try {
+    const res = await fetch(b.dataset.ready, { cache: 'no-cache' }); if (!res.ok) throw new Error('missing');
+    const o = await res.json();
+    const r = normPlan(o, 'Ready-made: ' + (o.name || 'plan'));
+    const scripts = o.videos.filter(v => v && v.title).map(v => { try { return v.script ? normScript(v.script) : null; } catch (e) { return null; } });
+    await applyPlan(r, scripts, true);
+  } catch (e) { setPlanBusy(false); $('#plErr').textContent = "Couldn't load that plan. Check your connection and try again."; }
+});
 $('#formPlan').addEventListener('submit', async ev => {
   ev.preventDefault();
   const text = $('#plPrompt').value.trim();
@@ -1311,18 +1392,7 @@ $('#formPlan').addEventListener('submit', async ev => {
     const r = await askClaude({ system: PLAN_SYS, prompt: planPrompt(text, planFor), tool: PLAN_TOOL, maxTokens: 32000, signal: planAbort.signal,
       normalize: o => normPlan(o, text),
       onProgress: j => { const n = (j.match(/"hook"/g) || []).length; setPlanBusy(true, n ? `Planning… ${n} video${n > 1 ? 's' : ''} so far` : 'Planning the audience, tone and themes…'); } });
-    let c = planFor;
-    if (!c) {
-      const used = state.channels.map(x => x.color);
-      c = { id: uid(), createdAt: Date.now(), name: r.name || 'New channel', objective: r.objective, color: COLORS.find(x => !used.includes(x)) || COLORS[state.channels.length % COLORS.length] };
-      state.channels.push(c);
-    } else await deletePlanData(c);
-    c.plan = r.plan; if (!c.objective) c.objective = r.objective;
-    await store.put('channels', c.id, c);
-    state.tab[c.id] = 'content'; state.activeId = c.id; planAbort = null;
-    setPlanBusy(false); $('#dlgPlan').close();
-    if (location.hash === '#c-' + c.id) route(); else location.hash = '#c-' + c.id;
-    toast(`Planned ${c.plan.videos.length} videos`);
+    planAbort = null; await applyPlan(r);
   } catch (e) {
     setPlanBusy(false); planAbort = null;
     if (e.name !== 'AbortError') $('#plErr').textContent = e.message;
@@ -1372,13 +1442,14 @@ async function dropTake(t) {
 function contentHtml(c) {
   const p = c.plan, vs = p.videos.map(v => ({ v, st: videoStatus(v) }));
   const filmed = vs.filter(x => x.st.done).length;
-  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
-  const byDay = vs.some(x => x.v.day);
+  const perDay = {}; vs.forEach(x => { if (x.v.day) perDay[x.v.day] = (perDay[x.v.day] || 0) + 1; });
+  const byDay = Object.values(perDay).some(n => n > 1), dayNums = !byDay && Object.keys(perDay).length > 0;
+  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${dayNums && v.day ? v.day : v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${v.hooks ? v.hooks.length + ' hooks · ' : ''}${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
   let list = '';
   if (byDay) {
     const days = new Map(); vs.forEach(x => { const d = x.v.day || 0; if (!days.has(d)) days.set(d, []); days.get(d).push(x); });
     list = [...days.entries()].sort((a, b) => a[0] - b[0]).map(([d, xs]) => `<section class="vday"><h3><span>${d ? 'Day ' + d : 'Unscheduled'}</span><span>${xs.filter(x => x.st.done).length}/${xs.length} filmed</span></h3><div class="vlist">${xs.map(row).join('')}</div></section>`).join('');
-  } else list = `<div class="vlist">${vs.map(row).join('')}</div>`;
+  } else list = `${dayNums ? '<div class="vday"><h3><span>Day by day</span><span>' + vs.filter(x => x.st.done).length + '/' + vs.length + ' filmed</span></h3></div>' : ''}<div class="vlist">${vs.map(row).join('')}</div>`;
   return `
     <section class="plan">
       <div class="plan-top"><span class="lbl">Content plan</span><span>${filmed} of ${vs.length} filmed</span></div>
@@ -1409,7 +1480,7 @@ function renderVideo(c, v) {
     const groups = s.groups.map(g => `<section class="sgroup"><h3><span>${esc(g.name)}</span><span>${g.shots.length} shot${g.shots.length > 1 ? 's' : ''}</span></h3>${g.shots.map(sh => {
       const i = idx++, t = takeFor(v.id, sh.id);
       return `<article class="shotc${t ? ' kept' : ''}">
-        <div class="shot-h"><span class="sn">${i + 1}</span><span class="badge">${sh.camera === 'back' ? 'Back camera' : 'Front camera'}</span><span class="badge">${FRAMES[sh.frame]}</span><span class="secs">${sh.seconds}s</span></div>
+        <div class="shot-h"><span class="sn">${sh.hook ? String.fromCharCode(64 + sh.hook) : i + 1}</span>${sh.hook ? `<span class="badge">Hook ${String.fromCharCode(64 + sh.hook)}</span>` : ''}<span class="badge">${sh.camera === 'back' ? 'Back camera' : 'Front camera'}</span>${sh.hook ? '' : `<span class="badge">${FRAMES[sh.frame]}</span>`}<span class="secs">${sh.seconds}s</span><button type="button" class="ed" data-editshot="${sh.id}" aria-label="Edit the words of shot ${i + 1}">${I.edit}</button></div>
         ${sh.lines ? `<p class="lines">“${esc(sh.lines)}”</p>` : `<p class="lines silent">No talking. Stops on its own after ${sh.seconds}s.</p>`}
         <p class="dir"><b>${esc(sh.direction)}</b>${sh.framing ? ' · ' + esc(sh.framing) : ''}</p>
         ${sh.tip ? `<p class="tip">${esc(sh.tip)}</p>` : ''}
@@ -1418,13 +1489,15 @@ function renderVideo(c, v) {
       </article>`;
     }).join('')}</section>`).join('');
     const ordered = shots.slice().sort((a, b) => a.order - b.order);
-    const finish = st.done ? `<section class="finish" id="finish">
+    const variants = shots.filter(x => x.hook).sort((a, b) => a.hook - b.hook);
+    const finish = st.done && variants.length ? versionsHtml(c, v, s, shots, variants) : st.done ? `<section class="finish" id="finish">
       <h2>Ready to edit</h2><p class="small">Every clip in edit order, with notes.</p>
       <ol class="cut">${ordered.map((sh, i) => { const t = takeFor(v.id, sh.id); return `<li><button type="button" class="take" data-take="${t.id}" style="${t.thumb ? `background-image:url(${t.thumb})` : ''}" aria-label="Play clip ${i + 1}">${I.play}</button><div><b>${i + 1}. ${fmtDur(t.duration) || '0:01'} · ${sh.camera === 'back' ? 'Back' : 'Front'} · ${esc(sh.group)}</b><p>${esc(sh.edit || sh.direction)}</p></div></li>`; }).join('')}</ol>
       <div class="two"><button class="btn primary" type="button" data-act="shareall">Share all clips</button><button class="btn" type="button" data-act="copynotes">Copy edit notes</button></div>
     </section>` : '';
     body = `${finish}
-      <div class="sprog"><span>${st.kept} of ${st.total} shots kept</span><span>${shots.reduce((n, x) => n + x.seconds, 0)}s total</span></div>
+      ${proofHtml(c, s)}
+      <div class="sprog"><span>${st.kept} of ${st.total} shots kept</span><span>${variants.length ? `${variants.length} videos, about ${v.seconds}s each` : shots.reduce((n, x) => n + x.seconds, 0) + 's total'}</span></div>
       ${groups}
       ${s.caption ? `<section class="capt"><span class="lbl">Caption</span><p>${esc(s.caption)}</p><button class="btn small" type="button" data-act="copycap">Copy caption</button></section>` : ''}
       <button class="btn ghost danger wide" type="button" data-act="rewrite">Rewrite the shot list</button>`;
@@ -1435,13 +1508,80 @@ function renderVideo(c, v) {
     <section class="hero vhero">
       <div class="hero-top"><span class="vs ${st.cls}">${st.label}</span><span class="streak">Video <b>${v.n}</b> of ${c.plan.videos.length}${v.day ? ` · Day ${v.day}` : ''}</span></div>
       <h1>${esc(v.title)}</h1>
-      ${v.hook ? `<p class="hook">“${esc(v.hook)}”</p>` : ''}
-      <div class="tags"><span>${esc(v.format)}</span><span>${v.seconds}s</span>${v.theme ? `<span>${esc(v.theme)}</span>` : ''}</div>
+      ${v.hooks ? `<ol class="hooks">${v.hooks.map(h => `<li>“${esc(h)}”</li>`).join('')}</ol>` : v.hook ? `<p class="hook">“${esc(v.hook)}”</p>` : ''}
+      <div class="tags">${v.hooks ? `<span>${v.hooks.length} hooks = ${v.hooks.length} videos</span>` : ''}<span>${esc(v.format)}</span><span>${v.seconds}s</span>${v.theme ? `<span>${esc(v.theme)}</span>` : ''}</div>
     </section>
     <p class="err" id="vErr" role="alert"></p>
     ${body}`;
   setShootDock(v, s);
 }
+
+/* --- hook versions and the proof library --- */
+const ABC = k => String.fromCharCode(64 + k);
+const proofOf = (cid, key) => state.proof.find(x => x.channelId === cid && x.key === key);
+function proofItems(c, s) {
+  const lib = (c.plan && c.plan.proofLibrary) || [];
+  return (s.proof || []).map(k => lib.find(x => x.key === k) || { key: k, label: k });
+}
+function proofHtml(c, s) {
+  const items = proofItems(c, s); if (!items.length) return '';
+  const have = items.filter(it => proofOf(c.id, it.key)).length;
+  return `<section class="proof"><div class="proof-h"><span class="lbl">Proof to drop in</span><span>${have} of ${items.length} added</span></div>
+    <p class="small">Add each one once and every day reuses it. Blur client names and faces before you add anything.</p>
+    <div class="proof-list">${items.map(it => { const p = proofOf(c.id, it.key); return `<div class="pitem"><button type="button" class="pthumb${p ? ' has' : ''}" data-proof="${esc(it.key)}" style="${p && p.thumb ? `background-image:url(${p.thumb})` : ''}" aria-label="${p ? 'Replace' : 'Add'}: ${esc(it.label)}">${p ? '' : I.plus}</button><span>${esc(it.label)}</span></div>`; }).join('')}</div></section>`;
+}
+// One version per hook: that hook, then the shared shots in edit order, with proof after the intro.
+function versionSeq(c, s, k) {
+  const shots = shotsOf(s), rest = shots.filter(x => !x.hook).sort((a, b) => a.order - b.order), out = [];
+  const hook = shots.find(x => x.hook === k); if (hook) out.push({ shot: hook });
+  rest.forEach(x => { out.push({ shot: x }); if (x.role === 'intro') proofItems(c, s).forEach(it => { const p = proofOf(c.id, it.key); if (p) out.push({ proof: p, label: it.label }); }); });
+  return out;
+}
+function versionsHtml(c, v, s, shots, variants) {
+  const rest = shots.filter(x => !x.hook).sort((a, b) => a.order - b.order), items = proofItems(c, s);
+  const thumb = (t, label) => `<button type="button" class="take" data-take="${t.id}" style="${t.thumb ? `background-image:url(${t.thumb})` : ''}" aria-label="Play ${label}">${I.play}</button>`;
+  return `<section class="finish" id="finish">
+    <h2>${variants.length} videos ready to edit</h2><p class="small">Each version is one hook, then the same intro, proof and body.</p>
+    <div class="vers">${variants.map(x => { const t = takeFor(v.id, x.id); return `<div class="ver">${thumb(t, 'hook ' + ABC(x.hook))}<div><b>Version ${ABC(x.hook)}</b><p>“${esc(x.lines)}”</p></div><button class="btn small" type="button" data-act="sharever" data-ver="${x.hook}">Share</button></div>`; }).join('')}</div>
+    <h3>After the hook, in every version</h3>
+    <ol class="cut">${rest.map((x, i) => { const t = takeFor(v.id, x.id); return `<li>${thumb(t, 'shot ' + (i + 2))}<div><b>${i + 2}. ${fmtDur(t.duration) || '0:01'} · ${esc(x.role || x.group)}</b><p>${esc(x.edit || x.direction)}</p></div></li>${x.role === 'intro' && items.length ? `<li class="pr"><span class="take" style="${(proofOf(c.id, items[0].key) || {}).thumb ? `background-image:url(${proofOf(c.id, items[0].key).thumb})` : ''}"></span><div><b>Proof over the intro</b><p>${items.map(it => esc(it.label) + (proofOf(c.id, it.key) ? '' : ' (not added yet)')).join(' · ')}</p></div></li>` : ''}`; }).join('')}</ol>
+    <div class="two"><button class="btn primary" type="button" data-act="shareall">Share all clips</button><button class="btn" type="button" data-act="copynotes">Copy edit notes</button></div>
+  </section>`;
+}
+let proofTarget = null;
+$('#pickProof').addEventListener('change', async () => {
+  const f = $('#pickProof').files[0], tgt = proofTarget; proofTarget = null;
+  if (!f || !tgt) return;
+  const photo = isImg(f), type = f.type || (photo ? 'image/jpeg' : 'video/mp4');
+  try {
+    const thumb = photo ? await probeImage(f) : (await probe(f)).thumb, id = uid(); let n = 0;
+    for (let off = 0; off < f.size; off += CHUNK, n++) await store.put('videos', partKey(id, 0) + String(n).padStart(5, '0'), await f.slice(off, off + CHUNK).arrayBuffer());
+    const rec = { id, channelId: tgt.cid, key: tgt.key, kind: photo ? 'photo' : 'video', type, size: f.size, thumb, name: f.name || '', parts: [{ type, size: f.size, chunks: n, kind: 'idb' }] };
+    const old = proofOf(tgt.cid, tgt.key);
+    await store.put('meta', `proof:${tgt.cid}:${tgt.key}`, rec);
+    if (old) { state.proof = state.proof.filter(x => x !== old); await removeVideo(old.id, 1); }
+    state.proof.push(rec); toast('Proof added'); route();
+  } catch (e) { const el = $('#vErr'); if (el) el.textContent = "Couldn't save that file. " + (e && e.name === 'QuotaExceededError' ? 'This phone is out of space.' : 'Try again.'); }
+});
+let editTarget = null;
+function openEdit(vid, shotId) {
+  const s = state.scripts.get(vid), shot = shotsOf(s).find(x => x.id === shotId); if (!shot) return;
+  editTarget = { vid, shot };
+  $('#edTitle').textContent = shot.hook ? `Edit hook ${ABC(shot.hook)}` : 'Edit the words';
+  $('#edLines').value = shot.lines;
+  $('#edNote').textContent = shot.role === 'intro' ? 'This intro is the same every day. Editing it here changes this day only.' : 'Leave it empty for a silent shot.';
+  $('#dlgEdit').showModal();
+}
+$('#formEdit').addEventListener('submit', async ev => {
+  ev.preventDefault(); if (!editTarget) return;
+  const { vid, shot } = editTarget, f = findVideo(vid), lines = $('#edLines').value.replace(/\s+/g, ' ').trim();
+  shot.lines = lines;
+  if (lines) shot.seconds = Math.max(shot.seconds > 0 && !shot.lines ? 3 : 3, Math.ceil(lines.split(' ').length / 2.6) + 1);
+  if (f && shot.hook && f.v.hooks) { f.v.hooks[shot.hook - 1] = lines; if (shot.hook === 1) f.v.hook = lines; await store.put('channels', f.c.id, f.c).catch(() => {}); }
+  else if (f && shot.order === 1 && !f.v.hooks) { f.v.hook = lines; await store.put('channels', f.c.id, f.c).catch(() => {}); }
+  await store.put('meta', 'script:' + vid, state.scripts.get(vid)).catch(() => {});
+  editTarget = null; $('#dlgEdit').close(); route(); toast('Saved');
+});
 
 /* --- the dock on studio pages --- */
 let dockShoot = null;
@@ -1465,8 +1605,23 @@ function setNextDock(c) {
 }
 
 /* --- sharing the finished clips --- */
-async function takeFiles(v, s) {
-  const files = [], ordered = shotsOf(s).slice().sort((a, b) => a.order - b.order);
+async function takeFiles(v, s, ver) {
+  const f = findVideo(v.id), c = f && f.c, shots = shotsOf(s), files = [], base = slugify(v.title);
+  const extOf = (type, name) => (name && name.includes('.')) ? name.split('.').pop() : type.includes('webm') ? 'webm' : type.includes('quicktime') ? 'mov' : type.includes('png') ? 'png' : type.startsWith('image/') ? 'jpg' : 'mp4';
+  const add = async (rec, name) => { const blob = await partBlob(rec, 0), type = rec.type || blob.type || 'video/mp4'; files.push(new File([blob], `${name}.${extOf(type, rec.name)}`, { type })); };
+  if (shots.some(x => x.hook)) {
+    if (ver) {
+      const seq = versionSeq(c, s, ver);
+      for (let i = 0; i < seq.length; i++) { const it = seq[i]; if (it.proof) await add(it.proof, `${ABC(ver)}-${pad(i + 1)}-proof-${slugify(it.label)}`); else { const t = takeFor(v.id, it.shot.id); if (t) await add(t, `${ABC(ver)}-${pad(i + 1)}-${base}`); } }
+    } else {
+      for (const x of shots.filter(x => x.hook).sort((a, b) => a.hook - b.hook)) { const t = takeFor(v.id, x.id); if (t) await add(t, `hook-${ABC(x.hook)}-${base}`); }
+      const rest = shots.filter(x => !x.hook).sort((a, b) => a.order - b.order);
+      for (let i = 0; i < rest.length; i++) { const t = takeFor(v.id, rest[i].id); if (t) await add(t, `body-${pad(i + 1)}-${rest[i].role || 'shot'}`); }
+      for (const it of proofItems(c, s)) { const p = proofOf(c.id, it.key); if (p) await add(p, `proof-${slugify(it.label)}`); }
+    }
+    return files;
+  }
+  const ordered = shots.slice().sort((a, b) => a.order - b.order);
   for (let i = 0; i < ordered.length; i++) {
     const t = takeFor(v.id, ordered[i].id); if (!t) continue;
     const blob = await partBlob(t, 0), type = t.type || blob.type || 'video/mp4';
@@ -1475,6 +1630,13 @@ async function takeFiles(v, s) {
   return files;
 }
 function editNotes(v, s) {
+  const shots = shotsOf(s);
+  if (shots.some(x => x.hook)) {
+    const f = findVideo(v.id), rest = shots.filter(x => !x.hook).sort((a, b) => a.order - b.order), items = proofItems(f.c, s);
+    return `${v.title}\n\nHooks (one video each):\n` + shots.filter(x => x.hook).sort((a, b) => a.hook - b.hook).map(x => `${ABC(x.hook)}. "${x.lines}"\n   ${x.edit}`).join('\n') +
+      `\n\nThen, in every version:\n` + rest.map((x, i) => `${i + 2}. ${x.role || x.group}: "${x.lines}"\n   ${x.edit}` + (x.role === 'intro' && items.length ? `\n   Proof over this line: ${items.map(it => it.label).join('; ')}` : '')).join('\n') +
+      (s.caption ? `\n\nCaption: ${s.caption}` : '');
+  }
   const ordered = shotsOf(s).slice().sort((a, b) => a.order - b.order);
   return `${v.title}\n\n` + ordered.map((sh, i) => { const t = takeFor(v.id, sh.id); return `${i + 1}. ${fmtDur(t && t.duration) || sh.seconds + 's'}, ${sh.camera} camera, ${sh.group}\n   ${sh.edit || sh.direction}${sh.lines ? `\n   Says: "${sh.lines}"` : ''}`; }).join('\n') + (s.caption ? `\n\nCaption: ${s.caption}` : '');
 }
@@ -1512,7 +1674,7 @@ function shUI() {
   d.dataset.phase = ph;
   $('#shBar').innerHTML = sh.shots.map((x, j) => `<button type="button" data-seg="${j}" class="${takeFor(sh.v.id, x.id) ? 'kept' : ''}${j === sh.i ? ' cur' : ''}" aria-label="Shot ${j + 1}${takeFor(sh.v.id, x.id) ? ', kept' : ''}"></button>`).join('');
   $('#shTitle').textContent = `Shot ${sh.i + 1} of ${sh.shots.length}`;
-  $('#shSub').textContent = `${shot.group} · ${shot.camera === 'back' ? 'Back' : 'Front'} camera`;
+  $('#shSub').textContent = shot.hook ? `Hook ${ABC(shot.hook)} of ${sh.shots.filter(x => x.hook).length} · ${shot.camera === 'back' ? 'Back' : 'Front'} camera` : `${shot.group} · ${shot.camera === 'back' ? 'Back' : 'Front'} camera`;
   $('#shFrame').className = 'sh-frame f-' + shot.frame;
   $('#shFrameL').textContent = FRAMES[shot.frame];
   $('#shDir').innerHTML = `<b>${esc(shot.direction)}</b>${shot.tip ? `<span>${esc(shot.tip)}</span>` : ''}`;
@@ -1651,7 +1813,7 @@ $('#chDelete').addEventListener('click', async ev => {
   const b = ev.currentTarget, n = entriesOf(editing.id).length;
   if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = n ? `Tap again to delete it and its ${n} video${n > 1 ? 's' : ''}` : 'Tap again to delete'; return; }
   const id = editing.id;
-  try { await deletePlanData(editing); for (const e of entriesOf(id)) { await store.del('entries', e.id); await removeVideo(e.id, e.parts ? e.parts.length : 1); } await store.del('channels', id); } catch (e) {}
+  try { for (const p of state.proof.filter(x => x.channelId === id)) { await store.del('meta', `proof:${id}:${p.key}`); await removeVideo(p.id, 1); } state.proof = state.proof.filter(x => x.channelId !== id); await deletePlanData(editing); for (const e of entriesOf(id)) { await store.del('entries', e.id); await removeVideo(e.id, e.parts ? e.parts.length : 1); } await store.del('channels', id); } catch (e) {}
   state.entries = state.entries.filter(e => e.channelId !== id); state.channels = state.channels.filter(c => c.id !== id);
   $('#dlgChannel').close(); location.hash = '#home'; route();
 });
@@ -1685,12 +1847,14 @@ $('#setKeySave').addEventListener('click', async () => {
 
 /* ---------- events ---------- */
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('[data-play],[data-close],[data-jump],[data-act],[data-shoot],[data-take],[data-tab],#btnAdd,#btnEdit,#btnSettings,#calPrev,#calNext,#dockRec,#dockUp,.slide[data-ch]');
+  const t = ev.target.closest('[data-play],[data-close],[data-jump],[data-act],[data-shoot],[data-take],[data-tab],[data-proof],[data-editshot],#btnAdd,#btnEdit,#btnSettings,#calPrev,#calNext,#dockRec,#dockUp,.slide[data-ch]');
   if (!t) return;
   if (t.id === 'dockRec' && dockShoot) { if (dockShoot.vid) return openShoot(dockShoot.vid, dockShoot.at); if (dockShoot.next) location.hash = '#v-' + dockShoot.next; return; }
   if (t.id === 'dockRec') return dockChannel ? (canRecord() ? openRecorder(dockChannel) : startPick(dockChannel, true)) : openPlan(null);
   if (t.dataset.tab) { const c = chById(location.hash.slice(3)); if (c) { state.tab[c.id] = t.dataset.tab; route(); } return; }
   if (t.dataset.shoot != null && t.dataset.shoot !== '') return openShoot(location.hash.slice(3), +t.dataset.shoot);
+  if (t.dataset.proof) { const vf = findVideo(location.hash.slice(3)); if (vf) { proofTarget = { cid: vf.c.id, key: t.dataset.proof }; const i = $('#pickProof'); i.value = ''; i.click(); } return; }
+  if (t.dataset.editshot) return openEdit(location.hash.slice(3), t.dataset.editshot);
   if (t.dataset.take) { const tk = state.takes.find(x => x.id === t.dataset.take); if (tk) openPlay(null, tk); return; }
   if (t.dataset.act) {
     const a = t.dataset.act, vf = location.hash.startsWith('#v-') ? findVideo(location.hash.slice(3)) : null;
@@ -1700,11 +1864,11 @@ document.addEventListener('click', ev => {
     const s = vf && state.scripts.get(vf.v.id);
     if (a === 'copycap' && s) return copyText(s.caption, 'Caption copied');
     if (a === 'copynotes' && s) return copyText(editNotes(vf.v, s), 'Edit notes copied');
-    if (a === 'shareall' && s) {
+    if ((a === 'shareall' || a === 'sharever') && s) {
       t.disabled = true;
       (async () => {
         try {
-          const files = await takeFiles(vf.v, s);
+          const files = await takeFiles(vf.v, s, a === 'sharever' ? +t.dataset.ver : 0);
           if (!(navigator.canShare && navigator.canShare({ files }))) throw new Error('noshare');
           await navigator.share({ files, title: vf.v.title });
         } catch (e) { if (e.name !== 'AbortError') $('#vErr').textContent = e.message === 'noshare' ? "This browser can't share files. Open Dailies from your Home Screen icon and try again." : "Couldn't share the clips. Try again."; }
@@ -1744,6 +1908,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !d
     state.channels = (await store.all('channels')).sort((a, b) => a.createdAt - b.createdAt);
     state.entries = await store.all('entries');
     state.takes = (await store.getPrefix('meta', 'take:')) || [];
+    state.proof = (await store.getPrefix('meta', 'proof:')) || [];
     ((await store.getPrefix('meta', 'script:')) || []).forEach(x => state.scripts.set(x.videoId, x));
     state.apiKey = (await store.get('meta', 'apiKey')) || '';
     if (!state.channels.length && !(await store.get('meta', 'seeded'))) {
