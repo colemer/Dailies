@@ -260,6 +260,161 @@ dialog.rec{max-width:none;width:100%;height:100%;max-height:100%;margin:0;border
 .rec.photo #recGo i{background:#fff}
 .rec-side{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 12px/1 var(--body);color:#fff;min-width:76px}
 .rec-side svg{width:26px;height:26px;padding:13px;box-sizing:content-box;border-radius:50%;background:rgba(0,0,0,.45)}
+
+/* studio: tabs, plan, video list */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.tabs button{height:42px;border-radius:999px;font:600 15px/1 var(--body);color:var(--muted)}
+.tabs button.on{background:var(--text);color:var(--bg)}
+.plan-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:var(--r);background:var(--surface);border:1px solid color-mix(in srgb,var(--ch) 45%,transparent)}
+.plan-cta .spark{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--ch) 22%,transparent);color:var(--ch)}
+.plan-cta .spark svg{width:22px;height:22px}
+.plan-cta b{display:block;font:600 17px/1.2 var(--display);letter-spacing:-.01em}
+.plan-cta small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.plan-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted)}
+.pbar{height:6px;border-radius:3px;background:var(--raised);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ch);border-radius:3px}
+.plan dl{margin:0;display:flex;flex-direction:column;gap:8px}
+.plan dl div{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:15px}
+.plan dt{color:var(--muted)}
+.plan dd{margin:0;overflow-wrap:anywhere}
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.themes span{background:var(--raised);border-radius:14px;padding:8px 11px;font-size:13.5px;max-width:100%}
+.themes b{font-weight:600;display:block}
+.themes small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+.vdays{display:flex;flex-direction:column;gap:20px}
+.vday h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font:600 14px/1 var(--body);color:var(--muted)}
+.vday h3 span:first-child{color:var(--text);font:700 20px/1 var(--display);letter-spacing:-.02em}
+.vlist{display:flex;flex-direction:column;gap:8px}
+.vrow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.vn{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--raised);font:700 13px/1 var(--body);font-variant-numeric:tabular-nums}
+.vt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.vt b{font-weight:600;font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
+.vt span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.vs{flex:none;font:600 12px/1 var(--body);padding:7px 9px;border-radius:999px;background:var(--raised);color:var(--muted);white-space:nowrap}
+.vs.ready{color:var(--text)}
+.vs.mid{background:rgba(255,181,71,.14);color:var(--todo)}
+.vs.done{background:rgba(61,220,151,.14);color:var(--ok)}
+.vs.wr{color:var(--text)}
+
+/* video page */
+.navt{font:600 15px/1.2 var(--body);color:var(--muted);text-align:center;flex:1;min-width:0;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconsp{width:44px;flex:none}
+.vhero .hook{font:600 18px/1.35 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:600 12.5px/1 var(--body);padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.28)}
+.vhero .vs{background:rgba(0,0,0,.32)}
+.empty .btn{margin-top:14px}
+.empty>span{display:block}
+.empty.wr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.spin{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--raised);border-top-color:var(--text);display:inline-block;flex:none}
+@media (prefers-reduced-motion:no-preference){.spin{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.sprog{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:-8px}
+.sgroup{display:flex;flex-direction:column;gap:8px}
+.sgroup h3{display:flex;justify-content:space-between;align-items:baseline;font:600 14px/1 var(--body);color:var(--muted);margin-bottom:2px}
+.sgroup h3 span:first-child{color:var(--text);font:700 19px/1.1 var(--display);letter-spacing:-.02em}
+.shotc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.shotc.kept{border-color:rgba(61,220,151,.35)}
+.shot-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font:700 12.5px/1 var(--body)}
+.shotc.kept .sn{background:var(--ok)}
+.badge{font:600 12px/1 var(--body);padding:6px 9px;border-radius:999px;background:var(--raised);color:var(--muted)}
+.secs{margin-left:auto;font:600 13px/1 var(--body);font-variant-numeric:tabular-nums}
+.lines{font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}
+.lines.silent{color:var(--muted);font-size:14.5px;font-style:italic}
+.dir{font-size:14.5px;color:var(--muted);overflow-wrap:anywhere}
+.dir b{color:var(--text);font-weight:600}
+.tip{font-size:13.5px;color:var(--muted);padding-left:10px;border-left:2px solid var(--ch);overflow-wrap:anywhere}
+.shot-f{display:flex;align-items:center;gap:10px;margin-top:2px}
+.shot-f .btn{margin-left:auto}
+.btn.small{height:40px;padding:0 16px;font-size:14px}
+.take{width:46px;height:58px;border-radius:12px;background:var(--raised) center/cover no-repeat;display:grid;place-items:center;flex:none}
+.take svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.kept-l{display:inline-flex;align-items:center;gap:5px;font:600 13px/1 var(--body);color:var(--ok)}
+.kept-l svg{width:14px;height:14px}
+.finish{background:var(--surface);border:1px solid rgba(61,220,151,.35);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.finish h2{font:700 22px/1.1 var(--display);letter-spacing:-.025em}
+.cut{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cut li{display:flex;gap:12px;align-items:flex-start}
+.cut li div{min-width:0}
+.cut b{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.cut p{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.capt{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.capt p{font-size:15px;overflow-wrap:anywhere}
+
+/* plan sheet and Claude-by-hand sheet */
+.ta-wrap{position:relative}
+.ta-wrap textarea{padding-right:56px}
+.mic{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:var(--raised);display:grid;place-items:center}
+.mic svg{width:20px;height:20px}
+.mic.on{background:var(--rec);color:#fff}
+.ex{display:flex;flex-direction:column;gap:8px;margin-top:-4px}
+.ex button{text-align:left;font-size:14px;color:var(--muted);background:var(--bg);border:1px dashed rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
+.busy{display:flex;align-items:center;gap:12px;font-size:15px;padding:4px 2px}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;width:100%;height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translate(-50%,20px);background:var(--text);color:var(--bg);font:600 14.5px/1.2 var(--body);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100% - 36px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#dock.hide{display:none}
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1;min-width:0}
+#shVideo{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
+#shVideo.mirror{transform:scaleX(-1)}
+
+/* guided recorder */
+.shoot .sh-top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 18px;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.5) 70%,transparent);display:flex;flex-direction:column;gap:10px;z-index:2}
+.sh-bar{display:flex;gap:4px}
+.sh-bar button{flex:1;height:14px;padding:5px 0;background:none;position:relative}
+.sh-bar button::after{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:2px;background:rgba(255,255,255,.28)}
+.sh-bar button.kept::after{background:var(--ok)}
+.sh-bar button.cur::after{background:#fff}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sh-row .iconbtn{background:rgba(0,0,0,.45);border:0}
+.sh-info{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
+.sh-info b{font:700 16px/1 var(--display)}
+.sh-info span{font-size:13px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sh-prompter{max-height:28vh;overflow:hidden;font:700 25px/1.32 var(--display);letter-spacing:-.015em;color:rgba(255,255,255,.42);text-align:center;padding:0 6px;scroll-behavior:smooth}
+.sh-prompter span{transition:color .15s}
+.sh-prompter span.lit{color:#fff}
+.sh-prompter span.now{color:rgba(255,255,255,.75);text-decoration:underline;text-decoration-color:var(--rec);text-underline-offset:5px;text-decoration-thickness:3px}
+.sh-prompter em{font:500 16px/1.4 var(--body);font-style:normal;color:rgba(255,255,255,.8)}
+.shoot[data-phase="idle"] .sh-prompter{color:rgba(255,255,255,.85)}
+.sh-frame{position:absolute;border:2.5px dashed rgba(255,255,255,.7);border-radius:28px;pointer-events:none;z-index:1;transition:all .3s ease}
+.sh-frame span{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font:600 12px/1 var(--body);color:rgba(255,255,255,.8);background:rgba(0,0,0,.45);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.sh-frame.f-face{left:22%;right:22%;top:30%;bottom:34%;border-radius:50%}
+.sh-frame.f-chest{left:14%;right:14%;top:28%;bottom:24%;border-radius:46% 46% 24px 24px}
+.sh-frame.f-waist{left:9%;right:9%;top:26%;bottom:20%}
+.sh-frame.f-wide{left:5%;right:5%;top:24%;bottom:18%}
+.sh-frame.f-product{left:22%;right:22%;top:38%;bottom:30%}
+.sh-frame.f-hands{left:16%;right:16%;top:40%;bottom:26%}
+.sh-frame.f-screen{left:18%;right:18%;top:32%;bottom:26%;border-radius:18px}
+.shoot[data-phase="rec"] .sh-frame{opacity:.35}
+.sh-count{position:absolute;inset:0;display:grid;place-items:center;font:700 140px/1 var(--display);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5);pointer-events:none;z-index:3}
+.sh-count:empty{display:none}
+.sh-dir{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 136px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;z-index:2}
+.sh-dir b{font:600 16px/1.3 var(--body);background:rgba(0,0,0,.55);padding:8px 13px;border-radius:14px}
+.sh-dir span{font-size:13.5px;color:rgba(255,255,255,.85);background:rgba(0,0,0,.4);padding:5px 10px;border-radius:12px}
+.shoot[data-phase="rec"] .sh-dir span{display:none}
+.sh-bottom{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;padding:36px 18px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(transparent,rgba(0,0,0,.72));z-index:2}
+.sh-time{font:600 15px/1 var(--body);font-variant-numeric:tabular-nums;background:rgba(0,0,0,.5);padding:8px 11px;border-radius:999px}
+.sh-sp{width:10px}
+#shGo{width:92px;height:92px;position:relative;display:grid;place-items:center}
+#shGo svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#shGo circle{fill:none;stroke-width:6}
+#shGo .trk{stroke:rgba(255,255,255,.85)}
+#shGo .ring{stroke:var(--rec);stroke-dasharray:289.03;stroke-dashoffset:289.03;stroke-linecap:round}
+#shGo .ring.over{stroke:var(--todo)}
+#shGo i{width:66px;height:66px;border-radius:50%;background:var(--rec);transition:all .2s ease}
+.shoot[data-phase="rec"] #shGo i{width:32px;height:32px;border-radius:9px}
+.shoot[data-phase="count"] #shGo i{width:32px;height:32px;border-radius:50%;background:#fff}
+.shoot[data-phase="rec"] #shFlip,.shoot[data-phase="count"] #shFlip{opacity:.3;pointer-events:none}
+.sh-review{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;z-index:5}
+.sh-review video{flex:1;min-height:0;width:100%;max-height:none;border-radius:0;object-fit:contain;padding-top:env(safe-area-inset-top)}
+.sh-panel{background:var(--surface);border-radius:28px 28px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:12px}
+.sh-panel h3{font:700 19px/1.1 var(--display);letter-spacing:-.02em}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.checks label{display:flex;align-items:center;gap:12px;font-size:15px;padding:8px 0;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--ok);flex:none}
 </style>
 </head>
 <body>
@@ -303,6 +458,7 @@ dialog.rec{max-width:none;width:100%;height:100%;max-height:100%;margin:0;border
   <div class="field"><label class="lbl" for="chObj">Objective</label><textarea id="chObj" maxlength="200" placeholder="Get Grokbot to $10,000 a month"></textarea></div>
   <div class="field"><span class="lbl">Color</span><div class="swatches" id="chColors"></div></div>
   <button class="btn primary wide" type="submit" id="chSave">Create channel</button>
+  <button class="btn ghost wide hide" type="button" id="chPlan">Plan content with Claude</button>
   <button class="btn danger ghost wide hide" type="button" id="chDelete">Delete channel</button>
 </form></dialog>
 
@@ -323,10 +479,74 @@ dialog.rec{max-width:none;width:100%;height:100%;max-height:100%;margin:0;border
   </div>
 </div></dialog>
 
+<!-- Plan a channel with Claude -->
+<dialog id="dlgPlan"><form class="sheet" id="formPlan">
+  <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2 id="plTitle">New channel</h2><button type="button" class="iconbtn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="small">Say what you're trying to grow. Claude plans who it's for, the tone, the themes and every video.</p>
+  <div class="field"><label class="lbl" for="plPrompt">What are you trying to grow?</label>
+    <div class="ta-wrap"><textarea id="plPrompt" rows="4" placeholder="Grow my med spa marketing brand, a month of content, 2 a day"></textarea>
+    <button type="button" class="mic hide" id="plMic" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
+  </div>
+  <div class="ex" id="plEx"></div>
+  <p class="note hide" id="plWarn">This replaces the current plan and deletes its shot lists and kept takes.</p>
+  <p class="small hide" id="plNoKey">No Claude API key is set, so Dailies will hand you a request to paste into the Claude app. Add a key in Settings to skip that.</p>
+  <p class="err" id="plErr" role="alert"></p>
+  <div class="busy hide" id="plBusy" role="status"><span class="spin" aria-hidden="true"></span><span id="plBusyT">Planning…</span></div>
+  <button class="btn primary wide" type="submit" id="plGo">Plan it with Claude</button>
+  <button class="btn ghost wide" type="button" id="plLog">Make a log-only channel instead</button>
+</form></dialog>
+
+<!-- Ask Claude through the Claude app (no API key) -->
+<dialog id="dlgManual"><div class="sheet">
+  <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2>Ask Claude</h2><button type="button" class="iconbtn" data-close aria-label="Cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ol class="steps"><li>Copy the request.</li><li>Paste it into a new chat in the Claude app and send it.</li><li>Copy Claude's whole reply and paste it below.</li></ol>
+  <button class="btn wide" id="manCopy" type="button">Copy request</button>
+  <textarea id="manReq" class="req hide" readonly aria-label="Request for Claude"></textarea>
+  <div class="field"><label class="lbl" for="manReply">Claude's reply</label><textarea id="manReply" rows="5" placeholder="Paste the reply here"></textarea></div>
+  <button class="btn ghost wide" id="manPaste" type="button">Paste from clipboard</button>
+  <p class="err" id="manErr" role="alert"></p>
+  <button class="btn primary wide" id="manUse" type="button">Use this reply</button>
+</div></dialog>
+
+<!-- Guided recorder -->
+<dialog id="dlgShoot" class="rec shoot" data-phase="idle"><div class="rec-wrap">
+  <video id="shVideo" playsinline muted autoplay></video>
+  <div class="sh-frame" id="shFrame" aria-hidden="true"><span id="shFrameL"></span></div>
+  <div class="sh-top">
+    <div class="sh-bar" id="shBar" role="group" aria-label="Shots"></div>
+    <div class="sh-row">
+      <button type="button" class="iconbtn" id="shClose" aria-label="Close camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sh-info"><b id="shTitle"></b><span id="shSub"></span></div>
+      <button type="button" class="iconbtn" id="shFlip" aria-label="Flip camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0 1 14.5-3.5L20 7M20 3v4h-4M20 15a8 8 0 0 1-14.5 3.5L4 17M4 21v-4h4"/></svg></button>
+    </div>
+    <div class="sh-prompter" id="shPrompter" aria-live="off"></div>
+  </div>
+  <div class="sh-count" id="shCount" aria-live="assertive"></div>
+  <p class="rec-msg" id="shMsg" role="alert"></p>
+  <div class="sh-dir" id="shDir"></div>
+  <div class="sh-bottom">
+    <span class="sh-time" id="shTime">0:00</span>
+    <button type="button" id="shGo" aria-label="Start the countdown"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="46"/><circle id="shRing" class="ring" cx="50" cy="50" r="46"/></svg><i></i></button>
+    <span class="sh-sp"></span>
+  </div>
+  <div class="sh-review hide" id="shReview">
+    <video id="shPlay" playsinline loop controls></video>
+    <div class="sh-panel">
+      <h3 id="shRvT">Check the take</h3>
+      <ul class="checks" id="shChecks"></ul>
+      <p class="err" id="shRvErr" role="alert"></p>
+      <div class="two"><button class="btn" type="button" id="shRetake">Retake</button><button class="btn primary" type="button" id="shKeep">Keep</button></div>
+    </div>
+  </div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
 <!-- Settings -->
 <dialog id="dlgSettings"><div class="sheet">
   <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2>Storage and setup</h2><button type="button" class="iconbtn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="rows" id="setRows"></div>
+  <div class="field"><label class="lbl" for="setKey">Claude API key (optional)</label><div class="keyrow"><input id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…"><button class="btn" type="button" id="setKeySave">Save</button></div><p class="small" id="setKeyNote"></p></div>
   <p class="small"><b>Your videos and photos live on this phone only.</b> Nothing is uploaded anywhere. Removing Dailies from your Home Screen or clearing website data deletes them, so use Save a copy on any clip you can't lose.</p>
   <p class="small"><b>How long can a video be?</b> Recording in Dailies stops itself at 10:00 and makes small files. Uploads from your camera roll have no time limit; they only need to fit in the space shown above.</p>
   <p class="small" id="setInstall"><b>Put it on your Home Screen:</b> in Safari tap Share, then Add to Home Screen. Open Dailies from that icon from then on, so your videos stay in one place.</p>
@@ -404,13 +624,15 @@ const store = {
   delPrefix(name, pre) { return this.db ? this.tx(name, 'readwrite', s => { s.delete(IDBKeyRange.bound(pre, pre + '\uffff')); }) : Promise.resolve(void [...this.mem[name].keys()].filter(k => String(k).startsWith(pre)).forEach(k => this.mem[name].delete(k))); }
 };
 
-const state = { channels: [], entries: [], calMonth: null, activeId: null };
+const state = { channels: [], entries: [], calMonth: null, activeId: null, takes: [], scripts: new Map(), tab: {}, apiKey: '' };
 const chById = id => state.channels.find(c => c.id === id);
 const entriesOf = id => state.entries.filter(e => e.channelId === id);
-const daysOf = id => new Set(entriesOf(id).map(e => e.date));
+// A kept take from the guided recorder counts as logging that day too.
+const activityDates = id => entriesOf(id).map(e => e.date).concat(state.takes.filter(t => t.channelId === id).map(t => t.date));
+const daysOf = id => new Set(activityDates(id));
 // Day 1 is the date of a channel's first video; every calendar day after counts, logged or not.
 function dayNum(channelId, dateKey) {
-  const dates = entriesOf(channelId).map(e => e.date); if (!dates.length) return 0;
+  const dates = activityDates(channelId); if (!dates.length) return 0;
   const first = dates.reduce((a, b) => a < b ? a : b);
   return Math.round((fromKey(dateKey) - fromKey(first)) / 864e5) + 1;
 }
@@ -424,6 +646,7 @@ function streakOf(days) {
 const app = $('#app'), dockRec = $('#dockRec'), dockUp = $('#dockUp');
 let dockChannel = null;
 function setDock(c) {
+  $('#dock').classList.remove('hide'); dockShoot = null;
   dockChannel = c ? c.id : null;
   dockRec.classList.toggle('neutral', !c);
   dockRec.innerHTML = c
@@ -435,8 +658,8 @@ function setDock(c) {
 }
 function route() {
   const h = (location.hash || '#home').slice(1);
-  const ch = h.startsWith('c-') ? chById(h.slice(2)) : null;
-  if (ch) renderChannel(ch); else renderHome();
+  const ch = h.startsWith('c-') ? chById(h.slice(2)) : null, vf = h.startsWith('v-') ? findVideo(h.slice(2)) : null;
+  if (vf) renderVideo(vf.c, vf.v); else if (ch) renderChannel(ch); else renderHome();
   try { const missing = state.channels.filter(c => !daysOf(c.id).has(dkey())).length; if (navigator.setAppBadge) (missing ? navigator.setAppBadge(missing) : navigator.clearAppBadge()).catch(() => {}); } catch (e) {}
 }
 function noticeHtml() {
@@ -470,7 +693,7 @@ function renderHome() {
       <h3>${esc(c.name)}</h3>
       ${c.objective ? `<p class="obj">${esc(c.objective)}</p>` : ''}
       <div class="week" aria-label="Last 7 days">${week}</div>
-      <div class="slide-foot"><span>${n ? `Day ${dayNum(c.id, tk)} · ` : ''}${n} entr${n === 1 ? 'y' : 'ies'}</span><span>Open${I.fwd}</span></div>
+      <div class="slide-foot"><span>${days.size ? `Day ${dayNum(c.id, tk)} · ` : ''}${c.plan ? `${c.plan.videos.filter(v => videoStatus(v).done).length}/${c.plan.videos.length} videos filmed` : `${n} entr${n === 1 ? 'y' : 'ies'}`}</span><span>Open${I.fwd}</span></div>
     </a>`;
   }).join('') + `<button type="button" class="slide add" id="btnAdd"><span class="plus">${I.plus}</span><b>New channel</b><span>Add another thing you're building</span></button>`;
   const dots = [...state.channels, null].map((c, i) => `<button type="button" data-dot="${i}" aria-label="${c ? esc(c.name) : 'New channel'}"><i></i></button>`).join('');
@@ -526,24 +749,29 @@ function renderChannel(c) {
         <span class="thumb" ${e.thumb ? `style="background-image:url(${e.thumb})"` : ''}>${e.kind === 'photo' ? '' : I.play}</span>
         <span class="clip-meta"><span class="t">${fmtTime(e.createdAt)}${e.kind === 'photo' ? ' · Photo' : e.duration ? ' · ' + fmtDur(e.duration) : ''} · ${fmtSize(e.size)}</span><span class="n${e.note ? '' : ' none'}">${e.note ? esc(e.note) : 'No note'}</span></span>
       </button>`).join('')}</div></section>`).join('');
+  const tab = c.plan ? (state.tab[c.id] || 'content') : 'log', allDays = daysOf(c.id);
+  const tabs = c.plan ? `<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="content" class="${tab === 'content' ? 'on' : ''}" aria-selected="${tab === 'content'}">Content</button><button type="button" role="tab" data-tab="log" class="${tab === 'log' ? 'on' : ''}" aria-selected="${tab === 'log'}">Log</button></div>`
+    : `<button type="button" class="plan-cta" data-act="plan"><span class="spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></span><span><b>Plan content with Claude</b><small>A video plan, shot-by-shot scripts and a guided camera</small></span></button>`;
   app.style.setProperty('--ch', c.color);
   app.innerHTML = `
     <div class="navrow"><a class="iconbtn" href="#home" aria-label="Back to home">${I.back}</a><button class="iconbtn" id="btnEdit" aria-label="Edit channel">${I.edit}</button></div>
     <section class="hero">
-      <div class="hero-top">${chip(days.has(tk))}${list.length ? `<span class="streak">Today is <b>Day ${dayNum(c.id, tk)}</b></span>` : ''}</div>
+      <div class="hero-top">${chip(allDays.has(tk))}${allDays.size ? `<span class="streak">Today is <b>Day ${dayNum(c.id, tk)}</b></span>` : ''}</div>
       <h1>${esc(c.name)}</h1>
       ${c.objective ? `<p class="obj">${esc(c.objective)}</p>` : ''}
       <div class="stats">
         <div><strong>${list.length}</strong><span>Entries</span></div>
-        <div><strong>${days.size}</strong><span>Days logged</span></div>
-        <div><strong>${streakOf(days)}</strong><span>Day streak</span></div>
+        <div><strong>${allDays.size}</strong><span>Days logged</span></div>
+        <div><strong>${streakOf(allDays)}</strong><span>Day streak</span></div>
       </div>
     </section>
-    <section class="cal">
+    ${tabs}
+    ${tab === 'content' ? contentHtml(c) : `<section class="cal">
       <div class="cal-head"><button type="button" id="calPrev" aria-label="Previous month">${I.back}</button><h3>${MONTHS[m.getMonth()]} ${m.getFullYear()}</h3><button type="button" id="calNext" aria-label="Next month" ${isThisMonth ? 'disabled' : ''}>${I.fwd}</button></div>
       <div class="cal-grid">${cells}</div>
     </section>
-    ${list.length ? `<div class="days">${daysHtml}</div>` : `<div class="empty"><b>Nothing here yet</b>Tap Camera below to take a video or photo, or upload from your camera roll.</div>`}`;
+    ${list.length ? `<div class="days">${daysHtml}</div>` : `<div class="empty"><b>Nothing here yet</b>Tap Camera below to take a video or photo, or upload from your camera roll.</div>`}`}`;
+  if (tab === 'content') setNextDock(c);
 }
 
 /* ---------- picking and saving videos ---------- */
@@ -807,8 +1035,8 @@ async function loadPart(i, autoplay) {
   v.classList.toggle('hide', photo); im.classList.toggle('hide', !photo);
   if (photo) im.src = p.url; else { v.src = p.url; if (autoplay) v.play().catch(() => {}); }
 }
-async function openPlay(id) {
-  const e = state.entries.find(x => x.id === id); if (!e) return;
+async function openPlay(id, takeRec) {
+  const e = takeRec || state.entries.find(x => x.id === id); if (!e) return;
   const c = chById(e.channelId), err = $('#playErr'); err.textContent = '';
   const n = e.parts ? e.parts.length : 1;
   $('#playTitle').textContent = `Day ${dayNum(e.channelId, e.date)} · ${fmtDay(fromKey(e.date))}`;
@@ -816,6 +1044,8 @@ async function openPlay(id) {
   $('#playNote').value = e.note || '';
   const del = $('#playDelete'); del.textContent = e.kind === 'photo' ? 'Delete photo' : 'Delete clip'; del.dataset.armed = '';
   $('#playImg').alt = `Photo from ${fmtDay(fromKey(e.date))}`;
+  $('#playNote').closest('.field').classList.toggle('hide', !!takeRec); del.classList.toggle('hide', !!takeRec);
+  if (takeRec) { const f = findVideo(e.videoId); $('#playTitle').textContent = f ? `Kept take · ${f.v.title}` : 'Kept take'; }
   playing = { entry: e, part: 0, blobs: [] };
   $('#dlgPlay').showModal();
   try { await loadPart(0, false); } catch (x) { err.textContent = "This file isn't on this device anymore."; }
@@ -857,6 +1087,542 @@ $('#playShare').addEventListener('click', async () => {
   } catch (x) { if (x && x.name === 'AbortError') return; err.textContent = "Saving a copy didn't work here. Open Dailies from your Home Screen and try again."; }
 });
 
+/* ---------- content studio: plans, shot lists and the guided recorder ---------- */
+const AI_MODEL = 'claude-sonnet-5-5';
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); };
+const clampInt = (v, lo, hi, d) => { v = parseInt(v, 10); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'clip';
+const takeKey = (vid, sid) => `take:${vid}:${sid}`;
+const takeFor = (vid, sid) => state.takes.find(t => t.videoId === vid && t.shotId === sid);
+function findVideo(vid) { for (const c of state.channels) { const v = c.plan && c.plan.videos.find(x => x.id === vid); if (v) return { c, v }; } return null; }
+const shotsOf = s => s ? s.groups.flatMap(g => g.shots) : [];
+const FRAMES = { face: 'Face close-up', chest: 'Head and shoulders', waist: 'Waist up', wide: 'Full body / wide', product: 'Product close-up', hands: 'Hands close-up', screen: 'Screen' };
+function videoStatus(v) {
+  const s = state.scripts.get(v.id);
+  if (writingScripts.has(v.id)) return { cls: 'wr', label: 'Writing…', kept: 0, total: 0, done: false };
+  if (!s) return { cls: 'new', label: 'Not scripted', kept: 0, total: 0, done: false };
+  const shots = shotsOf(s), kept = shots.filter(x => takeFor(v.id, x.id)).length;
+  if (kept && kept === shots.length) return { cls: 'done', label: 'Filmed', kept, total: shots.length, done: true };
+  return { cls: kept ? 'mid' : 'ready', label: kept ? `${kept} of ${shots.length} shots` : 'Ready to film', kept, total: shots.length, done: false };
+}
+
+/* --- asking Claude: straight to the API with a key, or through the Claude app by copy and paste --- */
+const PLAN_TOOL = {
+  name: 'save_channel_plan',
+  description: 'Save the content plan for this channel.',
+  input_schema: { type: 'object', properties: {
+    name: { type: 'string', description: 'Short channel name, 1 to 3 words' },
+    objective: { type: 'string', description: 'One line: what this channel is trying to achieve' },
+    audience: { type: 'string', description: 'Who the videos are for, one sentence' },
+    tone: { type: 'string', description: 'How the videos should feel, under 12 words' },
+    pace: { type: 'string', description: 'The posting pace if one was given, e.g. "2 videos a day for 30 days"; empty string if none' },
+    themes: { type: 'array', description: '3 to 5 content themes', items: { type: 'object', properties: { name: { type: 'string' }, about: { type: 'string' } }, required: ['name', 'about'] } },
+    videos: { type: 'array', description: 'Every video in the plan, in posting order', items: { type: 'object', properties: {
+      title: { type: 'string', description: 'Under 8 words' },
+      hook: { type: 'string', description: 'The exact first sentence said on camera, under 16 words' },
+      format: { type: 'string', description: 'talking head, tutorial, POV, day in the life, vlog, before and after, product demo, unboxing, testimonial, storytime, list, behind the scenes, Q&A, reaction, or voiceover with b-roll' },
+      seconds: { type: 'integer', description: 'Target length in seconds, 10 to 90' },
+      theme: { type: 'string', description: 'Which theme it belongs to' },
+      day: { type: 'integer', description: 'Day number when a pace was given, otherwise 0' }
+    }, required: ['title', 'hook', 'format', 'seconds', 'theme', 'day'] } }
+  }, required: ['name', 'objective', 'audience', 'tone', 'pace', 'themes', 'videos'] }
+};
+const PLAN_SYS = `You are a content strategist who plans short vertical videos (TikTok, Reels, Shorts) that one person films on their own phone.
+Plan exactly as many videos as the person asks for. If they give a time span and a pace, plan that many (for example a month at 2 a day is 60). If they give no number, plan 14.
+Pick 3 to 5 themes and spread the videos across them. Vary the formats. Never repeat an idea.
+Hooks are the exact first words said on camera: specific, curious, under 16 words. No clickbait that the video can't pay off.
+Lengths are mostly 15 to 45 seconds; tutorials and storytimes can run to 90.
+If a pace is given, number the days so each day holds that many videos. Otherwise set every day to 0.
+For UGC made for a brand, write it as authentic first-person customer content. Don't invent prices, statistics, medical outcomes or other specific claims; keep claims general or framed as personal experience.`;
+const SCRIPT_TOOL = {
+  name: 'save_shot_list',
+  description: 'Save the shot list for one video.',
+  input_schema: { type: 'object', properties: {
+    groups: { type: 'array', description: 'Shots grouped by when and where they get filmed, in the order to film them', items: { type: 'object', properties: {
+      name: { type: 'string', description: 'Where or when, e.g. "At home", "At the clinic", "Two weeks later"' },
+      shots: { type: 'array', items: { type: 'object', properties: {
+        order: { type: 'integer', description: 'Position of this shot in the finished edit, starting at 1' },
+        camera: { type: 'string', enum: ['front', 'back'] },
+        frame: { type: 'string', enum: ['face', 'chest', 'waist', 'wide', 'product', 'hands', 'screen'] },
+        framing: { type: 'string', description: 'How to frame and where to put the phone, under 14 words' },
+        seconds: { type: 'integer', description: 'How long the shot runs' },
+        lines: { type: 'string', description: 'Exact words to say on camera. Empty string for a silent shot (b-roll).' },
+        direction: { type: 'string', description: 'What to do, under 10 words' },
+        tip: { type: 'string', description: 'One delivery tip, under 14 words' },
+        checks: { type: 'array', items: { type: 'string' }, description: '2 or 3 short things to check when watching the take back' },
+        edit: { type: 'string', description: 'Editing note for this clip: trims, cuts, text on screen' }
+      }, required: ['order', 'camera', 'frame', 'framing', 'seconds', 'lines', 'direction', 'tip', 'checks', 'edit'] } }
+    }, required: ['name', 'shots'] } },
+    caption: { type: 'string', description: 'Post caption with 3 to 5 hashtags' }
+  }, required: ['groups', 'caption'] }
+};
+const SCRIPT_SYS = `You write shot lists for short vertical videos that one person films alone on a phone, usually propped up or handheld.
+Break the video into 3 to 10 shots whose lengths add up to roughly the target length. The first shot delivers the hook word for word.
+Lines are natural spoken sentences at about 2.5 words per second, so a shot's seconds must fit its lines. Silent shots (b-roll) have empty lines and run 2 to 6 seconds.
+Use the front camera when the person talks to camera, the back camera for products, places, other people and b-roll.
+Group shots that are filmed at the same time and place; groups are in filming order, and each shot's "order" is its place in the final edit.
+Directions are short commands. Checks are concrete things to look for on playback (framing, light, audio, a fumbled word).
+Don't invent prices, statistics or medical outcomes.`;
+
+function friendlyApiError(status, msg) {
+  msg = String(msg || '');
+  if (status === 401) return "That API key wasn't accepted. Check it in Settings.";
+  if (/credit|balance|billing/i.test(msg)) return 'Your Anthropic account is out of credit. Add credit at console.anthropic.com, or remove the key in Settings to use the Claude app instead.';
+  if (status === 429) return 'Too many requests right now. Wait a minute and try again.';
+  if (status === 529 || /overloaded/i.test(msg)) return 'Claude is busy right now. Try again in a minute.';
+  if (status === 404 && /model/i.test(msg)) return `The model ${AI_MODEL} isn't available on this key.`;
+  return `Claude returned an error${status ? ' (' + status + ')' : ''}: ${msg.slice(0, 160)}`;
+}
+function parseReply(t) {
+  t = String(t || '').trim();
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b < a) throw new Error("That doesn't look like Claude's reply. Copy the whole reply and paste it again.");
+  try { return JSON.parse(t.slice(a, b + 1)); }
+  catch (e) { throw new Error("The reply was cut off or isn't complete. Ask Claude to send the full JSON again, then paste it."); }
+}
+async function askClaude({ system, prompt, tool, maxTokens, onProgress, normalize, signal }) {
+  if (!state.apiKey) {
+    const text = `${system}\n\n${prompt}\n\nReply with only one JSON object and no other text. It must match this JSON schema:\n${JSON.stringify(tool.input_schema)}`;
+    return manualAsk(text, normalize);
+  }
+  let res;
+  try {
+    res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal,
+      headers: { 'x-api-key': state.apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: AI_MODEL, max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }], tools: [tool], tool_choice: { type: 'tool', name: tool.name }, stream: true })
+    });
+  } catch (e) { if (e.name === 'AbortError') throw e; throw new Error("Couldn't reach Claude. Check your connection and try again."); }
+  if (!res.ok) { let msg = ''; try { const j = await res.json(); msg = j.error && j.error.message; } catch (e) {} throw new Error(friendlyApiError(res.status, msg)); }
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = '', json = '', stop = '';
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+      if (!line.startsWith('data:')) continue;
+      let d; try { d = JSON.parse(line.slice(5)); } catch (e) { continue; }
+      if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'input_json_delta') { json += d.delta.partial_json; if (onProgress) onProgress(json); }
+      else if (d.type === 'message_delta' && d.delta && d.delta.stop_reason) stop = d.delta.stop_reason;
+      else if (d.type === 'error') throw new Error(friendlyApiError(0, d.error && d.error.message));
+    }
+  }
+  if (stop === 'max_tokens') throw new Error('That was too long for one go. Ask for fewer videos and try again.');
+  let out; try { out = JSON.parse(json); } catch (e) { throw new Error("Claude's answer came back incomplete. Try again."); }
+  return normalize(out);
+}
+let manual = null;
+function manualAsk(text, normalize) {
+  return new Promise((resolve, reject) => {
+    manual = { resolve, reject, normalize, text };
+    $('#manReq').value = text; $('#manReq').classList.add('hide');
+    $('#manReply').value = ''; $('#manErr').textContent = ''; $('#manCopy').textContent = 'Copy request';
+    $('#dlgManual').showModal();
+  });
+}
+$('#manCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(manual.text); $('#manCopy').textContent = 'Copied. Now paste it into Claude'; }
+  catch (e) { const r = $('#manReq'); r.classList.remove('hide'); r.focus(); r.select(); $('#manCopy').textContent = 'Select the text below and copy it'; }
+});
+$('#manPaste').addEventListener('click', async () => { try { $('#manReply').value = await navigator.clipboard.readText(); } catch (e) { $('#manReply').focus(); } });
+$('#manUse').addEventListener('click', () => {
+  try { const out = manual.normalize(parseReply($('#manReply').value)); const m = manual; manual = null; $('#dlgManual').close(); m.resolve(out); }
+  catch (e) { $('#manErr').textContent = e.message; }
+});
+$('#dlgManual').addEventListener('close', () => { if (manual) { const m = manual; manual = null; const e = new Error('cancelled'); e.name = 'AbortError'; m.reject(e); } });
+
+function normPlan(o, prompt) {
+  if (!o || !Array.isArray(o.videos) || !o.videos.length) throw new Error("Claude's reply didn't include a list of videos.");
+  const themes = (o.themes || []).filter(t => t && t.name).slice(0, 6).map(t => ({ name: String(t.name), about: String(t.about || '') }));
+  const base = uid();
+  const videos = o.videos.filter(v => v && v.title).map((v, i) => ({ id: `${base}v${i}`, n: i + 1, title: String(v.title), hook: String(v.hook || ''), format: String(v.format || 'talking head'), seconds: clampInt(v.seconds, 5, 180, 30), theme: String(v.theme || ''), day: Math.max(0, parseInt(v.day, 10) || 0) }));
+  return { name: String(o.name || '').slice(0, 40), objective: String(o.objective || ''), plan: { prompt, audience: String(o.audience || ''), tone: String(o.tone || ''), pace: String(o.pace || ''), themes, videos, createdAt: Date.now() } };
+}
+function normScript(o) {
+  if (!o || !Array.isArray(o.groups)) throw new Error("Claude's reply didn't include a shot list.");
+  let k = 0;
+  const groups = o.groups.filter(g => g && Array.isArray(g.shots) && g.shots.length).map(g => ({ name: String(g.name || 'Shots'), shots: g.shots.map(s => {
+    k++;
+    return { id: 's' + k, order: clampInt(s.order, 1, 99, k), camera: s.camera === 'back' ? 'back' : 'front', frame: FRAMES[s.frame] ? s.frame : 'chest',
+      framing: String(s.framing || ''), seconds: clampInt(s.seconds, 1, 120, 5), lines: String(s.lines || '').trim(), direction: String(s.direction || ''), tip: String(s.tip || ''),
+      checks: (Array.isArray(s.checks) ? s.checks : []).map(String).filter(Boolean).slice(0, 4), edit: String(s.edit || ''), group: String(g.name || '') };
+  }) }));
+  if (!k) throw new Error("Claude's reply didn't include any shots.");
+  return { groups, caption: String(o.caption || '') };
+}
+const planPrompt = (text, c) => c
+  ? `Channel: ${c.name}${c.objective ? '\nObjective: ' + c.objective : ''}\n\nWhat the person asked for:\n${text}`
+  : `What the person asked for:\n${text}`;
+function scriptPrompt(c, v) {
+  const p = c.plan || {};
+  return `Channel: ${c.name}${c.objective ? ' (' + c.objective + ')' : ''}
+Audience: ${p.audience || 'general'}
+Tone: ${p.tone || 'natural'}
+
+Video ${v.n}: ${v.title}
+Format: ${v.format}
+Target length: ${v.seconds} seconds
+Theme: ${v.theme || 'none'}
+Opening line: "${v.hook}"
+
+Write its shot list.`;
+}
+
+/* --- planning a channel --- */
+let planFor = null, planAbort = null, planBusy = false;
+const PLAN_EXAMPLES = ["I'm a UGC creator for Bloom Energy, make me 100 pieces", 'Grow my med spa marketing brand, a month of content, 2 a day'];
+function openPlan(c) {
+  planFor = c || null;
+  $('#plTitle').textContent = c ? `Plan ${c.name}` : 'New channel';
+  $('#plPrompt').value = c ? (c.plan && c.plan.prompt) || c.objective || '' : '';
+  $('#plWarn').classList.toggle('hide', !(c && c.plan));
+  $('#plLog').classList.toggle('hide', !!c);
+  $('#plEx').innerHTML = PLAN_EXAMPLES.map(x => `<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('');
+  $('#plNoKey').classList.toggle('hide', !!state.apiKey);
+  setPlanBusy(false); $('#plErr').textContent = '';
+  $('#dlgPlan').showModal();
+}
+function setPlanBusy(on, text) {
+  planBusy = on;
+  $('#plBusy').classList.toggle('hide', !on); if (text) $('#plBusyT').textContent = text;
+  $('#plGo').disabled = on; $('#plPrompt').readOnly = on;
+}
+$('#plEx').addEventListener('click', ev => { const b = ev.target.closest('[data-ex]'); if (b) { $('#plPrompt').value = b.dataset.ex; $('#plPrompt').focus(); } });
+$('#plLog').addEventListener('click', () => { $('#dlgPlan').close(); openChannel(null); });
+$('#dlgPlan').addEventListener('close', () => { if (planAbort) planAbort.abort(); planAbort = null; stopListening(); });
+async function deletePlanData(c) {
+  if (!c.plan) return;
+  for (const v of c.plan.videos) {
+    for (const t of state.takes.filter(t => t.videoId === v.id)) await dropTake(t);
+    if (state.scripts.has(v.id)) { state.scripts.delete(v.id); try { await store.del('meta', 'script:' + v.id); } catch (e) {} }
+  }
+}
+$('#formPlan').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const text = $('#plPrompt').value.trim();
+  if (!text) { $('#plErr').textContent = 'Say what you want to grow first.'; return; }
+  if (planBusy) return;
+  stopListening(); $('#plErr').textContent = '';
+  setPlanBusy(true, state.apiKey ? 'Planning your channel…' : 'Waiting for Claude’s reply…');
+  planAbort = new AbortController();
+  try {
+    const r = await askClaude({ system: PLAN_SYS, prompt: planPrompt(text, planFor), tool: PLAN_TOOL, maxTokens: 32000, signal: planAbort.signal,
+      normalize: o => normPlan(o, text),
+      onProgress: j => { const n = (j.match(/"hook"/g) || []).length; setPlanBusy(true, n ? `Planning… ${n} video${n > 1 ? 's' : ''} so far` : 'Planning the audience, tone and themes…'); } });
+    let c = planFor;
+    if (!c) {
+      const used = state.channels.map(x => x.color);
+      c = { id: uid(), createdAt: Date.now(), name: r.name || 'New channel', objective: r.objective, color: COLORS.find(x => !used.includes(x)) || COLORS[state.channels.length % COLORS.length] };
+      state.channels.push(c);
+    } else await deletePlanData(c);
+    c.plan = r.plan; if (!c.objective) c.objective = r.objective;
+    await store.put('channels', c.id, c);
+    state.tab[c.id] = 'content'; state.activeId = c.id; planAbort = null;
+    setPlanBusy(false); $('#dlgPlan').close();
+    if (location.hash === '#c-' + c.id) route(); else location.hash = '#c-' + c.id;
+    toast(`Planned ${c.plan.videos.length} videos`);
+  } catch (e) {
+    setPlanBusy(false); planAbort = null;
+    if (e.name !== 'AbortError') $('#plErr').textContent = e.message;
+  }
+});
+
+// Speaking instead of typing, where the browser offers it. The keyboard's own mic works everywhere.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let listening = null;
+function stopListening() { if (listening) { try { listening.stop(); } catch (e) {} listening = null; } $('#plMic').classList.remove('on'); }
+if (SR) $('#plMic').classList.remove('hide');
+$('#plMic').addEventListener('click', () => {
+  if (listening) return stopListening();
+  try {
+    const r = new SR(), ta = $('#plPrompt'), before = ta.value.trim();
+    r.lang = navigator.language || 'en-US'; r.interimResults = true; r.continuous = true;
+    r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = (before ? before + ' ' : '') + t.trim(); };
+    r.onend = () => { listening = null; $('#plMic').classList.remove('on'); };
+    r.onerror = () => stopListening();
+    r.start(); listening = r; $('#plMic').classList.add('on');
+  } catch (e) { stopListening(); $('#plErr').textContent = "Speaking isn't available here. Use the microphone on your keyboard instead."; }
+});
+
+/* --- shot lists --- */
+const writingScripts = new Map(), scriptErrors = new Map(), autoTried = new Set();
+const refreshVideo = vid => { if (location.hash === '#v-' + vid && !$('#dlgShoot').open) route(); };
+async function writeScript(vid) {
+  const f = findVideo(vid); if (!f || writingScripts.has(vid)) return;
+  const ctl = new AbortController();
+  writingScripts.set(vid, ctl); scriptErrors.delete(vid); refreshVideo(vid);
+  try {
+    const s = await askClaude({ system: SCRIPT_SYS, prompt: scriptPrompt(f.c, f.v), tool: SCRIPT_TOOL, maxTokens: 8000, signal: ctl.signal, normalize: normScript,
+      onProgress: j => { const n = (j.match(/"edit"/g) || []).length, el = $('#wrStatus'); if (el) el.textContent = n ? `${n} shot${n > 1 ? 's' : ''} written…` : 'Working out the shots…'; } });
+    for (const t of state.takes.filter(t => t.videoId === vid)) await dropTake(t);
+    s.videoId = vid; s.createdAt = Date.now();
+    await store.put('meta', 'script:' + vid, s); state.scripts.set(vid, s);
+  } catch (e) { if (e.name !== 'AbortError') scriptErrors.set(vid, e.message); }
+  finally { writingScripts.delete(vid); refreshVideo(vid); if (location.hash.startsWith('#c-')) route(); }
+}
+async function dropTake(t) {
+  state.takes = state.takes.filter(x => x !== t);
+  try { await store.del('meta', takeKey(t.videoId, t.shotId)); } catch (e) {}
+  await removeVideo(t.id, 1);
+}
+
+/* --- channel content tab and the video page --- */
+function contentHtml(c) {
+  const p = c.plan, vs = p.videos.map(v => ({ v, st: videoStatus(v) }));
+  const filmed = vs.filter(x => x.st.done).length;
+  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
+  const byDay = vs.some(x => x.v.day);
+  let list = '';
+  if (byDay) {
+    const days = new Map(); vs.forEach(x => { const d = x.v.day || 0; if (!days.has(d)) days.set(d, []); days.get(d).push(x); });
+    list = [...days.entries()].sort((a, b) => a[0] - b[0]).map(([d, xs]) => `<section class="vday"><h3><span>${d ? 'Day ' + d : 'Unscheduled'}</span><span>${xs.filter(x => x.st.done).length}/${xs.length} filmed</span></h3><div class="vlist">${xs.map(row).join('')}</div></section>`).join('');
+  } else list = `<div class="vlist">${vs.map(row).join('')}</div>`;
+  return `
+    <section class="plan">
+      <div class="plan-top"><span class="lbl">Content plan</span><span>${filmed} of ${vs.length} filmed</span></div>
+      <div class="pbar"><i style="width:${vs.length ? Math.round(filmed / vs.length * 100) : 0}%"></i></div>
+      <dl>
+        ${p.audience ? `<div><dt>For</dt><dd>${esc(p.audience)}</dd></div>` : ''}
+        ${p.tone ? `<div><dt>Tone</dt><dd>${esc(p.tone)}</dd></div>` : ''}
+        ${p.pace ? `<div><dt>Pace</dt><dd>${esc(p.pace)}</dd></div>` : ''}
+      </dl>
+      ${p.themes.length ? `<div class="themes">${p.themes.map(t => `<span><b>${esc(t.name)}</b>${t.about ? `<small>${esc(t.about)}</small>` : ''}</span>`).join('')}</div>` : ''}
+    </section>
+    <div class="vdays">${list}</div>`;
+}
+function nextVideo(c) { return c.plan && c.plan.videos.find(v => !videoStatus(v).done); }
+
+function renderVideo(c, v) {
+  state.activeId = c.id;
+  const s = state.scripts.get(v.id), st = videoStatus(v), shots = shotsOf(s);
+  const writing = writingScripts.has(v.id), err = scriptErrors.get(v.id);
+  const auto = !s && !writing && !err && state.apiKey && !autoTried.has(v.id);
+  if (auto) { autoTried.add(v.id); setTimeout(() => writeScript(v.id), 0); }
+  let body;
+  if (writing || auto) body = `<div class="empty wr"><span class="spin" aria-hidden="true"></span><b>Writing the shot list</b><span id="wrStatus">${state.apiKey ? 'Working out the shots…' : 'Waiting for Claude’s reply…'}</span></div>`;
+  else if (err) body = `<div class="empty"><b>Couldn't write the shot list</b><span>${esc(err)}</span><button class="btn primary" type="button" data-act="write">Try again</button></div>`;
+  else if (!s) body = `<div class="empty"><b>No shot list yet</b><span>Claude breaks this video into shots: which camera, how to frame it, how long, and the exact lines.</span><button class="btn primary" type="button" data-act="write">Write the shot list</button></div>`;
+  else {
+    let idx = 0;
+    const groups = s.groups.map(g => `<section class="sgroup"><h3><span>${esc(g.name)}</span><span>${g.shots.length} shot${g.shots.length > 1 ? 's' : ''}</span></h3>${g.shots.map(sh => {
+      const i = idx++, t = takeFor(v.id, sh.id);
+      return `<article class="shotc${t ? ' kept' : ''}">
+        <div class="shot-h"><span class="sn">${i + 1}</span><span class="badge">${sh.camera === 'back' ? 'Back camera' : 'Front camera'}</span><span class="badge">${FRAMES[sh.frame]}</span><span class="secs">${sh.seconds}s</span></div>
+        ${sh.lines ? `<p class="lines">“${esc(sh.lines)}”</p>` : `<p class="lines silent">No talking. Stops on its own after ${sh.seconds}s.</p>`}
+        <p class="dir"><b>${esc(sh.direction)}</b>${sh.framing ? ' · ' + esc(sh.framing) : ''}</p>
+        ${sh.tip ? `<p class="tip">${esc(sh.tip)}</p>` : ''}
+        <div class="shot-f">${t ? `<button type="button" class="take" data-take="${t.id}" style="${t.thumb ? `background-image:url(${t.thumb})` : ''}" aria-label="Play kept take of shot ${i + 1}">${I.play}</button><span class="kept-l">${I.check} Kept · ${fmtDur(t.duration) || '0:01'}</span>` : '<span></span>'}
+        <button type="button" class="btn small" data-shoot="${i}">${t ? 'Retake' : 'Film this shot'}</button></div>
+      </article>`;
+    }).join('')}</section>`).join('');
+    const ordered = shots.slice().sort((a, b) => a.order - b.order);
+    const finish = st.done ? `<section class="finish" id="finish">
+      <h2>Ready to edit</h2><p class="small">Every clip in edit order, with notes.</p>
+      <ol class="cut">${ordered.map((sh, i) => { const t = takeFor(v.id, sh.id); return `<li><button type="button" class="take" data-take="${t.id}" style="${t.thumb ? `background-image:url(${t.thumb})` : ''}" aria-label="Play clip ${i + 1}">${I.play}</button><div><b>${i + 1}. ${fmtDur(t.duration) || '0:01'} · ${sh.camera === 'back' ? 'Back' : 'Front'} · ${esc(sh.group)}</b><p>${esc(sh.edit || sh.direction)}</p></div></li>`; }).join('')}</ol>
+      <div class="two"><button class="btn primary" type="button" data-act="shareall">Share all clips</button><button class="btn" type="button" data-act="copynotes">Copy edit notes</button></div>
+    </section>` : '';
+    body = `${finish}
+      <div class="sprog"><span>${st.kept} of ${st.total} shots kept</span><span>${shots.reduce((n, x) => n + x.seconds, 0)}s total</span></div>
+      ${groups}
+      ${s.caption ? `<section class="capt"><span class="lbl">Caption</span><p>${esc(s.caption)}</p><button class="btn small" type="button" data-act="copycap">Copy caption</button></section>` : ''}
+      <button class="btn ghost danger wide" type="button" data-act="rewrite">Rewrite the shot list</button>`;
+  }
+  app.style.setProperty('--ch', c.color);
+  app.innerHTML = `
+    <div class="navrow"><a class="iconbtn" href="#c-${c.id}" aria-label="Back to ${esc(c.name)}">${I.back}</a><span class="navt">${esc(c.name)}</span><span class="iconsp"></span></div>
+    <section class="hero vhero">
+      <div class="hero-top"><span class="vs ${st.cls}">${st.label}</span><span class="streak">Video <b>${v.n}</b> of ${c.plan.videos.length}${v.day ? ` · Day ${v.day}` : ''}</span></div>
+      <h1>${esc(v.title)}</h1>
+      ${v.hook ? `<p class="hook">“${esc(v.hook)}”</p>` : ''}
+      <div class="tags"><span>${esc(v.format)}</span><span>${v.seconds}s</span>${v.theme ? `<span>${esc(v.theme)}</span>` : ''}</div>
+    </section>
+    <p class="err" id="vErr" role="alert"></p>
+    ${body}`;
+  setShootDock(v, s);
+}
+
+/* --- the dock on studio pages --- */
+let dockShoot = null;
+function setShootDock(v, s) {
+  const dock = $('#dock');
+  if (!s) { dockShoot = null; dock.classList.add('hide'); return; }
+  dock.classList.remove('hide');
+  const shots = shotsOf(s), i = shots.findIndex(x => !takeFor(v.id, x.id));
+  dockShoot = { vid: v.id, at: i < 0 ? 0 : i };
+  dockChannel = null; dockUp.classList.add('hide'); dockRec.classList.remove('neutral');
+  dockRec.innerHTML = i < 0 ? `<i class="lens"></i><span><b>Film again</b><small>All ${shots.length} shots kept</small></span>`
+    : `<i class="lens"></i><span><b>${i === 0 && !takeFor(v.id, shots[0].id) && !shots.some(x => takeFor(v.id, x.id)) ? 'Start filming' : 'Continue filming'}</b><small>Shot ${i + 1} of ${shots.length}</small></span>`;
+  dockRec.setAttribute('aria-label', i < 0 ? 'Film this video again' : `Film shot ${i + 1} of ${shots.length}`);
+}
+function setNextDock(c) {
+  const v = nextVideo(c); $('#dock').classList.remove('hide');
+  dockChannel = null; dockShoot = { next: v ? v.id : null }; dockUp.classList.add('hide');
+  dockRec.classList.toggle('neutral', !v);
+  dockRec.innerHTML = v ? `<i class="lens"></i><span><b>Film next video</b><small>${v.n}. ${esc(v.title)}</small></span>` : `<i class="lens plus">${I.check}</i><span><b>Every video is filmed</b></span>`;
+  dockRec.setAttribute('aria-label', v ? `Open video ${v.n}, ${v.title}` : 'Every video is filmed');
+}
+
+/* --- sharing the finished clips --- */
+async function takeFiles(v, s) {
+  const files = [], ordered = shotsOf(s).slice().sort((a, b) => a.order - b.order);
+  for (let i = 0; i < ordered.length; i++) {
+    const t = takeFor(v.id, ordered[i].id); if (!t) continue;
+    const blob = await partBlob(t, 0), type = t.type || blob.type || 'video/mp4';
+    files.push(new File([blob], `${pad(i + 1)}-${slugify(v.title)}.${type.includes('webm') ? 'webm' : 'mp4'}`, { type }));
+  }
+  return files;
+}
+function editNotes(v, s) {
+  const ordered = shotsOf(s).slice().sort((a, b) => a.order - b.order);
+  return `${v.title}\n\n` + ordered.map((sh, i) => { const t = takeFor(v.id, sh.id); return `${i + 1}. ${fmtDur(t && t.duration) || sh.seconds + 's'}, ${sh.camera} camera, ${sh.group}\n   ${sh.edit || sh.direction}${sh.lines ? `\n   Says: "${sh.lines}"` : ''}`; }).join('\n') + (s.caption ? `\n\nCaption: ${s.caption}` : '');
+}
+async function copyText(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); }
+  catch (e) { const el = $('#vErr'); if (el) el.textContent = "Copying isn't allowed here."; }
+}
+
+/* --- the guided recorder --- */
+const sh = { stream: null, facing: null, mr: null, chunks: [], v: null, c: null, shots: [], i: 0, phase: 'idle', t0: 0, raf: 0, count: 0, take: null, rate: 0, lit: 0, thumb: '' };
+const RING = 2 * Math.PI * 46;
+async function openShoot(vid, at) {
+  const f = findVideo(vid), s = state.scripts.get(vid); if (!f || !s) return;
+  if (!canRecord()) { const el = $('#vErr'); if (el) el.textContent = "The camera isn't available in this view. Open Dailies from your Home Screen icon."; return; }
+  Object.assign(sh, { v: f.v, c: f.c, shots: shotsOf(s), phase: 'idle', take: null, facing: null });
+  const first = sh.shots.findIndex(x => !takeFor(vid, x.id));
+  sh.i = at != null ? at : (first < 0 ? 0 : first);
+  $('#shMsg').textContent = '';
+  $('#dlgShoot').showModal();
+  await shotSetup();
+}
+async function shStream() {
+  if (sh.stream) sh.stream.getTracks().forEach(t => t.stop());
+  sh.stream = null;
+  try {
+    sh.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: sh.facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true });
+    const el = $('#shVideo'); el.srcObject = sh.stream; el.classList.toggle('mirror', sh.facing === 'user'); try { await el.play(); } catch (e) {}
+    $('#shMsg').textContent = '';
+  } catch (e) {
+    $('#shMsg').textContent = e && e.name === 'NotAllowedError' ? "Dailies isn't allowed to use the camera and microphone. Allow them in Settings, then try again." : "The camera couldn't start. Close this and try again.";
+  }
+}
+function shUI() {
+  const shot = sh.shots[sh.i], ph = sh.phase, d = $('#dlgShoot');
+  d.dataset.phase = ph;
+  $('#shBar').innerHTML = sh.shots.map((x, j) => `<button type="button" data-seg="${j}" class="${takeFor(sh.v.id, x.id) ? 'kept' : ''}${j === sh.i ? ' cur' : ''}" aria-label="Shot ${j + 1}${takeFor(sh.v.id, x.id) ? ', kept' : ''}"></button>`).join('');
+  $('#shTitle').textContent = `Shot ${sh.i + 1} of ${sh.shots.length}`;
+  $('#shSub').textContent = `${shot.group} · ${shot.camera === 'back' ? 'Back' : 'Front'} camera`;
+  $('#shFrame').className = 'sh-frame f-' + shot.frame;
+  $('#shFrameL').textContent = FRAMES[shot.frame];
+  $('#shDir').innerHTML = `<b>${esc(shot.direction)}</b>${shot.tip ? `<span>${esc(shot.tip)}</span>` : ''}`;
+  $('#shGo').setAttribute('aria-label', ph === 'rec' ? 'Stop recording' : ph === 'count' ? 'Cancel countdown' : 'Start the countdown');
+}
+function renderPrompter() {
+  const shot = sh.shots[sh.i], words = shot.lines ? shot.lines.split(/\s+/).filter(Boolean) : [];
+  sh.rate = words.length ? Math.min(3.2, Math.max(1.8, words.length / Math.max(1, shot.seconds))) : 0; sh.lit = 0;
+  const p = $('#shPrompter'); p.scrollTop = 0;
+  p.innerHTML = words.length ? words.map(w => `<span>${esc(w)}</span>`).join(' ') : `<em>Silent shot. Film for ${shot.seconds} seconds; it stops on its own.</em>`;
+}
+function lightTo(n) {
+  const p = $('#shPrompter'), spans = p.children; n = Math.min(n, spans.length);
+  if (spans.length && spans[0].tagName === 'EM') return;
+  for (let i = sh.lit; i < n; i++) spans[i].classList.add('lit');
+  if (spans[sh.lit]) spans[sh.lit].classList.remove('now');
+  if (spans[n]) spans[n].classList.add('now');
+  if (n > sh.lit) { sh.lit = n; const s = spans[Math.max(0, n - 1)]; if (s.offsetTop - p.scrollTop > p.clientHeight * 0.55) p.scrollTop = s.offsetTop - p.clientHeight * 0.25; }
+}
+function setRing(frac, over) { const r = $('#shRing'); r.style.strokeDashoffset = RING * (1 - Math.min(1, frac)); r.classList.toggle('over', !!over); }
+async function shotSetup() {
+  clearInterval(sh.count); cancelAnimationFrame(sh.raf);
+  const shot = sh.shots[sh.i]; sh.phase = 'idle'; sh.take = null;
+  $('#shReview').classList.add('hide'); $('#shCount').textContent = '';
+  $('#shTime').textContent = `0:00 / ${fmtClock(shot.seconds)}`;
+  setRing(0); renderPrompter(); shUI();
+  const want = shot.camera === 'back' ? 'environment' : 'user';
+  if (sh.facing !== want || !sh.stream) { sh.facing = want; await shStream(); }
+}
+function startCountdown() {
+  if (!sh.stream) { $('#shMsg').textContent = "The camera isn't on. Close this and try again."; return; }
+  sh.phase = 'count'; shUI(); let n = 3; $('#shCount').textContent = n;
+  sh.count = setInterval(() => { n--; if (n > 0) $('#shCount').textContent = n; else { clearInterval(sh.count); $('#shCount').textContent = ''; beginTake(); } }, 1000);
+}
+function beginTake() {
+  const mime = recMime(); sh.chunks = []; sh.thumb = snap($('#shVideo'));
+  try {
+    sh.mr = new MediaRecorder(sh.stream, Object.assign({ videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 }, mime ? { mimeType: mime } : {}));
+    sh.mr.ondataavailable = e => { if (e.data && e.data.size) sh.chunks.push(e.data); };
+    sh.mr.start(1000);
+  } catch (e) { sh.phase = 'idle'; shUI(); $('#shMsg').textContent = "Recording couldn't start on this phone."; return; }
+  sh.t0 = performance.now(); sh.phase = 'rec'; shUI(); tick();
+}
+function tick() {
+  if (sh.phase !== 'rec') return;
+  const shot = sh.shots[sh.i], el = (performance.now() - sh.t0) / 1000;
+  setRing(el / shot.seconds, shot.lines && el > shot.seconds);
+  $('#shTime').textContent = `${fmtClock(el)} / ${fmtClock(shot.seconds)}`;
+  if (sh.rate) lightTo(Math.floor(el * sh.rate) + 1);
+  if (!shot.lines && el >= shot.seconds) { stopTake(); return; }
+  if (el >= REC_MAX) { stopTake(); return; }
+  sh.raf = requestAnimationFrame(tick);
+}
+async function stopTake() {
+  if (sh.phase !== 'rec') return;
+  sh.phase = 'stopping'; cancelAnimationFrame(sh.raf);
+  const dur = (performance.now() - sh.t0) / 1000, mr = sh.mr;
+  await new Promise(res => { mr.onstop = res; try { mr.stop(); } catch (e) { res(); } });
+  const type = (mr.mimeType || 'video/mp4').split(';')[0] || 'video/mp4', blob = new Blob(sh.chunks, { type });
+  sh.mr = null; sh.chunks = [];
+  if (!blob.size) { sh.phase = 'idle'; shUI(); $('#shMsg').textContent = "That take came out empty. Try again."; return; }
+  sh.take = { blob, type, dur, thumb: sh.thumb, url: URL.createObjectURL(blob) };
+  showReview();
+}
+function showReview() {
+  const shot = sh.shots[sh.i];
+  sh.phase = 'review'; shUI();
+  $('#shRvT').textContent = `Shot ${sh.i + 1} · ${fmtDur(sh.take.dur) || '0:01'}`;
+  $('#shChecks').innerHTML = (shot.checks.length ? shot.checks : ['Framing matches the outline', 'You can hear every word']).map((c, j) => `<li><label><input type="checkbox" id="shChk${j}"><span>${esc(c)}</span></label></li>`).join('');
+  const p = $('#shPlay'); p.src = sh.take.url; p.muted = false; p.play().catch(() => {});
+  $('#shKeep').disabled = false; $('#shKeep').textContent = 'Keep';
+  $('#shReview').classList.remove('hide');
+}
+function clearReview() { const p = $('#shPlay'); try { p.pause(); } catch (e) {} p.removeAttribute('src'); try { p.load(); } catch (e) {} if (sh.take) URL.revokeObjectURL(sh.take.url); sh.take = null; }
+async function saveTake() {
+  const shot = sh.shots[sh.i], t = sh.take, id = uid(); let n = 0;
+  for (let off = 0; off < t.blob.size; off += CHUNK, n++) await store.put('videos', partKey(id, 0) + String(n).padStart(5, '0'), await t.blob.slice(off, off + CHUNK).arrayBuffer());
+  const rec = { id, channelId: sh.c.id, videoId: sh.v.id, shotId: shot.id, date: dkey(), createdAt: Date.now(), type: t.type, size: t.blob.size, duration: t.dur, thumb: t.thumb, kind: 'video', parts: [{ type: t.type, size: t.blob.size, chunks: n, kind: 'idb', duration: t.dur }] };
+  await store.put('meta', takeKey(sh.v.id, shot.id), rec);
+  const prev = takeFor(sh.v.id, shot.id); if (prev) { state.takes = state.takes.filter(x => x !== prev); await removeVideo(prev.id, 1); }
+  state.takes.push(rec);
+}
+$('#shGo').addEventListener('click', () => {
+  if (sh.phase === 'idle') return startCountdown();
+  if (sh.phase === 'count') { clearInterval(sh.count); $('#shCount').textContent = ''; sh.phase = 'idle'; shUI(); return; }
+  if (sh.phase === 'rec') return stopTake();
+});
+$('#shRetake').addEventListener('click', () => { clearReview(); shotSetup(); });
+$('#shKeep').addEventListener('click', async () => {
+  const b = $('#shKeep'); b.disabled = true; b.textContent = 'Saving…';
+  try { await saveTake(); }
+  catch (e) { b.disabled = false; b.textContent = 'Keep'; $('#shRvErr').textContent = "Couldn't save this take. " + (e && e.name === 'QuotaExceededError' ? 'This phone is out of space.' : 'Try again.'); return; }
+  $('#shRvErr').textContent = ''; clearReview();
+  const n = sh.shots.length; let next = -1;
+  for (let k = 1; k <= n; k++) { const j = (sh.i + k) % n; if (!takeFor(sh.v.id, sh.shots[j].id)) { next = j; break; } }
+  if (next < 0) { const vid = sh.v.id; $('#dlgShoot').close(); route(); toast('Every shot is kept'); setTimeout(() => { const f = $('#finish'); if (f) f.scrollIntoView({ behavior: 'smooth' }); }, 50); return; }
+  sh.i = next; shotSetup();
+});
+$('#shBar').addEventListener('click', ev => { const b = ev.target.closest('[data-seg]'); if (b && sh.phase === 'idle') { sh.i = +b.dataset.seg; shotSetup(); } });
+$('#shFlip').addEventListener('click', async () => { if (sh.phase !== 'idle') return; sh.facing = sh.facing === 'user' ? 'environment' : 'user'; await shStream(); });
+$('#shClose').addEventListener('click', () => $('#dlgShoot').close());
+$('#dlgShoot').addEventListener('close', () => {
+  clearInterval(sh.count); cancelAnimationFrame(sh.raf);
+  if (sh.mr && sh.mr.state !== 'inactive') { sh.mr.onstop = null; try { sh.mr.stop(); } catch (e) {} }
+  sh.mr = null; clearReview(); sh.phase = 'idle';
+  if (sh.stream) sh.stream.getTracks().forEach(t => t.stop());
+  sh.stream = null; sh.facing = null; $('#shVideo').srcObject = null;
+  route();
+});
+
 /* ---------- channels ---------- */
 let editing = null;
 function openChannel(c) {
@@ -867,6 +1633,7 @@ function openChannel(c) {
   const used = state.channels.map(x => x.color), pick = c ? c.color : (COLORS.find(x => !used.includes(x)) || COLORS[0]);
   $('#chColors').innerHTML = COLORS.map((x, i) => `<label><input type="radio" name="chColor" id="chColor${i}" value="${x}" ${x === pick ? 'checked' : ''} aria-label="Color ${i + 1}"><span style="--c:${x}"></span></label>`).join('');
   const del = $('#chDelete'); del.classList.toggle('hide', !c); del.dataset.armed = ''; del.textContent = 'Delete channel';
+  const pl = $('#chPlan'); pl.classList.toggle('hide', !c); pl.textContent = c && c.plan ? 'Replan content with Claude' : 'Plan content with Claude';
   $('#dlgChannel').showModal();
 }
 $('#formChannel').addEventListener('submit', async ev => {
@@ -879,11 +1646,12 @@ $('#formChannel').addEventListener('submit', async ev => {
   if (!editing) { state.channels.push(c); state.activeId = c.id; }
   $('#dlgChannel').close(); route();
 });
+$('#chPlan').addEventListener('click', () => { const c = editing; $('#dlgChannel').close(); openPlan(c); });
 $('#chDelete').addEventListener('click', async ev => {
   const b = ev.currentTarget, n = entriesOf(editing.id).length;
   if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = n ? `Tap again to delete it and its ${n} video${n > 1 ? 's' : ''}` : 'Tap again to delete'; return; }
   const id = editing.id;
-  try { for (const e of entriesOf(id)) { await store.del('entries', e.id); await removeVideo(e.id, e.parts ? e.parts.length : 1); } await store.del('channels', id); } catch (e) {}
+  try { await deletePlanData(editing); for (const e of entriesOf(id)) { await store.del('entries', e.id); await removeVideo(e.id, e.parts ? e.parts.length : 1); } await store.del('channels', id); } catch (e) {}
   state.entries = state.entries.filter(e => e.channelId !== id); state.channels = state.channels.filter(c => c.id !== id);
   $('#dlgChannel').close(); location.hash = '#home'; route();
 });
@@ -899,20 +1667,59 @@ async function openSettings() {
     ${used ? `<div><span>Space Dailies is using</span><span>${used}</span></div><div><span>Space it can still use</span><span>about ${free}</span></div>` : ''}
     <div><span>Protected from automatic cleanup</span><span>${store.durable ? kept : 'No, preview mode'}</span></div>`;
   $('#setInstall').classList.toggle('hide', standalone);
+  $('#setKey').value = state.apiKey; keyNote();
   $('#dlgSettings').showModal();
 }
 
+function keyNote() {
+  $('#setKeyNote').innerHTML = state.apiKey
+    ? '<b>Key saved on this phone only.</b> Planning and shot lists run inside Dailies and are billed to your Anthropic account.'
+    : 'Without a key, Dailies hands you a request to paste into the Claude app, and you paste the answer back. A key from console.anthropic.com makes it automatic and is billed per use.';
+}
+$('#setKeySave').addEventListener('click', async () => {
+  const k = $('#setKey').value.trim();
+  if (k && !/^sk-ant-/.test(k)) { $('#setKeyNote').textContent = 'That doesn\'t look like a Claude API key. They start with sk-ant-.'; return; }
+  state.apiKey = k; try { await store.put('meta', 'apiKey', k); } catch (e) {}
+  keyNote(); toast(k ? 'API key saved' : 'API key removed');
+});
+
 /* ---------- events ---------- */
 document.addEventListener('click', ev => {
-  const t = ev.target.closest('[data-play],[data-close],[data-jump],#btnAdd,#btnEdit,#btnSettings,#calPrev,#calNext,#dockRec,#dockUp,.slide[data-ch]');
+  const t = ev.target.closest('[data-play],[data-close],[data-jump],[data-act],[data-shoot],[data-take],[data-tab],#btnAdd,#btnEdit,#btnSettings,#calPrev,#calNext,#dockRec,#dockUp,.slide[data-ch]');
   if (!t) return;
-  if (t.id === 'dockRec') return dockChannel ? (canRecord() ? openRecorder(dockChannel) : startPick(dockChannel, true)) : openChannel(null);
+  if (t.id === 'dockRec' && dockShoot) { if (dockShoot.vid) return openShoot(dockShoot.vid, dockShoot.at); if (dockShoot.next) location.hash = '#v-' + dockShoot.next; return; }
+  if (t.id === 'dockRec') return dockChannel ? (canRecord() ? openRecorder(dockChannel) : startPick(dockChannel, true)) : openPlan(null);
+  if (t.dataset.tab) { const c = chById(location.hash.slice(3)); if (c) { state.tab[c.id] = t.dataset.tab; route(); } return; }
+  if (t.dataset.shoot != null && t.dataset.shoot !== '') return openShoot(location.hash.slice(3), +t.dataset.shoot);
+  if (t.dataset.take) { const tk = state.takes.find(x => x.id === t.dataset.take); if (tk) openPlay(null, tk); return; }
+  if (t.dataset.act) {
+    const a = t.dataset.act, vf = location.hash.startsWith('#v-') ? findVideo(location.hash.slice(3)) : null;
+    if (a === 'plan') return openPlan(chById(location.hash.slice(3)));
+    if (a === 'write' && vf) return writeScript(vf.v.id);
+    if (a === 'rewrite' && vf) { if (!t.dataset.armed) { t.dataset.armed = '1'; t.textContent = state.takes.some(x => x.videoId === vf.v.id) ? 'Tap again: this deletes the kept takes too' : 'Tap again to rewrite'; return; } state.scripts.delete(vf.v.id); store.del('meta', 'script:' + vf.v.id).catch(() => {}); return writeScript(vf.v.id); }
+    const s = vf && state.scripts.get(vf.v.id);
+    if (a === 'copycap' && s) return copyText(s.caption, 'Caption copied');
+    if (a === 'copynotes' && s) return copyText(editNotes(vf.v, s), 'Edit notes copied');
+    if (a === 'shareall' && s) {
+      t.disabled = true;
+      (async () => {
+        try {
+          const files = await takeFiles(vf.v, s);
+          if (!(navigator.canShare && navigator.canShare({ files }))) throw new Error('noshare');
+          await navigator.share({ files, title: vf.v.title });
+        } catch (e) { if (e.name !== 'AbortError') $('#vErr').textContent = e.message === 'noshare' ? "This browser can't share files. Open Dailies from your Home Screen icon and try again." : "Couldn't share the clips. Try again."; }
+        t.disabled = false;
+      })();
+      return;
+    }
+    return;
+  }
   if (t.id === 'dockUp') return dockChannel && startPick(dockChannel, false);
   if (t.dataset.ch && !t.classList.contains('active')) { ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); return; }
   if (t.dataset.play) return openPlay(t.dataset.play);
   if ('close' in t.dataset) return t.closest('dialog').close();
   if (t.dataset.jump) { ev.preventDefault(); const el = document.getElementById('day-' + t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  if (t.id === 'btnAdd') { if (!t.classList.contains('active')) { t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); return; } return openChannel(null); }
+  if (t.id === 'btnAdd') { if (!t.classList.contains('active')) { t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); return; } return openPlan(null); }
   if (t.id === 'btnEdit') return openChannel(chById(location.hash.slice(3)));
   if (t.id === 'btnSettings') return openSettings();
   if (t.id === 'calPrev' || t.id === 'calNext') { const m = state.calMonth; state.calMonth = new Date(m.getFullYear(), m.getMonth() + (t.id === 'calPrev' ? -1 : 1), 1); route(); }
@@ -936,6 +1743,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !d
   try {
     state.channels = (await store.all('channels')).sort((a, b) => a.createdAt - b.createdAt);
     state.entries = await store.all('entries');
+    state.takes = (await store.getPrefix('meta', 'take:')) || [];
+    ((await store.getPrefix('meta', 'script:')) || []).forEach(x => state.scripts.set(x.videoId, x));
+    state.apiKey = (await store.get('meta', 'apiKey')) || '';
     if (!state.channels.length && !(await store.get('meta', 'seeded'))) {
       const now = Date.now();
       const seed = [
