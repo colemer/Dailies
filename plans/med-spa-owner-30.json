@@ -1,5 +1,6 @@
 {
  "id": "med-spa-owner-30",
+ "version": 2,
  "name": "Med spa owner",
  "objective": "Grow Cole's personal brand as a med spa owner: launching, growing and running med spas",
  "audience": "Med spa owners, injectors thinking of opening their own, and people in aesthetics who want to grow",
@@ -73,9 +74,13 @@
     "I wish someone had told me this before we opened our first med spa."
    ],
    "format": "talking head",
-   "seconds": 53,
+   "seconds": 57,
    "theme": "Money",
    "day": 1,
+   "cta": {
+    "keyword": "PLAN",
+    "offer": "the actual treatment plan template we give every single patient at our med spas"
+   },
    "script": {
     "groups": [
      {
@@ -246,19 +251,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 10,
+        "lines": "Comment PLAN below and I'll send you the actual treatment plan template we give every single patient at our med spas.",
+        "direction": "Point down at the comments",
+        "tip": "Say PLAN slowly and clearly, then hold still for a second",
         "checks": [
+         "PLAN is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"PLAN\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Med spas don't win on single appointments. They win on plans. #medspa #medspaowner #medspamarketing #aesthetics",
+    "caption": "Comment PLAN and I'll send you the actual treatment plan template we give every single patient at our med spas. Med spas don't win on single appointments. They win on plans. #medspa #medspaowner #medspamarketing #aesthetics",
     "proof": [
      "revenue",
      "locations",
@@ -277,9 +283,13 @@
     "Here's the mistake that sinks a lot of new med spas in year one."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 51,
    "theme": "Launch and growth",
    "day": 2,
+   "cta": {
+    "keyword": "LAUNCH",
+    "offer": "my checklist for filling your calendar before opening day"
+   },
    "script": {
     "groups": [
      {
@@ -450,19 +460,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment LAUNCH below and I'll send you my checklist for filling your calendar before opening day.",
+        "direction": "Point down at the comments",
+        "tip": "Say LAUNCH slowly and clearly, then hold still for a second",
         "checks": [
+         "LAUNCH is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"LAUNCH\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Your opening day should already be booked. Build the list first. #medspa #openingamedspa #medspaowner #smallbusiness",
+    "caption": "Comment LAUNCH and I'll send you my checklist for filling your calendar before opening day. Your opening day should already be booked. Build the list first. #medspa #openingamedspa #medspaowner #smallbusiness",
     "proof": [
      "revenue",
      "locations",
@@ -481,9 +492,13 @@
     "Price shoppers aren't your clients. Here's who is."
    ],
    "format": "talking head",
-   "seconds": 52,
+   "seconds": 55,
    "theme": "Money",
    "day": 3,
+   "cta": {
+    "keyword": "PRICING",
+    "offer": "the worksheet I'd use to set your prices without racing to the bottom"
+   },
    "script": {
     "groups": [
      {
@@ -654,19 +669,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 9,
+        "lines": "Comment PRICING below and I'll send you the worksheet I'd use to set your prices without racing to the bottom.",
+        "direction": "Point down at the comments",
+        "tip": "Say PRICING slowly and clearly, then hold still for a second",
         "checks": [
+         "PRICING is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"PRICING\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Cheap gets clicks. Trust gets clients. #medspa #medspapricing #medspaowner #aestheticsbusiness",
+    "caption": "Comment PRICING and I'll send you the worksheet I'd use to set your prices without racing to the bottom. Cheap gets clicks. Trust gets clients. #medspa #medspapricing #medspaowner #aestheticsbusiness",
     "proof": [
      "revenue",
      "locations",
@@ -685,9 +701,13 @@
     "One ad. One treatment. One offer. Here's why that wins."
    ],
    "format": "talking head",
-   "seconds": 51,
+   "seconds": 52,
    "theme": "Marketing",
    "day": 4,
+   "cta": {
+    "keyword": "ADS",
+    "offer": "my one-ad, one-offer Meta setup, step by step"
+   },
    "script": {
     "groups": [
      {
@@ -858,19 +878,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 7,
+        "lines": "Comment ADS below and I'll send you my one-ad, one-offer Meta setup, step by step.",
+        "direction": "Point down at the comments",
+        "tip": "Say ADS slowly and clearly, then hold still for a second",
         "checks": [
+         "ADS is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"ADS\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Your ads aren't the problem. Your offer is. #medspamarketing #facebookads #metaads #medspa",
+    "caption": "Comment ADS and I'll send you my one-ad, one-offer Meta setup, step by step. Your ads aren't the problem. Your offer is. #medspamarketing #facebookads #metaads #medspa",
     "proof": [
      "revenue",
      "locations",
@@ -889,9 +910,13 @@
     "Your front desk might be the reason your ads don't work."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 52,
    "theme": "Operations",
    "day": 5,
+   "cta": {
+    "keyword": "SCRIPT",
+    "offer": "the exact text and call script for new leads"
+   },
    "script": {
     "groups": [
      {
@@ -1062,19 +1087,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment SCRIPT below and I'll send you the exact text and call script for new leads.",
+        "direction": "Point down at the comments",
+        "tip": "Say SCRIPT slowly and clearly, then hold still for a second",
         "checks": [
+         "SCRIPT is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"SCRIPT\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Five minutes. That's the window. #medspa #leadgeneration #medspamarketing #medspaowner",
+    "caption": "Comment SCRIPT and I'll send you the exact text and call script for new leads. Five minutes. That's the window. #medspa #leadgeneration #medspamarketing #medspaowner",
     "proof": [
      "revenue",
      "locations",
@@ -1093,9 +1119,13 @@
     "If clients aren't rebooking, look at who's holding the syringe."
    ],
    "format": "talking head",
-   "seconds": 52,
+   "seconds": 54,
    "theme": "Team",
    "day": 6,
+   "cta": {
+    "keyword": "HIRE",
+    "offer": "my injector interview questions and how to run the mock consult"
+   },
    "script": {
     "groups": [
      {
@@ -1266,19 +1296,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment HIRE below and I'll send you my injector interview questions and how to run the mock consult.",
+        "direction": "Point down at the comments",
+        "tip": "Say HIRE slowly and clearly, then hold still for a second",
         "checks": [
+         "HIRE is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"HIRE\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Clients rebook people, not procedures. #medspa #injector #aestheticnurse #medspaowner",
+    "caption": "Comment HIRE and I'll send you my injector interview questions and how to run the mock consult. Clients rebook people, not procedures. #medspa #injector #aestheticnurse #medspaowner",
     "proof": [
      "revenue",
      "locations",
@@ -1297,9 +1328,13 @@
     "Working with family taught me the most important thing about running a team."
    ],
    "format": "talking head",
-   "seconds": 53,
+   "seconds": 55,
    "theme": "Launch and growth",
    "day": 7,
+   "cta": {
+    "keyword": "ROLES",
+    "offer": "a simple template for splitting roles in a family business"
+   },
    "script": {
     "groups": [
      {
@@ -1470,19 +1505,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment ROLES below and I'll send you a simple template for splitting roles in a family business.",
+        "direction": "Point down at the comments",
+        "tip": "Say ROLES slowly and clearly, then hold still for a second",
         "checks": [
+         "ROLES is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"ROLES\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Family business, real rules. #familybusiness #medspa #medspaowner #entrepreneur",
+    "caption": "Comment ROLES and I'll send you a simple template for splitting roles in a family business. Family business, real rules. #familybusiness #medspa #medspaowner #entrepreneur",
     "proof": [
      "revenue",
      "locations",
@@ -1501,9 +1537,13 @@
     "The best month a med spa can have starts on the first."
    ],
    "format": "talking head",
-   "seconds": 52,
+   "seconds": 55,
    "theme": "Money",
    "day": 8,
+   "cta": {
+    "keyword": "MEMBER",
+    "offer": "a breakdown of how to structure and price a med spa membership"
+   },
    "script": {
     "groups": [
      {
@@ -1674,19 +1714,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 9,
+        "lines": "Comment MEMBER below and I'll send you a breakdown of how to structure and price a med spa membership.",
+        "direction": "Point down at the comments",
+        "tip": "Say MEMBER slowly and clearly, then hold still for a second",
         "checks": [
+         "MEMBER is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"MEMBER\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Stop starting every month at zero. #medspamembership #medspa #recurringrevenue #medspaowner",
+    "caption": "Comment MEMBER and I'll send you a breakdown of how to structure and price a med spa membership. Stop starting every month at zero. #medspamembership #medspa #recurringrevenue #medspaowner",
     "proof": [
      "revenue",
      "locations"
@@ -1704,9 +1745,13 @@
     "People don't book a treatment. They book a person."
    ],
    "format": "talking head",
-   "seconds": 47,
+   "seconds": 49,
    "theme": "Marketing",
    "day": 9,
+   "cta": {
+    "keyword": "CONTENT",
+    "offer": "30 video ideas for a med spa that build trust"
+   },
    "script": {
     "groups": [
      {
@@ -1877,19 +1922,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment CONTENT below and I'll send you 30 video ideas for a med spa that build trust.",
+        "direction": "Point down at the comments",
+        "tip": "Say CONTENT slowly and clearly, then hold still for a second",
         "checks": [
+         "CONTENT is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"CONTENT\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Trust books more than before-and-afters. #medspamarketing #medspa #contentstrategy #aesthetics",
+    "caption": "Comment CONTENT and I'll send you 30 video ideas for a med spa that build trust. Trust books more than before-and-afters. #medspamarketing #medspa #contentstrategy #aesthetics",
     "proof": [
      "revenue",
      "locations",
@@ -1908,9 +1954,13 @@
     "Every empty chair at a med spa is money you'll never get back."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 51,
    "theme": "Operations",
    "day": 10,
+   "cta": {
+    "keyword": "POLICY",
+    "offer": "the cancellation policy and reminder texts that cut no-shows"
+   },
    "script": {
     "groups": [
      {
@@ -2081,19 +2131,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment POLICY below and I'll send you the cancellation policy and reminder texts that cut no-shows.",
+        "direction": "Point down at the comments",
+        "tip": "Say POLICY slowly and clearly, then hold still for a second",
         "checks": [
+         "POLICY is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"POLICY\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Empty chairs don't come back. #medspa #noshows #medspaowner #smallbusinesstips",
+    "caption": "Comment POLICY and I'll send you the cancellation policy and reminder texts that cut no-shows. Empty chairs don't come back. #medspa #noshows #medspaowner #smallbusinesstips",
     "proof": [
      "revenue",
      "locations",
@@ -2112,9 +2163,13 @@
     "Growth can kill a med spa faster than a slow month."
    ],
    "format": "talking head",
-   "seconds": 51,
+   "seconds": 53,
    "theme": "Launch and growth",
    "day": 11,
+   "cta": {
+    "keyword": "READY",
+    "offer": "my checklist for knowing if you're ready for a second location"
+   },
    "script": {
     "groups": [
      {
@@ -2285,19 +2340,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment READY below and I'll send you my checklist for knowing if you're ready for a second location.",
+        "direction": "Point down at the comments",
+        "tip": "Say READY slowly and clearly, then hold still for a second",
         "checks": [
+         "READY is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"READY\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Two locations, one test. #medspa #secondlocation #medspaowner #scaling",
+    "caption": "Comment READY and I'll send you my checklist for knowing if you're ready for a second location. Two locations, one test. #medspa #secondlocation #medspaowner #scaling",
     "proof": [
      "revenue",
      "locations",
@@ -2316,9 +2372,13 @@
     "If you only look at your bank account, you're flying blind."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 50,
    "theme": "Money",
    "day": 12,
+   "cta": {
+    "keyword": "NUMBERS",
+    "offer": "the weekly scorecard for tracking those three numbers"
+   },
    "script": {
     "groups": [
      {
@@ -2489,19 +2549,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 7,
+        "lines": "Comment NUMBERS below and I'll send you the weekly scorecard for tracking those three numbers.",
+        "direction": "Point down at the comments",
+        "tip": "Say NUMBERS slowly and clearly, then hold still for a second",
         "checks": [
+         "NUMBERS is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"NUMBERS\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Three numbers, every week. #medspa #medspaowner #businessnumbers #aestheticsbusiness",
+    "caption": "Comment NUMBERS and I'll send you the weekly scorecard for tracking those three numbers. Three numbers, every week. #medspa #medspaowner #businessnumbers #aestheticsbusiness",
     "proof": [
      "revenue",
      "locations"
@@ -2519,9 +2580,13 @@
     "Your happiest clients are your best ad, and most med spas never ask them."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 51,
    "theme": "Marketing",
    "day": 13,
+   "cta": {
+    "keyword": "REVIEWS",
+    "offer": "the review request text and exactly when to send it"
+   },
    "script": {
     "groups": [
      {
@@ -2692,19 +2757,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment REVIEWS below and I'll send you the review request text and exactly when to send it.",
+        "direction": "Point down at the comments",
+        "tip": "Say REVIEWS slowly and clearly, then hold still for a second",
         "checks": [
+         "REVIEWS is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"REVIEWS\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Ask when they're happiest. #medspa #googlereviews #medspamarketing #localbusiness",
+    "caption": "Comment REVIEWS and I'll send you the review request text and exactly when to send it. Ask when they're happiest. #medspa #googlereviews #medspamarketing #localbusiness",
     "proof": [
      "revenue",
      "locations",
@@ -2723,9 +2789,13 @@
     "Most med spas hire a receptionist. The good ones hire this instead."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 51,
    "theme": "Team",
    "day": 14,
+   "cta": {
+    "keyword": "DESK",
+    "offer": "the front desk script for booking consults and rebooking at checkout"
+   },
    "script": {
     "groups": [
      {
@@ -2896,19 +2966,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment DESK below and I'll send you the front desk script for booking consults and rebooking at checkout.",
+        "direction": "Point down at the comments",
+        "tip": "Say DESK slowly and clearly, then hold still for a second",
         "checks": [
+         "DESK is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"DESK\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "The front desk is the sales team. #medspa #frontdesk #medspaowner #customerexperience",
+    "caption": "Comment DESK and I'll send you the front desk script for booking consults and rebooking at checkout. The front desk is the sales team. #medspa #frontdesk #medspaowner #customerexperience",
     "proof": [
      "revenue",
      "locations",
@@ -2927,9 +2998,13 @@
     "Everything I wish I knew before we opened our first med spa."
    ],
    "format": "talking head",
-   "seconds": 52,
+   "seconds": 54,
    "theme": "Launch and growth",
    "day": 15,
+   "cta": {
+    "keyword": "START",
+    "offer": "what I'd do in year one if I were starting over"
+   },
    "script": {
     "groups": [
      {
@@ -3100,19 +3175,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment START below and I'll send you what I'd do in year one if I were starting over.",
+        "direction": "Point down at the comments",
+        "tip": "Say START slowly and clearly, then hold still for a second",
         "checks": [
+         "START is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"START\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Three years, three lessons. #medspa #medspaowner #entrepreneurlife #smallbusiness",
+    "caption": "Comment START and I'll send you what I'd do in year one if I were starting over. Three years, three lessons. #medspa #medspaowner #entrepreneurlife #smallbusiness",
     "proof": [
      "revenue",
      "locations"
@@ -3130,9 +3206,13 @@
     "The smartest med spas plan to break even on the first visit."
    ],
    "format": "talking head",
-   "seconds": 51,
+   "seconds": 53,
    "theme": "Marketing",
    "day": 16,
+   "cta": {
+    "keyword": "OFFER",
+    "offer": "a one-page guide to picking and pricing your front-door offer"
+   },
    "script": {
     "groups": [
      {
@@ -3303,19 +3383,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment OFFER below and I'll send you a one-page guide to picking and pricing your front-door offer.",
+        "direction": "Point down at the comments",
+        "tip": "Say OFFER slowly and clearly, then hold still for a second",
         "checks": [
+         "OFFER is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"OFFER\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "The first visit is the start of the plan. #medspamarketing #medspa #offers #medspaowner",
+    "caption": "Comment OFFER and I'll send you a one-page guide to picking and pricing your front-door offer. The first visit is the start of the plan. #medspamarketing #medspa #offers #medspaowner",
     "proof": [
      "revenue",
      "locations",
@@ -3334,9 +3415,13 @@
     "Every task a machine can do is time your team gives back to clients."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 52,
    "theme": "Operations",
    "day": 17,
+   "cta": {
+    "keyword": "AUTOMATE",
+    "offer": "the automations every med spa should set up first"
+   },
    "script": {
     "groups": [
      {
@@ -3507,19 +3592,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment AUTOMATE below and I'll send you the automations every med spa should set up first.",
+        "direction": "Point down at the comments",
+        "tip": "Say AUTOMATE slowly and clearly, then hold still for a second",
         "checks": [
+         "AUTOMATE is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"AUTOMATE\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Automate the basics, keep the human part human. #medspa #automation #medspaowner #operations",
+    "caption": "Comment AUTOMATE and I'll send you the automations every med spa should set up first. Automate the basics, keep the human part human. #medspa #automation #medspaowner #operations",
     "proof": [
      "revenue",
      "locations",
@@ -3538,9 +3624,13 @@
     "Every new machine looks like growth. A lot of them are just debt."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 52,
    "theme": "Money",
    "day": 18,
+   "cta": {
+    "keyword": "MENU",
+    "offer": "the questions to ask before adding any new service or machine"
+   },
    "script": {
     "groups": [
      {
@@ -3711,19 +3801,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment MENU below and I'll send you the questions to ask before adding any new service or machine.",
+        "direction": "Point down at the comments",
+        "tip": "Say MENU slowly and clearly, then hold still for a second",
         "checks": [
+         "MENU is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"MENU\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Fewer services, done better. #medspa #medspaowner #aestheticsbusiness #profit",
+    "caption": "Comment MENU and I'll send you the questions to ask before adding any new service or machine. Fewer services, done better. #medspa #medspaowner #aestheticsbusiness #profit",
     "proof": [
      "revenue",
      "locations",
@@ -3742,9 +3833,13 @@
     "Here's why the owner should be the face of the med spa."
    ],
    "format": "talking head",
-   "seconds": 53,
+   "seconds": 55,
    "theme": "Marketing",
    "day": 19,
+   "cta": {
+    "keyword": "CAMERA",
+    "offer": "my phone filming setup and the first ten videos I'd make"
+   },
    "script": {
     "groups": [
      {
@@ -3915,19 +4010,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment CAMERA below and I'll send you my phone filming setup and the first ten videos I'd make.",
+        "direction": "Point down at the comments",
+        "tip": "Say CAMERA slowly and clearly, then hold still for a second",
         "checks": [
+         "CAMERA is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"CAMERA\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Show up on camera. #medspaowner #personalbrand #medspa #buildinpublic",
+    "caption": "Comment CAMERA and I'll send you my phone filming setup and the first ten videos I'd make. Show up on camera. #medspaowner #personalbrand #medspa #buildinpublic",
     "proof": [
      "revenue",
      "locations",
@@ -3946,9 +4042,13 @@
     "The cheapest way to grow a med spa is to stop losing good people."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 53,
    "theme": "Team",
    "day": 20,
+   "cta": {
+    "keyword": "TEAM",
+    "offer": "the questions to ask your team before they ever think about leaving"
+   },
    "script": {
     "groups": [
      {
@@ -4119,19 +4219,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 9,
+        "lines": "Comment TEAM below and I'll send you the questions to ask your team before they ever think about leaving.",
+        "direction": "Point down at the comments",
+        "tip": "Say TEAM slowly and clearly, then hold still for a second",
         "checks": [
+         "TEAM is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"TEAM\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Keep your people, keep your clients. #medspa #teamculture #medspaowner #leadership",
+    "caption": "Comment TEAM and I'll send you the questions to ask your team before they ever think about leaving. Keep your people, keep your clients. #medspa #teamculture #medspaowner #leadership",
     "proof": [
      "revenue",
      "locations",
@@ -4153,6 +4254,10 @@
    "seconds": 51,
    "theme": "Operations",
    "day": 21,
+   "cta": {
+    "keyword": "CONSULT",
+    "offer": "the consult structure, step by step"
+   },
    "script": {
     "groups": [
      {
@@ -4324,18 +4429,19 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "lines": "Comment CONSULT below and I'll send you the consult structure, step by step.",
+        "direction": "Point down at the comments",
+        "tip": "Say CONSULT slowly and clearly, then hold still for a second",
         "checks": [
+         "CONSULT is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"CONSULT\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Clarity books. #medspa #consultation #medspaowner #sales",
+    "caption": "Comment CONSULT and I'll send you the consult structure, step by step. Clarity books. #medspa #consultation #medspaowner #sales",
     "proof": [
      "revenue",
      "locations",
@@ -4354,9 +4460,13 @@
     "The best med spas get busy before the slow month starts."
    ],
    "format": "talking head",
-   "seconds": 52,
+   "seconds": 51,
    "theme": "Money",
    "day": 22,
+   "cta": {
+    "keyword": "SLOW",
+    "offer": "my slow-month playbook"
+   },
    "script": {
     "groups": [
      {
@@ -4527,19 +4637,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 5,
+        "lines": "Comment SLOW below and I'll send you my slow-month playbook.",
+        "direction": "Point down at the comments",
+        "tip": "Say SLOW slowly and clearly, then hold still for a second",
         "checks": [
+         "SLOW is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"SLOW\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Plan the dip before it hits. #medspa #medspaowner #cashflow #smallbusiness",
+    "caption": "Comment SLOW and I'll send you my slow-month playbook. Plan the dip before it hits. #medspa #medspaowner #cashflow #smallbusiness",
     "proof": [
      "revenue",
      "locations"
@@ -4557,9 +4668,13 @@
     "Here's the kind of ad creative that actually books med spa consults."
    ],
    "format": "talking head",
-   "seconds": 53,
+   "seconds": 55,
    "theme": "Marketing",
    "day": 23,
+   "cta": {
+    "keyword": "UGC",
+    "offer": "five ad scripts you can film on your phone this week"
+   },
    "script": {
     "groups": [
      {
@@ -4730,19 +4845,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment UGC below and I'll send you five ad scripts you can film on your phone this week.",
+        "direction": "Point down at the comments",
+        "tip": "Say UGC slowly and clearly, then hold still for a second",
         "checks": [
+         "UGC is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"UGC\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Phone-filmed beats polished. #medspamarketing #ugc #metaads #medspa",
+    "caption": "Comment UGC and I'll send you five ad scripts you can film on your phone this week. Phone-filmed beats polished. #medspamarketing #ugc #metaads #medspa",
     "proof": [
      "revenue",
      "locations",
@@ -4761,9 +4877,13 @@
     "Here's what a med spa owner should actually be doing every day."
    ],
    "format": "talking head",
-   "seconds": 53,
+   "seconds": 54,
    "theme": "Team",
    "day": 24,
+   "cta": {
+    "keyword": "DELEGATE",
+    "offer": "the checklist I'd use to hand off tasks"
+   },
    "script": {
     "groups": [
      {
@@ -4934,19 +5054,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 7,
+        "lines": "Comment DELEGATE below and I'll send you the checklist I'd use to hand off tasks.",
+        "direction": "Point down at the comments",
+        "tip": "Say DELEGATE slowly and clearly, then hold still for a second",
         "checks": [
+         "DELEGATE is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"DELEGATE\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Own a business, not a job. #medspaowner #delegation #leadership #medspa",
+    "caption": "Comment DELEGATE and I'll send you the checklist I'd use to hand off tasks. Own a business, not a job. #medspaowner #delegation #leadership #medspa",
     "proof": [
      "revenue",
      "locations",
@@ -4965,9 +5086,13 @@
     "Your reputation takes years to build and one bad day to lose."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 52,
    "theme": "Launch and growth",
    "day": 25,
+   "cta": {
+    "keyword": "SAFE",
+    "offer": "the questions to bring to a healthcare attorney before you open"
+   },
    "script": {
     "groups": [
      {
@@ -5138,19 +5263,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment SAFE below and I'll send you the questions to bring to a healthcare attorney before you open.",
+        "direction": "Point down at the comments",
+        "tip": "Say SAFE slowly and clearly, then hold still for a second",
         "checks": [
+         "SAFE is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"SAFE\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Safety first, growth second. #medspa #medspaowner #compliance #aesthetics",
+    "caption": "Comment SAFE and I'll send you the questions to bring to a healthcare attorney before you open. Safety first, growth second. #medspa #medspaowner #compliance #aesthetics",
     "proof": [
      "revenue",
      "locations",
@@ -5169,9 +5295,13 @@
     "If clients come once and never come back, no ad budget will ever be enough."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 52,
    "theme": "Money",
    "day": 26,
+   "cta": {
+    "keyword": "RETURN",
+    "offer": "the win-back text for clients who haven't come back"
+   },
    "script": {
     "groups": [
      {
@@ -5342,19 +5472,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 8,
+        "lines": "Comment RETURN below and I'll send you the win-back text for clients who haven't come back.",
+        "direction": "Point down at the comments",
+        "tip": "Say RETURN slowly and clearly, then hold still for a second",
         "checks": [
+         "RETURN is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"RETURN\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Your best growth is already in your client list. #medspa #clientretention #medspaowner #marketing",
+    "caption": "Comment RETURN and I'll send you the win-back text for clients who haven't come back. Your best growth is already in your client list. #medspa #clientretention #medspaowner #marketing",
     "proof": [
      "revenue",
      "locations"
@@ -5372,9 +5503,13 @@
     "Here's how to get referrals from businesses that already have your clients."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 52,
    "theme": "Marketing",
    "day": 27,
+   "cta": {
+    "keyword": "PARTNER",
+    "offer": "the message I'd send to a local business to start a partnership"
+   },
    "script": {
     "groups": [
      {
@@ -5545,19 +5680,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 9,
+        "lines": "Comment PARTNER below and I'll send you the message I'd send to a local business to start a partnership.",
+        "direction": "Point down at the comments",
+        "tip": "Say PARTNER slowly and clearly, then hold still for a second",
         "checks": [
+         "PARTNER is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"PARTNER\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Your neighbors have your next clients. #medspa #localmarketing #referrals #medspaowner",
+    "caption": "Comment PARTNER and I'll send you the message I'd send to a local business to start a partnership. Your neighbors have your next clients. #medspa #localmarketing #referrals #medspaowner",
     "proof": [
      "revenue",
      "locations"
@@ -5578,6 +5714,10 @@
    "seconds": 53,
    "theme": "Operations",
    "day": 28,
+   "cta": {
+    "keyword": "WALKTHROUGH",
+    "offer": "the client experience walkthrough checklist"
+   },
    "script": {
     "groups": [
      {
@@ -5749,18 +5889,19 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "lines": "Comment WALKTHROUGH below and I'll send you the client experience walkthrough checklist.",
+        "direction": "Point down at the comments",
+        "tip": "Say WALKTHROUGH slowly and clearly, then hold still for a second",
         "checks": [
+         "WALKTHROUGH is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"WALKTHROUGH\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "The details are the brand. #medspa #clientexperience #medspaowner #hospitality",
+    "caption": "Comment WALKTHROUGH and I'll send you the client experience walkthrough checklist. The details are the brand. #medspa #clientexperience #medspaowner #hospitality",
     "proof": [
      "revenue",
      "locations",
@@ -5779,9 +5920,13 @@
     "The secret to a second location is making the first one boring."
    ],
    "format": "talking head",
-   "seconds": 52,
+   "seconds": 55,
    "theme": "Launch and growth",
    "day": 29,
+   "cta": {
+    "keyword": "SYSTEMS",
+    "offer": "the list of what to write down before you open a second location"
+   },
    "script": {
     "groups": [
      {
@@ -5952,19 +6097,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 9,
+        "lines": "Comment SYSTEMS below and I'll send you the list of what to write down before you open a second location.",
+        "direction": "Point down at the comments",
+        "tip": "Say SYSTEMS slowly and clearly, then hold still for a second",
         "checks": [
+         "SYSTEMS is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"SYSTEMS\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Write it down so it can be copied. #medspa #secondlocation #systems #medspaowner",
+    "caption": "Comment SYSTEMS and I'll send you the list of what to write down before you open a second location. Write it down so it can be copied. #medspa #secondlocation #systems #medspaowner",
     "proof": [
      "revenue",
      "locations",
@@ -5983,9 +6129,13 @@
     "Every system, every hire, every ad comes back to one thing."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 51,
    "theme": "Launch and growth",
    "day": 30,
+   "cta": {
+    "keyword": "TRUST",
+    "offer": "everything from this series in one place"
+   },
    "script": {
     "groups": [
      {
@@ -6156,19 +6306,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Follow along. I'm sharing what actually works as we grow our med spas.",
-        "direction": "Smile and finish",
-        "tip": "Hold still for one second after the last word",
+        "seconds": 7,
+        "lines": "Comment TRUST below and I'll send you everything from this series in one place.",
+        "direction": "Point down at the comments",
+        "tip": "Say TRUST slowly and clearly, then hold still for a second",
         "checks": [
+         "TRUST is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "End here. Add a follow prompt on screen."
+        "edit": "Show COMMENT \"TRUST\" on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "It all comes back to trust. #medspa #medspaowner #buildinpublic #aesthetics",
+    "caption": "Comment TRUST and I'll send you everything from this series in one place. It all comes back to trust. #medspa #medspaowner #buildinpublic #aesthetics",
     "proof": [
      "revenue",
      "locations"

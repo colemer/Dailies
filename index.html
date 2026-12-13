@@ -356,6 +356,10 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translate(-50%,20px);background:var(--text);color:var(--bg);font:600 14.5px/1.2 var(--body);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100% - 36px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #dock.hide{display:none}
+.upd{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--text)}
+.ctac{background:var(--surface);border:1px solid color-mix(in srgb,var(--ch) 45%,transparent);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ctac p{font-size:15.5px;overflow-wrap:anywhere}
+.ctac b{color:var(--ch);font-weight:700;letter-spacing:.02em}
 .ready{display:flex;flex-direction:column;gap:8px}
 .ready .lbl{margin-top:2px}
 .ready button{text-align:left;background:var(--raised);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
@@ -806,7 +810,7 @@ function renderChannel(c) {
       <div class="cal-grid">${cells}</div>
     </section>
     ${list.length ? `<div class="days">${daysHtml}</div>` : `<div class="empty"><b>Nothing here yet</b>Tap Camera below to take a video or photo, or upload from your camera roll.</div>`}`}`;
-  if (tab === 'content') setNextDock(c);
+  if (tab === 'content') { setNextDock(c); checkPlanUpdate(c); }
 }
 
 /* ---------- picking and saving videos ---------- */
@@ -1275,10 +1279,11 @@ function normPlan(o, prompt) {
   const videos = o.videos.filter(v => v && v.title).map((v, i) => {
     const out = { id: `${base}v${i}`, n: i + 1, title: String(v.title), hook: String(v.hook || ''), format: String(v.format || 'talking head'), seconds: clampInt(v.seconds, 5, 180, 30), theme: String(v.theme || ''), day: Math.max(0, parseInt(v.day, 10) || 0) };
     if (Array.isArray(v.hooks) && v.hooks.length > 1) out.hooks = v.hooks.map(String).filter(Boolean).slice(0, 9);
+    if (v.cta && v.cta.keyword) out.cta = { keyword: String(v.cta.keyword).toUpperCase(), offer: String(v.cta.offer || '') };
     return out;
   });
   const proofLibrary = (Array.isArray(o.proofLibrary) ? o.proofLibrary : []).filter(x => x && x.key).map(x => ({ key: String(x.key), label: String(x.label || x.key) }));
-  return { name: String(o.name || '').slice(0, 40), objective: String(o.objective || ''), plan: { prompt, audience: String(o.audience || ''), tone: String(o.tone || ''), pace: String(o.pace || ''), themes, videos, proofLibrary, createdAt: Date.now() } };
+  return { name: String(o.name || '').slice(0, 40), objective: String(o.objective || ''), plan: { prompt, audience: String(o.audience || ''), tone: String(o.tone || ''), pace: String(o.pace || ''), themes, videos, proofLibrary, source: String(o.id || ''), version: parseInt(o.version, 10) || 1, createdAt: Date.now() } };
 }
 function normScript(o) {
   if (!o || !Array.isArray(o.groups)) throw new Error("Claude's reply didn't include a shot list.");
@@ -1444,7 +1449,7 @@ function contentHtml(c) {
   const filmed = vs.filter(x => x.st.done).length;
   const perDay = {}; vs.forEach(x => { if (x.v.day) perDay[x.v.day] = (perDay[x.v.day] || 0) + 1; });
   const byDay = Object.values(perDay).some(n => n > 1), dayNums = !byDay && Object.keys(perDay).length > 0;
-  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${dayNums && v.day ? v.day : v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${v.hooks ? v.hooks.length + ' hooks · ' : ''}${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
+  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${dayNums && v.day ? v.day : v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${v.hooks ? v.hooks.length + ' hooks · ' : ''}${v.cta ? 'CTA ' + esc(v.cta.keyword) + ' · ' : ''}${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
   let list = '';
   if (byDay) {
     const days = new Map(); vs.forEach(x => { const d = x.v.day || 0; if (!days.has(d)) days.set(d, []); days.get(d).push(x); });
@@ -1511,6 +1516,7 @@ function renderVideo(c, v) {
       ${v.hooks ? `<ol class="hooks">${v.hooks.map(h => `<li>“${esc(h)}”</li>`).join('')}</ol>` : v.hook ? `<p class="hook">“${esc(v.hook)}”</p>` : ''}
       <div class="tags">${v.hooks ? `<span>${v.hooks.length} hooks = ${v.hooks.length} videos</span>` : ''}<span>${esc(v.format)}</span><span>${v.seconds}s</span>${v.theme ? `<span>${esc(v.theme)}</span>` : ''}</div>
     </section>
+    ${v.cta ? `<section class="ctac"><span class="lbl">Call to action</span><p>Comment <b>${esc(v.cta.keyword)}</b> and get ${esc(v.cta.offer)}.</p><p class="small">Have this ready to send before you post.</p></section>` : ''}
     <p class="err" id="vErr" role="alert"></p>
     ${body}`;
   setShootDock(v, s);
@@ -1582,6 +1588,43 @@ $('#formEdit').addEventListener('submit', async ev => {
   await store.put('meta', 'script:' + vid, state.scripts.get(vid)).catch(() => {});
   editTarget = null; $('#dlgEdit').close(); route(); toast('Saved');
 });
+
+/* --- updating a ready-made plan in place --- */
+async function checkPlanUpdate(c) {
+  const p = c.plan; if (!p || !/^Ready-made/.test(p.prompt || '')) return;
+  try { if (!readyList) { const r = await fetch('plans/index.json', { cache: 'no-cache' }); if (!r.ok) return; readyList = await r.json(); } } catch (e) { return; }
+  const entry = readyList.find(x => x.id === (p.source || 'med-spa-owner-30'));
+  if (!entry || (entry.version || 1) <= (p.version || 1)) return;
+  if (location.hash !== '#c-' + c.id || $('.upd')) return;
+  const box = document.createElement('div'); box.className = 'note upd';
+  box.innerHTML = `<b>Script update:</b> ${esc(entry.changes || 'new scripts')}. Takes you've kept stay, except for shots whose words changed. <button class="btn small" type="button" data-act="updplan" data-file="${esc(entry.file)}">Update scripts</button>`;
+  const anchor = $('.plan'); if (anchor) anchor.before(box);
+}
+async function updatePlan(c, file, btn) {
+  btn.disabled = true; btn.textContent = 'Updating…';
+  try {
+    const res = await fetch(file, { cache: 'no-cache' }); if (!res.ok) throw 0;
+    const o = await res.json(), entry = (readyList || []).find(x => x.file === file) || {}, touch = entry.touch || ['close'];
+    const src = o.videos.filter(v => v && v.title); let refilm = 0;
+    for (let i = 0; i < c.plan.videos.length; i++) {
+      const v = c.plan.videos[i], nv = src.find(x => x.day && x.day === v.day) || src[i]; if (!nv) continue;
+      if (nv.cta && nv.cta.keyword) v.cta = { keyword: String(nv.cta.keyword).toUpperCase(), offer: String(nv.cta.offer || '') };
+      const old = state.scripts.get(v.id); if (!old || !nv.script) continue;
+      const fresh = normScript(nv.script), fs = shotsOf(fresh);
+      for (const m of shotsOf(old)) {
+        if (!touch.includes(m.role)) continue;
+        const f = fs.find(x => x.role === m.role && x.hook === m.hook && x.order === m.order); if (!f) continue;
+        if (f.lines !== m.lines) { const t = takeFor(v.id, m.id); if (t) { await dropTake(t); refilm++; } }
+        Object.assign(m, { lines: f.lines, seconds: f.seconds, direction: f.direction, tip: f.tip, checks: f.checks, edit: f.edit });
+      }
+      old.caption = fresh.caption;
+      await store.put('meta', 'script:' + v.id, old);
+    }
+    c.plan.version = parseInt(o.version, 10) || 1; c.plan.source = String(o.id || '');
+    await store.put('channels', c.id, c);
+    route(); toast(refilm ? `Scripts updated. ${refilm} shot${refilm > 1 ? 's' : ''} to film again` : 'Scripts updated');
+  } catch (e) { btn.disabled = false; btn.textContent = 'Update scripts'; toast("Couldn't update. Check your connection and try again."); }
+}
 
 /* --- the dock on studio pages --- */
 let dockShoot = null;
@@ -1859,6 +1902,7 @@ document.addEventListener('click', ev => {
   if (t.dataset.act) {
     const a = t.dataset.act, vf = location.hash.startsWith('#v-') ? findVideo(location.hash.slice(3)) : null;
     if (a === 'plan') return openPlan(chById(location.hash.slice(3)));
+    if (a === 'updplan') { const c = chById(location.hash.slice(3)); if (c) updatePlan(c, t.dataset.file, t); return; }
     if (a === 'write' && vf) return writeScript(vf.v.id);
     if (a === 'rewrite' && vf) { if (!t.dataset.armed) { t.dataset.armed = '1'; t.textContent = state.takes.some(x => x.videoId === vf.v.id) ? 'Tap again: this deletes the kept takes too' : 'Tap again to rewrite'; return; } state.scripts.delete(vf.v.id); store.del('meta', 'script:' + vf.v.id).catch(() => {}); return writeScript(vf.v.id); }
     const s = vf && state.scripts.get(vf.v.id);
