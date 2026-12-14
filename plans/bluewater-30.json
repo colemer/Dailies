@@ -1,6 +1,6 @@
 {
  "id": "bluewater-30",
- "version": 1,
+ "version": 2,
  "name": "BlueWater",
  "objective": "Grow Cole Merlino's personal brand as a med spa owner: launching, growing and running med spas",
  "audience": "Med spa owners, injectors thinking of opening their own, and people in aesthetics who want to grow",
@@ -78,12 +78,15 @@
     "Three decisions took our med spa from $575K to over $1.6 million."
    ],
    "format": "talking head",
-   "seconds": 53,
+   "seconds": 54,
    "theme": "Launch and growth",
    "day": 1,
    "cta": {
     "keyword": "PLAYBOOK",
-    "offer": "the full breakdown of all three changes"
+    "offer": "The Growth Playbook",
+    "product": "The Growth Playbook",
+    "price": 19,
+    "inside": "The three changes behind our year, with the timeline: when we hired, how we scaled ads month by month, and how we launched the membership."
    },
    "stats": [
     "2025: ~$575K",
@@ -259,8 +262,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 7,
-        "lines": "Comment PLAYBOOK below and I'll send you the full breakdown of all three changes.",
+        "seconds": 8,
+        "lines": "Comment PLAYBOOK below and I'll send you the link to my Growth Playbook. It's just $19.",
         "direction": "Point down at the comments",
         "tip": "Say PLAYBOOK slowly and clearly, then hold still for a second",
         "checks": [
@@ -272,7 +275,7 @@
       ]
      }
     ],
-    "caption": "Comment PLAYBOOK and I'll send you the full breakdown of all three changes. Three changes, one year. #medspa #medspaowner #medspagrowth #aestheticsbusiness",
+    "caption": "Comment PLAYBOOK for the Growth Playbook ($19). Three changes, one year. #medspa #medspaowner #medspagrowth #aestheticsbusiness",
     "proof": [
      "chart",
      "dashboard"
@@ -295,7 +298,10 @@
    "day": 2,
    "cta": {
     "keyword": "MEMBER",
-    "offer": "how I'd structure and price a med spa membership"
+    "offer": "Med Spa Membership Kit",
+    "product": "Med Spa Membership Kit",
+    "price": 19,
+    "inside": "Membership structure, pricing worksheet, the checkout pitch for the front desk, and member terms to adapt."
    },
    "stats": [
     "200+ MONTHLY MEMBERS",
@@ -472,7 +478,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment MEMBER below and I'll send you how I'd structure and price a med spa membership.",
+        "lines": "Comment MEMBER below and I'll send you the link to my Membership Kit. It's just $19.",
         "direction": "Point down at the comments",
         "tip": "Say MEMBER slowly and clearly, then hold still for a second",
         "checks": [
@@ -484,7 +490,7 @@
       ]
      }
     ],
-    "caption": "Comment MEMBER and I'll send you how I'd structure and price a med spa membership. Recurring revenue changes everything. #medspamembership #medspa #medspaowner #recurringrevenue",
+    "caption": "Comment MEMBER for the Med Spa Membership Kit ($19). Recurring revenue changes everything. #medspamembership #medspa #medspaowner #recurringrevenue",
     "proof": [
      "members",
      "dashboard"
@@ -507,7 +513,10 @@
    "day": 3,
    "cta": {
     "keyword": "RECORD",
-    "offer": "the checklist I'd use to plan a big month"
+    "offer": "Big Month Planner",
+    "product": "Big Month Planner",
+    "price": 12,
+    "inside": "A six-week countdown for lining up the promo, the staff schedule and the ad budget for a record month."
    },
    "stats": [
     "BEST MONTH: $200K+",
@@ -684,7 +693,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment RECORD below and I'll send you the checklist I'd use to plan a big month.",
+        "lines": "Comment RECORD below and I'll send you the link to my Big Month Planner. It's just $12.",
         "direction": "Point down at the comments",
         "tip": "Say RECORD slowly and clearly, then hold still for a second",
         "checks": [
@@ -696,7 +705,7 @@
       ]
      }
     ],
-    "caption": "Comment RECORD and I'll send you the checklist I'd use to plan a big month. Record months are planned months. #medspa #medspaowner #blackfriday #medspamarketing",
+    "caption": "Comment RECORD for the Big Month Planner ($12). Record months are planned months. #medspa #medspaowner #blackfriday #medspamarketing",
     "proof": [
      "dashboard",
      "opening"
@@ -719,7 +728,10 @@
    "day": 4,
    "cta": {
     "keyword": "READY",
-    "offer": "my checklist for knowing if you're ready for a second location"
+    "offer": "Second Location Readiness Scorecard",
+    "product": "Second Location Readiness Scorecard",
+    "price": 9,
+    "inside": "A yes-or-no scorecard for deciding whether you're ready to open another location."
    },
    "stats": [
     "RIVERSIDE OPENED NOV 2026",
@@ -896,7 +908,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment READY below and I'll send you my checklist for knowing if you're ready for a second location.",
+        "lines": "Comment READY below and I'll send you the link to my Second Location Scorecard. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say READY slowly and clearly, then hold still for a second",
         "checks": [
@@ -908,7 +920,7 @@
       ]
      }
     ],
-    "caption": "Comment READY and I'll send you my checklist for knowing if you're ready for a second location. Month one is a grind. Plan for it. #medspa #secondlocation #medspaowner #entrepreneur",
+    "caption": "Comment READY for the Second Location Readiness Scorecard ($9). Month one is a grind. Plan for it. #medspa #secondlocation #medspaowner #entrepreneur",
     "proof": [
      "opening",
      "locations"
@@ -931,7 +943,10 @@
    "day": 5,
    "cta": {
     "keyword": "ADS",
-    "offer": "what I'd fix before scaling a med spa's ad budget"
+    "offer": "Ad Scaling Checklist",
+    "product": "Ad Scaling Checklist",
+    "price": 12,
+    "inside": "What to fix in follow-up, scheduling and tracking before you raise your ad budget."
    },
    "stats": [
     "ADS: $2.6K \u2192 $27K A MONTH",
@@ -1108,7 +1123,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment ADS below and I'll send you what I'd fix before scaling a med spa's ad budget.",
+        "lines": "Comment ADS below and I'll send you the link to my Ad Scaling Checklist. It's just $12.",
         "direction": "Point down at the comments",
         "tip": "Say ADS slowly and clearly, then hold still for a second",
         "checks": [
@@ -1120,7 +1135,7 @@
       ]
      }
     ],
-    "caption": "Comment ADS and I'll send you what I'd fix before scaling a med spa's ad budget. Scale the follow-up first. #metaads #medspamarketing #facebookads #medspa",
+    "caption": "Comment ADS for the Ad Scaling Checklist ($12). Scale the follow-up first. #metaads #medspamarketing #facebookads #medspa",
     "proof": [
      "ads"
     ]
@@ -1137,12 +1152,15 @@
     "Cheap leads come down to one thing most med spas get wrong."
    ],
    "format": "talking head",
-   "seconds": 48,
+   "seconds": 49,
    "theme": "Marketing",
    "day": 6,
    "cta": {
     "keyword": "LEADS",
-    "offer": "my lead-form ad setup, step by step"
+    "offer": "Lead Ad Setup Guide",
+    "product": "Lead Ad Setup Guide",
+    "price": 15,
+    "inside": "Step-by-step Meta lead ad setup: campaign settings, a short lead form, offer examples and creative to test."
    },
    "stats": [
     "~$11 PER LEAD",
@@ -1318,8 +1336,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 7,
-        "lines": "Comment LEADS below and I'll send you my lead-form ad setup, step by step.",
+        "seconds": 8,
+        "lines": "Comment LEADS below and I'll send you the link to my Lead Ad Setup Guide. It's just $15.",
         "direction": "Point down at the comments",
         "tip": "Say LEADS slowly and clearly, then hold still for a second",
         "checks": [
@@ -1331,7 +1349,7 @@
       ]
      }
     ],
-    "caption": "Comment LEADS and I'll send you my lead-form ad setup, step by step. One treatment, one offer, one form. #metaads #medspamarketing #leadgeneration #medspa",
+    "caption": "Comment LEADS for the Lead Ad Setup Guide ($15). One treatment, one offer, one form. #metaads #medspamarketing #leadgeneration #medspa",
     "proof": [
      "ads"
     ]
@@ -1353,7 +1371,10 @@
    "day": 7,
    "cta": {
     "keyword": "SCRIPT",
-    "offer": "the exact text and call script for new leads"
+    "offer": "Speed-to-Lead Script Pack",
+    "product": "Speed-to-Lead Script Pack",
+    "price": 10,
+    "inside": "The first text, the call script and a 7-day follow-up sequence for new leads."
    },
    "stats": [
     "1,000+ LEADS A MONTH",
@@ -1530,7 +1551,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment SCRIPT below and I'll send you the exact text and call script for new leads.",
+        "lines": "Comment SCRIPT below and I'll send you the link to my Speed-to-Lead Script Pack. It's just $10.",
         "direction": "Point down at the comments",
         "tip": "Say SCRIPT slowly and clearly, then hold still for a second",
         "checks": [
@@ -1542,7 +1563,7 @@
       ]
      }
     ],
-    "caption": "Comment SCRIPT and I'll send you the exact text and call script for new leads. Five minutes. That's the window. #medspa #speedtolead #medspamarketing #medspaowner",
+    "caption": "Comment SCRIPT for the Speed-to-Lead Script Pack ($10). Five minutes. That's the window. #medspa #speedtolead #medspamarketing #medspaowner",
     "proof": [
      "ads",
      "calendar"
@@ -1565,7 +1586,10 @@
    "day": 8,
    "cta": {
     "keyword": "HIRE",
-    "offer": "my injector interview questions and how to run a mock consult"
+    "offer": "Injector Hiring Kit",
+    "product": "Injector Hiring Kit",
+    "price": 15,
+    "inside": "Job post, interview questions and a mock-consult scorecard for hiring injectors."
    },
    "stats": [
     "8 INJECTORS \u00b7 TEAM OF 17",
@@ -1742,7 +1766,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment HIRE below and I'll send you my injector interview questions and how to run a mock consult.",
+        "lines": "Comment HIRE below and I'll send you the link to my Injector Hiring Kit. It's just $15.",
         "direction": "Point down at the comments",
         "tip": "Say HIRE slowly and clearly, then hold still for a second",
         "checks": [
@@ -1754,7 +1778,7 @@
       ]
      }
     ],
-    "caption": "Comment HIRE and I'll send you my injector interview questions and how to run a mock consult. Build the chairs before you fill them. #medspa #hiring #injector #medspaowner",
+    "caption": "Comment HIRE for the Injector Hiring Kit ($15). Build the chairs before you fill them. #medspa #hiring #injector #medspaowner",
     "proof": [
      "team"
     ]
@@ -1776,7 +1800,10 @@
    "day": 9,
    "cta": {
     "keyword": "PLAN",
-    "offer": "the actual treatment plan template we give every single patient at our med spas"
+    "offer": "12-Month Treatment Plan Template",
+    "product": "12-Month Treatment Plan Template",
+    "price": 10,
+    "inside": "A fill-in 12-month treatment plan: visits, treatments, timing and pricing, ready to hand to a patient. Blank template, no patient information."
    },
    "stats": [
     "HALF OF PATIENTS COME BACK",
@@ -1953,7 +1980,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 10,
-        "lines": "Comment PLAN below and I'll send you the actual treatment plan template we give every single patient at our med spas.",
+        "lines": "Comment PLAN below and I'll send you the link to the 12-month treatment plan template we use for every patient. It's just $10.",
         "direction": "Point down at the comments",
         "tip": "Say PLAN slowly and clearly, then hold still for a second",
         "checks": [
@@ -1965,7 +1992,7 @@
       ]
      }
     ],
-    "caption": "Comment PLAN and I'll send you the actual treatment plan template we give every single patient at our med spas. Sell plans, not appointments. #medspa #medspaowner #patientexperience #aesthetics",
+    "caption": "Comment PLAN for the 12-Month Treatment Plan Template ($10). Sell plans, not appointments. #medspa #medspaowner #patientexperience #aesthetics",
     "proof": [
      "calendar"
     ]
@@ -1987,7 +2014,10 @@
    "day": 10,
    "cta": {
     "keyword": "REVIEWS",
-    "offer": "the review request text and exactly when to send it"
+    "offer": "Review Request Pack",
+    "product": "Review Request Pack",
+    "price": 7,
+    "inside": "The review request text, when to send it, and replies for good and bad reviews."
    },
    "stats": [
     "4.9 STARS \u00b7 290+ GOOGLE REVIEWS"
@@ -2163,7 +2193,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment REVIEWS below and I'll send you the review request text and exactly when to send it.",
+        "lines": "Comment REVIEWS below and I'll send you the link to my Review Request Pack. It's just $7.",
         "direction": "Point down at the comments",
         "tip": "Say REVIEWS slowly and clearly, then hold still for a second",
         "checks": [
@@ -2175,7 +2205,7 @@
       ]
      }
     ],
-    "caption": "Comment REVIEWS and I'll send you the review request text and exactly when to send it. Ask when they're happiest. #googlereviews #medspa #medspamarketing #localbusiness",
+    "caption": "Comment REVIEWS for the Review Request Pack ($7). Ask when they're happiest. #googlereviews #medspa #medspamarketing #localbusiness",
     "proof": [
      "reviews"
     ]
@@ -2192,12 +2222,15 @@
     "If your calendar is chaos, this is for you."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 51,
    "theme": "Operations",
    "day": 11,
    "cta": {
     "keyword": "CALENDAR",
-    "offer": "my calendar setup for a busy med spa"
+    "offer": "Med Spa Calendar Blueprint",
+    "product": "Med Spa Calendar Blueprint",
+    "price": 12,
+    "inside": "How to block a busy med spa's schedule by treatment type, with consult slots and a waitlist."
    },
    "stats": [
     "700+ APPOINTMENTS A MONTH",
@@ -2373,8 +2406,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 7,
-        "lines": "Comment CALENDAR below and I'll send you my calendar setup for a busy med spa.",
+        "seconds": 8,
+        "lines": "Comment CALENDAR below and I'll send you the link to my Calendar Blueprint. It's just $12.",
         "direction": "Point down at the comments",
         "tip": "Say CALENDAR slowly and clearly, then hold still for a second",
         "checks": [
@@ -2386,7 +2419,7 @@
       ]
      }
     ],
-    "caption": "Comment CALENDAR and I'll send you my calendar setup for a busy med spa. Design the calendar, don't just fill it. #medspa #scheduling #medspaowner #operations",
+    "caption": "Comment CALENDAR for the Med Spa Calendar Blueprint ($12). Design the calendar, don't just fill it. #medspa #scheduling #medspaowner #operations",
     "proof": [
      "calendar"
     ]
@@ -2403,12 +2436,15 @@
     "The software you start with probably isn't the software you'll grow with."
    ],
    "format": "talking head",
-   "seconds": 52,
+   "seconds": 54,
    "theme": "Operations",
    "day": 12,
    "cta": {
     "keyword": "SWITCH",
-    "offer": "my checklist for switching booking software"
+    "offer": "Software Switch Checklist",
+    "product": "Software Switch Checklist",
+    "price": 9,
+    "inside": "Everything to export, test and train before switching booking software."
    },
    "stats": [
     "NEW SYSTEM: AUG 2026",
@@ -2584,8 +2620,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Comment SWITCH below and I'll send you my checklist for switching booking software.",
+        "seconds": 8,
+        "lines": "Comment SWITCH below and I'll send you the link to my Software Switch Checklist. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say SWITCH slowly and clearly, then hold still for a second",
         "checks": [
@@ -2597,7 +2633,7 @@
       ]
      }
     ],
-    "caption": "Comment SWITCH and I'll send you my checklist for switching booking software. Plan the switch like an opening. #medspa #medspaowner #software #operations",
+    "caption": "Comment SWITCH for the Software Switch Checklist ($9). Plan the switch like an opening. #medspa #medspaowner #software #operations",
     "proof": [
      "calendar",
      "members"
@@ -2620,7 +2656,10 @@
    "day": 13,
    "cta": {
     "keyword": "MENU",
-    "offer": "the questions to ask before adding or cutting any service"
+    "offer": "Service Menu Audit",
+    "product": "Service Menu Audit",
+    "price": 9,
+    "inside": "A worksheet for deciding which services to add, keep or cut."
    },
    "stats": [
     "REVENUE NEARLY TRIPLED IN 2026"
@@ -2796,7 +2835,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment MENU below and I'll send you the questions to ask before adding or cutting any service.",
+        "lines": "Comment MENU below and I'll send you the link to my Service Menu Audit. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say MENU slowly and clearly, then hold still for a second",
         "checks": [
@@ -2808,7 +2847,7 @@
       ]
      }
     ],
-    "caption": "Comment MENU and I'll send you the questions to ask before adding or cutting any service. Focus beats variety. #medspa #medspaowner #businessstrategy #aestheticsbusiness",
+    "caption": "Comment MENU for the Service Menu Audit ($9). Focus beats variety. #medspa #medspaowner #businessstrategy #aestheticsbusiness",
     "proof": [
      "chart"
     ]
@@ -2830,7 +2869,10 @@
    "day": 14,
    "cta": {
     "keyword": "NUMBERS",
-    "offer": "a simple sheet for working out your cost per new patient"
+    "offer": "Cost-Per-Patient Calculator",
+    "product": "Cost-Per-Patient Calculator",
+    "price": 9,
+    "inside": "A spreadsheet that works out what each new patient costs you and what they're worth over a year."
    },
    "stats": [
     "150-250 NEW PATIENTS A MONTH",
@@ -3007,7 +3049,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment NUMBERS below and I'll send you a simple sheet for working out your cost per new patient.",
+        "lines": "Comment NUMBERS below and I'll send you the link to my Cost-Per-Patient Calculator. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say NUMBERS slowly and clearly, then hold still for a second",
         "checks": [
@@ -3019,7 +3061,7 @@
       ]
      }
     ],
-    "caption": "Comment NUMBERS and I'll send you a simple sheet for working out your cost per new patient. Know what a patient costs you. #medspamarketing #medspa #medspaowner #businessnumbers",
+    "caption": "Comment NUMBERS for the Cost-Per-Patient Calculator ($9). Know what a patient costs you. #medspamarketing #medspa #medspaowner #businessnumbers",
     "proof": [
      "ads"
     ]
@@ -3036,12 +3078,15 @@
     "If you only look at your bank account, you're flying blind."
    ],
    "format": "talking head",
-   "seconds": 43,
+   "seconds": 46,
    "theme": "Money",
    "day": 15,
    "cta": {
     "keyword": "SCORECARD",
-    "offer": "my weekly scorecard"
+    "offer": "Weekly Owner Scorecard",
+    "product": "Weekly Owner Scorecard",
+    "price": 12,
+    "inside": "A spreadsheet for the four numbers to check every Monday."
    },
    "stats": [
     "$1.6M+ IN SALES THIS YEAR",
@@ -3217,8 +3262,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 5,
-        "lines": "Comment SCORECARD below and I'll send you my weekly scorecard.",
+        "seconds": 8,
+        "lines": "Comment SCORECARD below and I'll send you the link to my Weekly Owner Scorecard. It's just $12.",
         "direction": "Point down at the comments",
         "tip": "Say SCORECARD slowly and clearly, then hold still for a second",
         "checks": [
@@ -3230,7 +3275,7 @@
       ]
      }
     ],
-    "caption": "Comment SCORECARD and I'll send you my weekly scorecard. Four numbers every Monday. #medspaowner #medspa #kpis #smallbusiness",
+    "caption": "Comment SCORECARD for the Weekly Owner Scorecard ($12). Four numbers every Monday. #medspaowner #medspa #kpis #smallbusiness",
     "proof": [
      "dashboard"
     ]
@@ -3252,7 +3297,10 @@
    "day": 16,
    "cta": {
     "keyword": "DESK",
-    "offer": "the front desk script for consults, rebooking and memberships"
+    "offer": "Front Desk Script Pack",
+    "product": "Front Desk Script Pack",
+    "price": 15,
+    "inside": "Scripts for booking consults, rebooking at checkout and offering the membership."
    },
    "stats": [
     "700+ APPOINTMENTS A MONTH",
@@ -3429,7 +3477,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment DESK below and I'll send you the front desk script for consults, rebooking and memberships.",
+        "lines": "Comment DESK below and I'll send you the link to my Front Desk Script Pack. It's just $15.",
         "direction": "Point down at the comments",
         "tip": "Say DESK slowly and clearly, then hold still for a second",
         "checks": [
@@ -3441,7 +3489,7 @@
       ]
      }
     ],
-    "caption": "Comment DESK and I'll send you the front desk script for consults, rebooking and memberships. The front desk is the sales team. #medspa #frontdesk #medspaowner #customerexperience",
+    "caption": "Comment DESK for the Front Desk Script Pack ($15). The front desk is the sales team. #medspa #frontdesk #medspaowner #customerexperience",
     "proof": [
      "team",
      "locations"
@@ -3464,7 +3512,10 @@
    "day": 17,
    "cta": {
     "keyword": "POLICY",
-    "offer": "the cancellation policy and reminder texts that cut no-shows"
+    "offer": "No-Show Policy Pack",
+    "product": "No-Show Policy Pack",
+    "price": 9,
+    "inside": "A cancellation policy template plus the reminder and confirmation texts."
    },
    "stats": [
     "700+ APPOINTMENTS A MONTH",
@@ -3641,7 +3692,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment POLICY below and I'll send you the cancellation policy and reminder texts that cut no-shows.",
+        "lines": "Comment POLICY below and I'll send you the link to my No-Show Policy Pack. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say POLICY slowly and clearly, then hold still for a second",
         "checks": [
@@ -3653,7 +3704,7 @@
       ]
      }
     ],
-    "caption": "Comment POLICY and I'll send you the cancellation policy and reminder texts that cut no-shows. Empty chairs don't come back. #medspa #noshows #medspaowner #operations",
+    "caption": "Comment POLICY for the No-Show Policy Pack ($9). Empty chairs don't come back. #medspa #noshows #medspaowner #operations",
     "proof": [
      "calendar"
     ]
@@ -3675,7 +3726,10 @@
    "day": 18,
    "cta": {
     "keyword": "ROLES",
-    "offer": "a simple template for splitting roles in a family business"
+    "offer": "Family Business Roles Sheet",
+    "product": "Family Business Roles Sheet",
+    "price": 7,
+    "inside": "A one-page template for splitting roles and decisions in a family business."
    },
    "stats": [
     "8 INJECTORS \u00b7 TEAM OF 17",
@@ -3852,7 +3906,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment ROLES below and I'll send you a simple template for splitting roles in a family business.",
+        "lines": "Comment ROLES below and I'll send you the link to my Family Business Roles Sheet. It's just $7.",
         "direction": "Point down at the comments",
         "tip": "Say ROLES slowly and clearly, then hold still for a second",
         "checks": [
@@ -3864,7 +3918,7 @@
       ]
      }
     ],
-    "caption": "Comment ROLES and I'll send you a simple template for splitting roles in a family business. Family business, real rules. #familybusiness #medspa #medspaowner #entrepreneur",
+    "caption": "Comment ROLES for the Family Business Roles Sheet ($7). Family business, real rules. #familybusiness #medspa #medspaowner #entrepreneur",
     "proof": [
      "team"
     ]
@@ -3881,12 +3935,15 @@
     "Every med spa starts small. Here's how ours grew."
    ],
    "format": "talking head",
-   "seconds": 55,
+   "seconds": 54,
    "theme": "Launch and growth",
    "day": 19,
    "cta": {
     "keyword": "START",
-    "offer": "the steps in order, and what I'd do first if I started today"
+    "offer": "Med Spa Growth Roadmap",
+    "product": "Med Spa Growth Roadmap",
+    "price": 19,
+    "inside": "The growth steps in the order we took them, and what to do first at each stage."
    },
    "stats": [
     "JUNE 2024: UNDER $10K",
@@ -4062,8 +4119,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 9,
-        "lines": "Comment START below and I'll send you the steps in order, and what I'd do first if I started today.",
+        "seconds": 8,
+        "lines": "Comment START below and I'll send you the link to my Med Spa Growth Roadmap. It's just $19.",
         "direction": "Point down at the comments",
         "tip": "Say START slowly and clearly, then hold still for a second",
         "checks": [
@@ -4075,7 +4132,7 @@
       ]
      }
     ],
-    "caption": "Comment START and I'll send you the steps in order, and what I'd do first if I started today. Every med spa starts small. #medspa #medspaowner #growth #entrepreneur",
+    "caption": "Comment START for the Med Spa Growth Roadmap ($19). Every med spa starts small. #medspa #medspaowner #growth #entrepreneur",
     "proof": [
      "chart"
     ]
@@ -4092,12 +4149,15 @@
     "Everything I wish I knew before we opened in 2024."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 50,
    "theme": "Launch and growth",
    "day": 20,
    "cta": {
     "keyword": "LESSONS",
-    "offer": "my year-one checklist for new med spa owners"
+    "offer": "Year-One Checklist",
+    "product": "Year-One Checklist",
+    "price": 9,
+    "inside": "The checklist for a new med spa's first year: cash, marketing and first hires."
    },
    "stats": [
     "JUNE 2024: UNDER $10K",
@@ -4273,8 +4333,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 7,
-        "lines": "Comment LESSONS below and I'll send you my year-one checklist for new med spa owners.",
+        "seconds": 8,
+        "lines": "Comment LESSONS below and I'll send you the link to my Year-One Checklist. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say LESSONS slowly and clearly, then hold still for a second",
         "checks": [
@@ -4286,7 +4346,7 @@
       ]
      }
     ],
-    "caption": "Comment LESSONS and I'll send you my year-one checklist for new med spa owners. Year one builds the machine. #medspa #medspaowner #newbusiness #lessons",
+    "caption": "Comment LESSONS for the Year-One Checklist ($9). Year one builds the machine. #medspa #medspaowner #newbusiness #lessons",
     "proof": [
      "chart",
      "locations"
@@ -4309,7 +4369,10 @@
    "day": 21,
    "cta": {
     "keyword": "PROMO",
-    "offer": "how to plan a promotion that brings patients back"
+    "offer": "Promo Planner",
+    "product": "Promo Planner",
+    "price": 12,
+    "inside": "Bundle and prepaid-credit promo structures, a timeline and the announcement texts."
    },
    "stats": [
     "BEST MONTH: $200K+",
@@ -4486,7 +4549,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment PROMO below and I'll send you how to plan a promotion that brings patients back.",
+        "lines": "Comment PROMO below and I'll send you the link to my Promo Planner. It's just $12.",
         "direction": "Point down at the comments",
         "tip": "Say PROMO slowly and clearly, then hold still for a second",
         "checks": [
@@ -4498,7 +4561,7 @@
       ]
      }
     ],
-    "caption": "Comment PROMO and I'll send you how to plan a promotion that brings patients back. Promos that bring patients back. #medspa #blackfriday #medspamarketing #medspaowner",
+    "caption": "Comment PROMO for the Promo Planner ($12). Promos that bring patients back. #medspa #blackfriday #medspamarketing #medspaowner",
     "proof": [
      "dashboard"
     ]
@@ -4520,7 +4583,10 @@
    "day": 22,
    "cta": {
     "keyword": "CAMERA",
-    "offer": "my phone filming setup and the first ten videos I'd make"
+    "offer": "Owner Content Starter Kit",
+    "product": "Owner Content Starter Kit",
+    "price": 12,
+    "inside": "Phone filming setup, hook templates and 30 video ideas for med spa owners."
    },
    "stats": [
     "~3,000 PATIENTS",
@@ -4697,7 +4763,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment CAMERA below and I'll send you my phone filming setup and the first ten videos I'd make.",
+        "lines": "Comment CAMERA below and I'll send you the link to my Owner Content Kit. It's just $12.",
         "direction": "Point down at the comments",
         "tip": "Say CAMERA slowly and clearly, then hold still for a second",
         "checks": [
@@ -4709,7 +4775,7 @@
       ]
      }
     ],
-    "caption": "Comment CAMERA and I'll send you my phone filming setup and the first ten videos I'd make. Show up on camera. #medspaowner #personalbrand #medspa #buildinpublic",
+    "caption": "Comment CAMERA for the Owner Content Starter Kit ($12). Show up on camera. #medspaowner #personalbrand #medspa #buildinpublic",
     "proof": [
      "locations",
      "team"
@@ -4727,12 +4793,15 @@
     "Your injector might be great at treating and bad at consults."
    ],
    "format": "talking head",
-   "seconds": 49,
+   "seconds": 51,
    "theme": "Operations",
    "day": 23,
    "cta": {
     "keyword": "CONSULT",
-    "offer": "the consult structure, step by step"
+    "offer": "Consult Script",
+    "product": "Consult Script",
+    "price": 15,
+    "inside": "The consult structure step by step, with the questions to ask and how to close with a plan."
    },
    "stats": [
     "150-250 NEW PATIENTS A MONTH",
@@ -4908,8 +4977,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 6,
-        "lines": "Comment CONSULT below and I'll send you the consult structure, step by step.",
+        "seconds": 8,
+        "lines": "Comment CONSULT below and I'll send you the link to my Consult Script. It's just $15.",
         "direction": "Point down at the comments",
         "tip": "Say CONSULT slowly and clearly, then hold still for a second",
         "checks": [
@@ -4921,7 +4990,7 @@
       ]
      }
     ],
-    "caption": "Comment CONSULT and I'll send you the consult structure, step by step. Clarity books. #medspa #consultation #medspaowner #sales",
+    "caption": "Comment CONSULT for the Consult Script ($15). Clarity books. #medspa #consultation #medspaowner #sales",
     "proof": [
      "reviews"
     ]
@@ -4943,7 +5012,10 @@
    "day": 24,
    "cta": {
     "keyword": "OFFER",
-    "offer": "a one-page guide to picking and pricing your front-door offer"
+    "offer": "Front-Door Offer Builder",
+    "product": "Front-Door Offer Builder",
+    "price": 9,
+    "inside": "A worksheet for picking and pricing your entry offer and tracking who comes back."
    },
    "stats": [
     "150-250 NEW PATIENTS A MONTH",
@@ -5120,7 +5192,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment OFFER below and I'll send you a one-page guide to picking and pricing your front-door offer.",
+        "lines": "Comment OFFER below and I'll send you the link to my Front-Door Offer Builder. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say OFFER slowly and clearly, then hold still for a second",
         "checks": [
@@ -5132,7 +5204,7 @@
       ]
      }
     ],
-    "caption": "Comment OFFER and I'll send you a one-page guide to picking and pricing your front-door offer. The first visit starts the plan. #medspamarketing #medspa #offers #medspaowner",
+    "caption": "Comment OFFER for the Front-Door Offer Builder ($9). The first visit starts the plan. #medspamarketing #medspa #offers #medspaowner",
     "proof": [
      "ads"
     ]
@@ -5149,12 +5221,15 @@
     "The cheapest way to grow a med spa is to stop losing good people."
    ],
    "format": "talking head",
-   "seconds": 51,
+   "seconds": 50,
    "theme": "Team",
    "day": 25,
    "cta": {
     "keyword": "TEAM",
-    "offer": "the questions to ask your team before they ever think about leaving"
+    "offer": "Stay Interview Kit",
+    "product": "Stay Interview Kit",
+    "price": 9,
+    "inside": "The questions to ask your team before they think about leaving, and a growth-path template."
    },
    "stats": [
     "8 INJECTORS \u00b7 TEAM OF 17",
@@ -5330,8 +5405,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 9,
-        "lines": "Comment TEAM below and I'll send you the questions to ask your team before they ever think about leaving.",
+        "seconds": 8,
+        "lines": "Comment TEAM below and I'll send you the link to my Stay Interview Kit. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say TEAM slowly and clearly, then hold still for a second",
         "checks": [
@@ -5343,7 +5418,7 @@
       ]
      }
     ],
-    "caption": "Comment TEAM and I'll send you the questions to ask your team before they ever think about leaving. Keep your people, keep your patients. #medspa #teamculture #medspaowner #leadership",
+    "caption": "Comment TEAM for the Stay Interview Kit ($9). Keep your people, keep your patients. #medspa #teamculture #medspaowner #leadership",
     "proof": [
      "team"
     ]
@@ -5360,12 +5435,15 @@
     "The best med spas get busy before the slow month starts."
    ],
    "format": "talking head",
-   "seconds": 47,
+   "seconds": 50,
    "theme": "Money",
    "day": 26,
    "cta": {
     "keyword": "SLOW",
-    "offer": "my slow-month playbook"
+    "offer": "Slow-Month Playbook",
+    "product": "Slow-Month Playbook",
+    "price": 12,
+    "inside": "How to find your slow months and plan promos, membership pushes and reminders ahead of them."
    },
    "stats": [
     "$1.6M+ IN SALES THIS YEAR",
@@ -5541,8 +5619,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 5,
-        "lines": "Comment SLOW below and I'll send you my slow-month playbook.",
+        "seconds": 8,
+        "lines": "Comment SLOW below and I'll send you the link to my Slow-Month Playbook. It's just $12.",
         "direction": "Point down at the comments",
         "tip": "Say SLOW slowly and clearly, then hold still for a second",
         "checks": [
@@ -5554,7 +5632,7 @@
       ]
      }
     ],
-    "caption": "Comment SLOW and I'll send you my slow-month playbook. Plan the dip before it hits. #medspa #medspaowner #cashflow #smallbusiness",
+    "caption": "Comment SLOW for the Slow-Month Playbook ($12). Plan the dip before it hits. #medspa #medspaowner #cashflow #smallbusiness",
     "proof": [
      "chart"
     ]
@@ -5571,12 +5649,15 @@
     "Your reputation takes years to build and one bad day to lose."
    ],
    "format": "talking head",
-   "seconds": 50,
+   "seconds": 52,
    "theme": "Launch and growth",
    "day": 27,
    "cta": {
     "keyword": "SAFE",
-    "offer": "the questions to bring to a healthcare attorney before you open"
+    "offer": "Pre-Opening Attorney Question List",
+    "product": "Pre-Opening Attorney Question List",
+    "price": 9,
+    "inside": "The questions to bring to a healthcare attorney before you open. A checklist, not legal advice."
    },
    "stats": [
     "11,000+ VISITS",
@@ -5752,8 +5833,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 8,
-        "lines": "Comment SAFE below and I'll send you the questions to bring to a healthcare attorney before you open.",
+        "seconds": 10,
+        "lines": "Comment SAFE below and I'll send you the link to my pre-opening question list for your healthcare attorney. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say SAFE slowly and clearly, then hold still for a second",
         "checks": [
@@ -5765,7 +5846,7 @@
       ]
      }
     ],
-    "caption": "Comment SAFE and I'll send you the questions to bring to a healthcare attorney before you open. Safety first, growth second. #medspa #medspaowner #compliance #aesthetics",
+    "caption": "Comment SAFE for the Pre-Opening Attorney Question List ($9). Safety first, growth second. #medspa #medspaowner #compliance #aesthetics",
     "proof": [
      "locations"
     ]
@@ -5787,7 +5868,10 @@
    "day": 28,
    "cta": {
     "keyword": "RETURN",
-    "offer": "the win-back text for patients who haven't come back"
+    "offer": "Win-Back Text Pack",
+    "product": "Win-Back Text Pack",
+    "price": 9,
+    "inside": "Texts for bringing back patients who came once, sent from their injector."
    },
    "stats": [
     "HALF OF PATIENTS COME BACK",
@@ -5964,7 +6048,7 @@
         "frame": "chest",
         "framing": "Arm's length",
         "seconds": 8,
-        "lines": "Comment RETURN below and I'll send you the win-back text for patients who haven't come back.",
+        "lines": "Comment RETURN below and I'll send you the link to my Win-Back Text Pack. It's just $9.",
         "direction": "Point down at the comments",
         "tip": "Say RETURN slowly and clearly, then hold still for a second",
         "checks": [
@@ -5976,7 +6060,7 @@
       ]
      }
     ],
-    "caption": "Comment RETURN and I'll send you the win-back text for patients who haven't come back. Your best growth is already in your patient list. #medspa #retention #medspaowner #marketing",
+    "caption": "Comment RETURN for the Win-Back Text Pack ($9). Your best growth is already in your patient list. #medspa #retention #medspaowner #marketing",
     "proof": [
      "calendar"
     ]
@@ -5993,12 +6077,15 @@
     "The secret to a second location is making the first one boring."
    ],
    "format": "talking head",
-   "seconds": 53,
+   "seconds": 52,
    "theme": "Launch and growth",
    "day": 29,
    "cta": {
     "keyword": "SYSTEMS",
-    "offer": "the list of what to write down before you open a second location"
+    "offer": "SOP Starter Pack",
+    "product": "SOP Starter Pack",
+    "price": 19,
+    "inside": "Templates for writing down booking, consults, follow-up, and opening and closing each day."
    },
    "stats": [
     "RIVERSIDE OPENED NOV 2026",
@@ -6174,8 +6261,8 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 9,
-        "lines": "Comment SYSTEMS below and I'll send you the list of what to write down before you open a second location.",
+        "seconds": 8,
+        "lines": "Comment SYSTEMS below and I'll send you the link to my SOP Starter Pack. It's just $19.",
         "direction": "Point down at the comments",
         "tip": "Say SYSTEMS slowly and clearly, then hold still for a second",
         "checks": [
@@ -6187,7 +6274,7 @@
       ]
      }
     ],
-    "caption": "Comment SYSTEMS and I'll send you the list of what to write down before you open a second location. Write it down so it can be copied. #medspa #secondlocation #systems #medspaowner",
+    "caption": "Comment SYSTEMS for the SOP Starter Pack ($19). Write it down so it can be copied. #medspa #secondlocation #systems #medspaowner",
     "proof": [
      "opening",
      "locations"
@@ -6205,12 +6292,15 @@
     "Every system, every hire, every ad comes back to one thing."
    ],
    "format": "talking head",
-   "seconds": 45,
+   "seconds": 48,
    "theme": "Launch and growth",
    "day": 30,
    "cta": {
-    "keyword": "TRUST",
-    "offer": "everything from this series in one place"
+    "keyword": "TOOLKIT",
+    "offer": "The Med Spa Owner's Toolkit",
+    "product": "The Med Spa Owner's Toolkit",
+    "price": 97,
+    "inside": "All 29 products from the series in one bundle."
    },
    "stats": [
     "~3,000 PATIENTS",
@@ -6386,20 +6476,20 @@
         "camera": "front",
         "frame": "chest",
         "framing": "Arm's length",
-        "seconds": 7,
-        "lines": "Comment TRUST below and I'll send you everything from this series in one place.",
+        "seconds": 10,
+        "lines": "Comment TOOLKIT below and I'll send you the link to every template from this series in one bundle. It's just $97.",
         "direction": "Point down at the comments",
-        "tip": "Say TRUST slowly and clearly, then hold still for a second",
+        "tip": "Say TOOLKIT slowly and clearly, then hold still for a second",
         "checks": [
-         "TRUST is easy to hear",
+         "TOOLKIT is easy to hear",
          "Ends cleanly"
         ],
-        "edit": "Show COMMENT \"TRUST\" BELOW on screen for this whole clip."
+        "edit": "Show COMMENT \"TOOLKIT\" BELOW on screen for this whole clip."
        }
       ]
      }
     ],
-    "caption": "Comment TRUST and I'll send you everything from this series in one place. It all comes back to trust. #medspa #medspaowner #buildinpublic #aesthetics",
+    "caption": "Comment TOOLKIT for the Med Spa Owner's Toolkit ($97). It all comes back to trust. #medspa #medspaowner #buildinpublic #aesthetics",
     "proof": [
      "locations",
      "team"

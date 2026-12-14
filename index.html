@@ -359,6 +359,7 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 .upd{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--text)}
 .ctac{background:var(--surface);border:1px solid color-mix(in srgb,var(--ch) 45%,transparent);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .ctac p{font-size:15.5px;overflow-wrap:anywhere}
+.ctac .price{font:700 13px/1 var(--body);background:var(--ok);color:#0a0a0e;padding:5px 8px;border-radius:999px;margin-left:4px;white-space:nowrap}
 .stats-pop{display:flex;flex-wrap:wrap;gap:6px}
 .stats-pop span{font:700 12.5px/1 var(--body);padding:8px 10px;border-radius:8px;background:#ffd747;color:#141414}
 .ctac b{color:var(--ch);font-weight:700;letter-spacing:.02em}
@@ -1274,6 +1275,7 @@ $('#manUse').addEventListener('click', () => {
 });
 $('#dlgManual').addEventListener('close', () => { if (manual) { const m = manual; manual = null; const e = new Error('cancelled'); e.name = 'AbortError'; m.reject(e); } });
 
+const ctaOf = x => ({ keyword: String(x.keyword).toUpperCase(), offer: String(x.offer || ''), product: String(x.product || ''), price: x.price ? Number(x.price) : 0, inside: String(x.inside || '') });
 function normPlan(o, prompt) {
   if (!o || !Array.isArray(o.videos) || !o.videos.length) throw new Error("Claude's reply didn't include a list of videos.");
   const themes = (o.themes || []).filter(t => t && t.name).slice(0, 6).map(t => ({ name: String(t.name), about: String(t.about || '') }));
@@ -1282,7 +1284,7 @@ function normPlan(o, prompt) {
     const out = { id: `${base}v${i}`, n: i + 1, title: String(v.title), hook: String(v.hook || ''), format: String(v.format || 'talking head'), seconds: clampInt(v.seconds, 5, 180, 30), theme: String(v.theme || ''), day: Math.max(0, parseInt(v.day, 10) || 0) };
     if (Array.isArray(v.hooks) && v.hooks.length > 1) out.hooks = v.hooks.map(String).filter(Boolean).slice(0, 9);
     if (Array.isArray(v.stats) && v.stats.length) out.stats = v.stats.map(String).slice(0, 4);
-    if (v.cta && v.cta.keyword) out.cta = { keyword: String(v.cta.keyword).toUpperCase(), offer: String(v.cta.offer || '') };
+    if (v.cta && v.cta.keyword) out.cta = ctaOf(v.cta);
     return out;
   });
   const proofLibrary = (Array.isArray(o.proofLibrary) ? o.proofLibrary : []).filter(x => x && x.key).map(x => ({ key: String(x.key), label: String(x.label || x.key) }));
@@ -1452,7 +1454,7 @@ function contentHtml(c) {
   const filmed = vs.filter(x => x.st.done).length;
   const perDay = {}; vs.forEach(x => { if (x.v.day) perDay[x.v.day] = (perDay[x.v.day] || 0) + 1; });
   const byDay = Object.values(perDay).some(n => n > 1), dayNums = !byDay && Object.keys(perDay).length > 0;
-  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${dayNums && v.day ? v.day : v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${v.hooks ? v.hooks.length + ' hooks · ' : ''}${v.cta ? 'CTA ' + esc(v.cta.keyword) + ' · ' : ''}${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
+  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${dayNums && v.day ? v.day : v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${v.hooks ? v.hooks.length + ' hooks · ' : ''}${v.cta ? 'CTA ' + esc(v.cta.keyword) + (v.cta.price ? ' $' + v.cta.price : '') + ' · ' : ''}${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
   let list = '';
   if (byDay) {
     const days = new Map(); vs.forEach(x => { const d = x.v.day || 0; if (!days.has(d)) days.set(d, []); days.get(d).push(x); });
@@ -1520,7 +1522,7 @@ function renderVideo(c, v) {
       <div class="tags">${v.hooks ? `<span>${v.hooks.length} hooks = ${v.hooks.length} videos</span>` : ''}<span>${esc(v.format)}</span><span>${v.seconds}s</span>${v.theme ? `<span>${esc(v.theme)}</span>` : ''}</div>
     </section>
     ${v.stats ? `<section class="ctac"><span class="lbl">Proof that pops up over your intro</span><div class="stats-pop">${v.stats.map(x => `<span>${esc(x)}</span>`).join('')}</div></section>` : ''}
-    ${v.cta ? `<section class="ctac"><span class="lbl">Call to action</span><p>Comment <b>${esc(v.cta.keyword)}</b> and get ${esc(v.cta.offer)}.</p><p class="small">Have this ready to send before you post.</p></section>` : ''}
+    ${v.cta ? `<section class="ctac"><span class="lbl">Call to action</span>${v.cta.product ? `<p>Comment <b>${esc(v.cta.keyword)}</b> → ${esc(v.cta.product)} <span class="price">$${v.cta.price}</span></p>${v.cta.inside ? `<p class="small">${esc(v.cta.inside)}</p>` : ''}<p class="small">Have the product and its checkout link live before you post.</p>` : `<p>Comment <b>${esc(v.cta.keyword)}</b> and get ${esc(v.cta.offer)}.</p><p class="small">Have this ready to send before you post.</p>`}</section>` : ''}
     <p class="err" id="vErr" role="alert"></p>
     ${body}`;
   setShootDock(v, s);
@@ -1612,7 +1614,7 @@ async function updatePlan(c, file, btn) {
     const src = o.videos.filter(v => v && v.title); let refilm = 0;
     for (let i = 0; i < c.plan.videos.length; i++) {
       const v = c.plan.videos[i], nv = src.find(x => x.day && x.day === v.day) || src[i]; if (!nv) continue;
-      if (nv.cta && nv.cta.keyword) v.cta = { keyword: String(nv.cta.keyword).toUpperCase(), offer: String(nv.cta.offer || '') };
+      if (nv.cta && nv.cta.keyword) v.cta = ctaOf(nv.cta);
       const old = state.scripts.get(v.id); if (!old || !nv.script) continue;
       const fresh = normScript(nv.script), fs = shotsOf(fresh);
       for (const m of shotsOf(old)) {
