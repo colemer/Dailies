@@ -1,11 +1,11 @@
 [
  {
   "id": "bluewater-30",
-  "version": 2,
+  "version": 3,
   "file": "plans/bluewater-30.json",
   "title": "BlueWater: 30 days, 5 hooks a day",
   "about": "Approved Dec 13. Rotating proof from the fact sheet and a comment CTA on every video. 150 videos from 30 filming sessions.",
-  "changes": "every CTA now sells a digital product",
+  "changes": "CTAs now say: comment the word below, with no price",
   "touch": [
    "close"
   ]
