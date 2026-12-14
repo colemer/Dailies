@@ -1454,7 +1454,7 @@ function contentHtml(c) {
   const filmed = vs.filter(x => x.st.done).length;
   const perDay = {}; vs.forEach(x => { if (x.v.day) perDay[x.v.day] = (perDay[x.v.day] || 0) + 1; });
   const byDay = Object.values(perDay).some(n => n > 1), dayNums = !byDay && Object.keys(perDay).length > 0;
-  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${dayNums && v.day ? v.day : v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${v.hooks ? v.hooks.length + ' hooks · ' : ''}${v.cta ? 'CTA ' + esc(v.cta.keyword) + (v.cta.price ? ' $' + v.cta.price : '') + ' · ' : ''}${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
+  const row = ({ v, st }) => `<a class="vrow" href="#v-${v.id}"><span class="vn">${dayNums && v.day ? v.day : v.n}</span><span class="vt"><b>${esc(v.title)}</b><span>${v.hooks ? v.hooks.length + ' hooks · ' : ''}${v.cta ? 'CTA ' + esc(v.cta.keyword) + ' · ' : ''}${esc(v.format)} · ${v.seconds}s${v.theme ? ' · ' + esc(v.theme) : ''}</span></span><span class="vs ${st.cls}">${st.label}</span></a>`;
   let list = '';
   if (byDay) {
     const days = new Map(); vs.forEach(x => { const d = x.v.day || 0; if (!days.has(d)) days.set(d, []); days.get(d).push(x); });
@@ -1522,7 +1522,7 @@ function renderVideo(c, v) {
       <div class="tags">${v.hooks ? `<span>${v.hooks.length} hooks = ${v.hooks.length} videos</span>` : ''}<span>${esc(v.format)}</span><span>${v.seconds}s</span>${v.theme ? `<span>${esc(v.theme)}</span>` : ''}</div>
     </section>
     ${v.stats ? `<section class="ctac"><span class="lbl">Proof that pops up over your intro</span><div class="stats-pop">${v.stats.map(x => `<span>${esc(x)}</span>`).join('')}</div></section>` : ''}
-    ${v.cta ? `<section class="ctac"><span class="lbl">Call to action</span>${v.cta.product ? `<p>Comment <b>${esc(v.cta.keyword)}</b> → ${esc(v.cta.product)} <span class="price">$${v.cta.price}</span></p>${v.cta.inside ? `<p class="small">${esc(v.cta.inside)}</p>` : ''}<p class="small">Have the product and its checkout link live before you post.</p>` : `<p>Comment <b>${esc(v.cta.keyword)}</b> and get ${esc(v.cta.offer)}.</p><p class="small">Have this ready to send before you post.</p>`}</section>` : ''}
+    ${v.cta ? `<section class="ctac"><span class="lbl">Call to action</span>${v.cta.product ? `<p>Comment the word <b>${esc(v.cta.keyword)}</b> → ${esc(v.cta.product)}</p><p class="small">Price, not said on camera: $${v.cta.price}</p>${v.cta.inside ? `<p class="small">${esc(v.cta.inside)}</p>` : ''}<p class="small">Have the product and its checkout link live before you post.</p>` : `<p>Comment <b>${esc(v.cta.keyword)}</b> and get ${esc(v.cta.offer)}.</p><p class="small">Have this ready to send before you post.</p>`}</section>` : ''}
     <p class="err" id="vErr" role="alert"></p>
     ${body}`;
   setShootDock(v, s);
