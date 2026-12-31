@@ -1643,6 +1643,7 @@ function renderVideo(c, v) {
       <div class="sprog"><span>${st.kept} of ${st.total} shots kept</span><span>${variants.length ? `${variants.length} videos, about ${v.seconds}s each` : shots.reduce((n, x) => n + x.seconds, 0) + 's total'}</span></div>
       ${groups}
       ${s.caption ? `<section class="capt"><span class="lbl">Caption</span><p>${esc(s.caption)}</p><button class="btn small" type="button" data-act="copycap">Copy caption</button></section>` : ''}
+      ${state.takes.some(t => t.videoId === v.id) ? '<button class="btn ghost danger wide" type="button" data-act="resetvid">Start this video over</button>' : ''}
       <button class="btn ghost danger wide" type="button" data-act="rewrite">Rewrite the shot list</button>`;
   }
   app.style.setProperty('--ch', c.color);
@@ -2056,6 +2057,12 @@ document.addEventListener('click', ev => {
     if (a === 'plan') return openPlan(chById(location.hash.slice(3)));
     if (a === 'updplan') { const c = chById(location.hash.slice(3)); if (c) updatePlan(c, t.dataset.file, t); return; }
     if (a === 'write' && vf) return writeScript(vf.v.id);
+    if (a === 'resetvid' && vf) {
+      if (!t.dataset.armed) { t.dataset.armed = '1'; t.textContent = 'Tap again: this deletes this video\'s takes'; return; }
+      t.disabled = true;
+      (async () => { for (const tk of state.takes.filter(x => x.videoId === vf.v.id)) await dropTake(tk); route(); toast('Video reset. Same script, no takes'); })();
+      return;
+    }
     if (a === 'rewrite' && vf) { if (!t.dataset.armed) { t.dataset.armed = '1'; t.textContent = state.takes.some(x => x.videoId === vf.v.id) ? 'Tap again: this deletes the kept takes too' : 'Tap again to rewrite'; return; } state.scripts.delete(vf.v.id); store.del('meta', 'script:' + vf.v.id).catch(() => {}); return writeScript(vf.v.id); }
     const s = vf && state.scripts.get(vf.v.id);
     if (a === 'copycap' && s) return copyText(s.caption, 'Caption copied');
