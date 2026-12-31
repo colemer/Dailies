@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dailies</title>
+<title>Dailies: plan, script and record a video every day</title>
+<meta name="description" content="Dailies plans your short videos, writes every shot and coaches you on camera while you record. Free to start, right in your phone's browser.">
+<meta property="og:title" content="Dailies: a video every day, planned for you">
+<meta property="og:description" content="Plans, shot lists and a guided recorder for daily short-form video. Free to start.">
+<meta property="og:image" content="icon-512.png">
 <meta name="theme-color" content="#0a0a0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dailies">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="config.js"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -463,6 +468,61 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .checks label{display:flex;align-items:center;gap:12px;font-size:15px;padding:8px 0;cursor:pointer}
 .checks input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+
+/* ---------- public: landing, sign-up, account ---------- */
+#landing{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);-webkit-overflow-scrolling:touch}
+#landing.hide{display:none}
+.ld{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 30px);display:flex;flex-direction:column;gap:34px}
+.ld-top{display:flex;align-items:center;justify-content:space-between}
+.ld-brand{display:flex;align-items:center;gap:10px;font:700 20px/1 var(--display)}
+.ld-brand img{width:34px;height:34px;border-radius:10px}
+.ld-link{color:var(--muted);font:600 15px/1 var(--body);padding:10px 4px}
+.ld-hero h1{font:700 clamp(34px,9vw,46px)/1.06 var(--display);letter-spacing:-.02em;margin:6px 0 14px}
+.ld-hero h1 em{font-style:normal;color:var(--rec)}
+.ld-hero p{color:var(--muted);font-size:17px;line-height:1.45;margin:0 0 22px}
+.ld-steps{display:grid;gap:12px}
+.ld-step{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px}
+.ld-step b{display:block;font:600 16px/1.3 var(--display);margin-bottom:4px}
+.ld-step span{color:var(--muted);font-size:14.5px;line-height:1.4}
+.ld-n{width:40px;height:40px;border-radius:12px;background:var(--raised);display:grid;place-items:center;font:700 16px/1 var(--display)}
+.ld h2{font:700 24px/1.15 var(--display);margin:0 0 14px;letter-spacing:-.01em}
+.ld-prices{display:grid;gap:12px}
+.ld-price{border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:20px}
+.ld-price.pro{border-color:rgba(255,77,94,.55);background:linear-gradient(160deg,rgba(255,77,94,.14),var(--surface) 60%)}
+.ld-price h3{margin:0;font:700 18px/1 var(--display);display:flex;justify-content:space-between;align-items:baseline}
+.ld-price h3 small{font:700 26px/1 var(--display)}
+.ld-price h3 small i{font:500 14px var(--body);color:var(--muted);font-style:normal}
+.ld-price ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:#d8d8e0}
+.ld-price li{padding-left:24px;position:relative;line-height:1.35}
+.ld-price li:before{content:"";position:absolute;left:2px;top:6px;width:11px;height:6px;border:solid var(--ok);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.ld-form{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px}
+.ld-form h2{margin:0}
+.ld-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);line-height:1.4}
+.ld-check input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--rec)}
+.ld a,.legal a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.ld-err{color:var(--rec);font-size:14px;min-height:0;margin:0}
+.ld-err:empty{display:none}
+.ld-code{letter-spacing:.4em;font:700 26px/1 var(--display)!important;text-align:center}
+.ld-foot{color:var(--muted);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.ld-foot a{color:var(--muted)}
+.acct{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.acct-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acct-top b{display:block;font:600 16px/1.2 var(--display)}
+.acct-top span{color:var(--muted);font-size:13.5px;word-break:break-all}
+.badge{font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--raised);flex:none}
+.badge.pro{background:var(--rec);color:#fff}
+.meter{display:grid;gap:6px;font-size:14px}
+.meter div{display:flex;justify-content:space-between;color:var(--muted)}
+.meter div b{color:var(--text);font-weight:600}
+.bar{height:6px;border-radius:9px;background:var(--raised);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.bar i.full{background:var(--todo)}
+.acct-links{display:flex;gap:16px;font-size:13.5px}
+.acct-links a,.acct-links button{color:var(--muted);text-decoration:underline;font-size:13.5px}
+.upg-list{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15.5px}
+.upg-list li{padding-left:26px;position:relative}
+.upg-list li:before{content:"";position:absolute;left:3px;top:6px;width:11px;height:6px;border:solid var(--ok);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.upg-price{font:700 34px/1 var(--display)}.upg-price small{font:500 15px var(--body);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -608,11 +668,65 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 <input type="file" id="pickProof" accept="image/*,video/*" class="hide">
 <div class="toast" id="toast" role="status"></div>
 
+<!-- Public: landing page and sign-up -->
+<section id="landing" class="hide" aria-label="Welcome to Dailies"><div class="ld">
+  <div class="ld-top"><div class="ld-brand"><img src="icon-180.png" alt="">Dailies</div><button type="button" class="ld-link" data-auth="signin">Sign in</button></div>
+  <div class="ld-hero">
+    <h1>Post a video <em>every day</em> without running out of ideas.</h1>
+    <p>Tell Dailies what you're growing. It plans your videos, writes every shot word for word, and coaches you on camera while you record. Right in your phone's browser, nothing to download.</p>
+    <button type="button" class="btn primary wide" data-auth="signup">Start free</button>
+  </div>
+  <div class="ld-steps">
+    <div class="ld-step"><span class="ld-n">1</span><div><b>Say what you're growing</b><span>"My med spa, two videos a day." "My coffee brand." Type it or say it.</span></div></div>
+    <div class="ld-step"><span class="ld-n">2</span><div><b>Get the plan and the scripts</b><span>Hooks, topics and a shot list for every video: what to say, where to stand, how long each shot runs.</span></div></div>
+    <div class="ld-step"><span class="ld-n">3</span><div><b>Record with a coach</b><span>A teleprompter, framing guides that match where captions go, a countdown, and a checklist before you keep each take.</span></div></div>
+  </div>
+  <div>
+    <h2>Pricing</h2>
+    <div class="ld-prices">
+      <div class="ld-price"><h3>Free <small>$0</small></h3><ul><li>1 channel</li><li>A 2-day video plan</li><li>Shot lists for those videos</li><li>The guided recorder and daily log</li><li>Your videos stay on your phone</li></ul></div>
+      <div class="ld-price pro"><h3>Pro <small>$19<i>/month</i></small></h3><ul><li>Unlimited channels</li><li>Plans up to 30 days long</li><li>A smarter AI model for plans and scripts</li><li>Up to 20 new plans and 300 shot lists a month</li><li>Cancel anytime</li></ul></div>
+    </div>
+  </div>
+  <form class="ld-form" id="authForm" novalidate>
+    <h2 id="afTitle">Create your free account</h2>
+    <div class="field" id="afNameF"><label class="lbl" for="afName">Name</label><input id="afName" autocomplete="name" maxlength="80" required></div>
+    <div class="field"><label class="lbl" for="afEmail">Email</label><input id="afEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required></div>
+    <div class="field" id="afPhoneF"><label class="lbl" for="afPhone">Mobile number</label><input id="afPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required></div>
+    <label class="ld-check" id="afAgreeF"><input type="checkbox" id="afAgree"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    <div id="afCaptcha"></div>
+    <p class="ld-err" id="afErr" role="alert"></p>
+    <button class="btn primary wide" type="submit" id="afGo">Email me a code</button>
+    <p class="small" id="afSwitch" style="text-align:center;margin:0"></p>
+  </form>
+  <form class="ld-form hide" id="codeForm" novalidate>
+    <h2>Check your email</h2>
+    <p class="small" id="cfNote" style="margin:0"></p>
+    <div class="field"><label class="lbl" for="cfCode">6-digit code</label><input id="cfCode" class="ld-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></div>
+    <p class="ld-err" id="cfErr" role="alert"></p>
+    <button class="btn primary wide" type="submit" id="cfGo">Continue</button>
+    <div style="display:flex;justify-content:space-between"><button type="button" class="ld-link" id="cfBack">Use a different email</button><button type="button" class="ld-link" id="cfResend">Send a new code</button></div>
+  </form>
+  <div class="ld-foot"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:hello@bluewaterwellnesscenter.com">Contact</a><span>© 2027 Dailies</span></div>
+</div></section>
+
+<!-- Public: upgrade -->
+<dialog id="dlgUpgrade"><div class="sheet">
+  <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2>Go Pro</h2><button type="button" class="iconbtn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="small" id="upWhy" style="margin:0"></p>
+  <div class="upg-price">$19 <small>a month, cancel anytime</small></div>
+  <ul class="upg-list"><li>Unlimited channels</li><li>Plans up to 30 days long</li><li>A smarter AI model for plans and scripts</li><li>Up to 20 new plans and 300 shot lists a month</li></ul>
+  <p class="ld-err" id="upErr" role="alert"></p>
+  <button class="btn primary wide" type="button" id="upGo">Upgrade with Stripe</button>
+  <p class="small" style="margin:0;text-align:center">Payment is handled by Stripe. Dailies never sees your card.</p>
+</div></dialog>
+
 <!-- Settings -->
 <dialog id="dlgSettings"><div class="sheet">
-  <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2>Storage and setup</h2><button type="button" class="iconbtn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2 id="setTitle">Storage and setup</h2><button type="button" class="iconbtn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="acct hide" id="setAcct"></div>
   <div class="rows" id="setRows"></div>
-  <div class="field"><label class="lbl" for="setKey">Claude API key (optional)</label><div class="keyrow"><input id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…"><button class="btn" type="button" id="setKeySave">Save</button></div><p class="small" id="setKeyNote"></p></div>
+  <div class="field" id="setKeyF"><label class="lbl" for="setKey">Claude API key (optional)</label><div class="keyrow"><input id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…"><button class="btn" type="button" id="setKeySave">Save</button></div><p class="small" id="setKeyNote"></p></div>
   <p class="small"><b>Your videos and photos live on this phone only.</b> Nothing is uploaded anywhere. Removing Dailies from your Home Screen or clearing website data deletes them, so use Save a copy on any clip you can't lose.</p>
   <p class="small"><b>How long can a video be?</b> Recording in Dailies stops itself at 10:00 and makes small files. Uploads from your camera roll have no time limit; they only need to fit in the space shown above.</p>
   <p class="small" id="setInstall"><b>Put it on your Home Screen:</b> in Safari tap Share, then Add to Home Screen. Open Dailies from that icon from then on, so your videos stay in one place.</p>
@@ -1246,12 +1360,18 @@ function parseReply(t) {
   try { return JSON.parse(t.slice(a, b + 1)); }
   catch (e) { throw new Error("The reply was cut off or isn't complete. Ask Claude to send the full JSON again, then paste it."); }
 }
-async function askClaude({ system, prompt, tool, maxTokens, onProgress, normalize, signal }) {
+async function askClaude({ system, prompt, tool, maxTokens, onProgress, normalize, signal, server }) {
+  let res;
+  if (PUBLIC) {
+    try { res = await callFn('ai', server, signal); }
+    catch (e) { if (e.name === 'AbortError') throw e; throw new Error("Couldn't reach Dailies. Check your connection and try again."); }
+    if (!res.ok) { let j = {}; try { j = await res.json(); } catch (e) {} throw new Error(aiErrorFor(res.status, j.code)); }
+    return readToolStream(res, onProgress, normalize);
+  }
   if (!state.apiKey) {
     const text = `${system}\n\n${prompt}\n\nReply with only one JSON object and no other text. It must match this JSON schema:\n${JSON.stringify(tool.input_schema)}`;
     return manualAsk(text, normalize);
   }
-  let res;
   try {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal,
@@ -1260,6 +1380,9 @@ async function askClaude({ system, prompt, tool, maxTokens, onProgress, normaliz
     });
   } catch (e) { if (e.name === 'AbortError') throw e; throw new Error("Couldn't reach Claude. Check your connection and try again."); }
   if (!res.ok) { let msg = ''; try { const j = await res.json(); msg = j.error && j.error.message; } catch (e) {} throw new Error(friendlyApiError(res.status, msg)); }
+  return readToolStream(res, onProgress, normalize);
+}
+async function readToolStream(res, onProgress, normalize) {
   const reader = res.body.getReader(), dec = new TextDecoder();
   let buf = '', json = '', stop = '';
   for (;;) {
@@ -1272,10 +1395,10 @@ async function askClaude({ system, prompt, tool, maxTokens, onProgress, normaliz
       let d; try { d = JSON.parse(line.slice(5)); } catch (e) { continue; }
       if (d.type === 'content_block_delta' && d.delta && d.delta.type === 'input_json_delta') { json += d.delta.partial_json; if (onProgress) onProgress(json); }
       else if (d.type === 'message_delta' && d.delta && d.delta.stop_reason) stop = d.delta.stop_reason;
-      else if (d.type === 'error') throw new Error(friendlyApiError(0, d.error && d.error.message));
+      else if (d.type === 'error') throw new Error(PUBLIC ? 'The AI stopped partway. Try again in a minute.' : friendlyApiError(0, d.error && d.error.message));
     }
   }
-  if (stop === 'max_tokens') throw new Error('That was too long for one go. Ask for fewer videos and try again.');
+  if (stop === 'max_tokens') throw new Error(PUBLIC && !isPro() ? 'That plan came out too long for the free plan. Ask for fewer videos a day and try again.' : 'That was too long for one go. Ask for fewer videos and try again.');
   let out; try { out = JSON.parse(json); } catch (e) { throw new Error("Claude's answer came back incomplete. Try again."); }
   return normalize(out);
 }
@@ -1345,17 +1468,217 @@ Opening line: "${v.hook}"
 Write its shot list.`;
 }
 
+/* ---------- public accounts (only when config.js names a backend) ---------- */
+const CFG = window.DAILIES || {};
+const PUBLIC = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+const PRO_PRICE = '$19';
+const auth = { session: null, status: null, mode: 'signup', email: '', resendAt: 0, captcha: '' };
+const AUTH_KEY = 'dailies-auth';
+function loadSession() { try { auth.session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { auth.session = null; } }
+function saveSession(x) { auth.session = x; try { x ? localStorage.setItem(AUTH_KEY, JSON.stringify(x)) : localStorage.removeItem(AUTH_KEY); } catch (e) {} }
+function authMsg(status, j) {
+  const m = String((j && (j.msg || j.error_description || j.message)) || '');
+  if (status === 429 || /rate limit|security purposes/i.test(m)) return 'Too many tries. Wait a minute, then try again.';
+  if (/captcha/i.test(m)) return 'Finish the check above, then try again.';
+  if (/expired|invalid/i.test(m)) return "That code didn't work or has expired. Check it, or send a new one.";
+  if (/signups not allowed|not found|otp_disabled/i.test(m)) return "There's no account with that email yet. Create one instead.";
+  return "That didn't go through. Check your connection and try again.";
+}
+async function gotrue(path, body) {
+  let r;
+  try { r = await fetch(CFG.supabaseUrl + '/auth/v1/' + path, { method: 'POST', headers: { apikey: CFG.supabaseAnonKey, 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch (e) { throw new Error("Couldn't reach Dailies. Check your connection and try again."); }
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = new Error(authMsg(r.status, j)); e.status = r.status; throw e; }
+  return j;
+}
+function keepSession(j) {
+  if (!j || !j.access_token) throw new Error('Sign-in failed. Try again.');
+  saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: (j.user && j.user.email) || auth.email });
+}
+let refreshing = null;
+async function accessToken() {
+  const x = auth.session; if (!x) return null;
+  if (x.expires_at - Date.now() > 90000) return x.access_token;
+  if (!refreshing) refreshing = gotrue('token?grant_type=refresh_token', { refresh_token: x.refresh_token })
+    .then(keepSession)
+    .catch(e => { if (e.status && e.status < 500) saveSession(null); throw e; })
+    .finally(() => { refreshing = null; });
+  try { await refreshing; } catch (e) { if (!auth.session) return null; throw e; }
+  return auth.session && auth.session.access_token;
+}
+async function callFn(name, body, signal) {
+  const t = await accessToken();
+  if (!t) { signedOut(); const e = new Error('Sign in again to keep going.'); e.name = 'AbortError'; throw e; }
+  const res = await fetch(`${CFG.supabaseUrl}/functions/v1/${name}`, { method: 'POST', signal, headers: { authorization: 'Bearer ' + t, apikey: CFG.supabaseAnonKey, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  if (res.status === 401) { saveSession(null); signedOut(); const e = new Error('Sign in again to keep going.'); e.name = 'AbortError'; throw e; }
+  return res;
+}
+const isPro = () => !PUBLIC || (auth.status && auth.status.plan === 'pro');
+const isAdmin = () => !PUBLIC || (auth.status && auth.status.is_admin);
+async function refreshStatus() {
+  if (!PUBLIC || !auth.session) return null;
+  try { const r = await callFn('ai', { action: 'status' }); if (r.ok) { const j = await r.json(); if (j && j.ok) auth.status = j; } } catch (e) {}
+  return auth.status;
+}
+function freeLimitNote() {
+  const l = auth.status && auth.status.limits;
+  return l ? `On the free plan Dailies plans ${l.plan_days} days of videos, up to ${l.videos_per_day} a day.` : 'On the free plan Dailies plans 2 days of videos.';
+}
+function canAddChannel() {
+  if (isPro()) return true;
+  const max = (auth.status && auth.status.limits && auth.status.limits.channels) || 1;
+  return state.channels.length < max;
+}
+function openUpgrade(why) {
+  $('#upWhy').textContent = why || 'Pro takes the limits off.'; $('#upErr').textContent = '';
+  $('#upGo').disabled = false; $('#upGo').textContent = `Upgrade for ${PRO_PRICE} a month`;
+  document.querySelectorAll('dialog[open]').forEach(d => { if (d.id !== 'dlgUpgrade') d.close(); });
+  $('#dlgUpgrade').showModal();
+}
+async function goBilling(action, btn, errEl) {
+  btn.disabled = true; const before = btn.textContent; btn.textContent = 'Opening Stripe…'; errEl.textContent = '';
+  try {
+    const r = await callFn('billing', { action });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.url && /^https:\/\/(checkout|billing)\.stripe\.com\//.test(j.url)) { location.href = j.url; return; }
+    if (j.code === 'already_pro') { await refreshStatus(); throw new Error("You're already on Pro."); }
+    if (j.code === 'billing_off') throw new Error("Upgrades aren't open yet. Check back soon.");
+    throw new Error("Stripe didn't open. Try again in a minute.");
+  } catch (e) { if (e.name !== 'AbortError') errEl.textContent = e.message; btn.disabled = false; btn.textContent = before; }
+}
+$('#upGo').addEventListener('click', () => goBilling('checkout', $('#upGo'), $('#upErr')));
+function aiErrorFor(status, code) {
+  if (code === 'quota') {
+    const pro = auth.status && auth.status.plan === 'pro';
+    if (!pro) setTimeout(() => openUpgrade("You've used the free plan's AI. Pro gives you full 30-day plans and shot lists for every video."), 50);
+    return pro ? "You've reached this month's fair-use limit. It resets on the 1st." : "You've used the free plan's AI.";
+  }
+  if (code === 'slow') return 'That was a lot at once. Wait a minute and try again.';
+  if (code === 'busy') return 'Dailies is very busy right now. Try again in a little while.';
+  if (code === 'origin') return 'Open Dailies from its own address to use this.';
+  return "Dailies couldn't reach the AI just now. Try again in a minute.";
+}
+
+// Landing page and sign-up
+function signedOut() { if (!PUBLIC) return; auth.status = null; document.querySelectorAll('dialog[open]').forEach(d => d.close()); showLanding(); }
+function showLanding(mode) {
+  if (mode) auth.mode = mode;
+  $('#landing').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  setAuthMode(auth.mode); $('#codeForm').classList.add('hide'); $('#authForm').classList.remove('hide');
+  loadCaptcha();
+}
+function hideLanding() { $('#landing').classList.add('hide'); document.body.style.overflow = ''; }
+function setAuthMode(m) {
+  auth.mode = m; const up = m === 'signup';
+  $('#afTitle').textContent = up ? 'Create your free account' : 'Sign in';
+  ['#afNameF', '#afPhoneF', '#afAgreeF'].forEach(x => $(x).classList.toggle('hide', !up));
+  $('#afGo').textContent = 'Email me a code'; $('#afErr').textContent = '';
+  $('#afSwitch').innerHTML = up ? 'Already have an account? <button type="button" class="ld-link" data-auth="signin" style="padding:4px;color:var(--text);text-decoration:underline">Sign in</button>'
+    : 'New here? <button type="button" class="ld-link" data-auth="signup" style="padding:4px;color:var(--text);text-decoration:underline">Create a free account</button>';
+}
+$('#landing').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-auth]'); if (!b) return;
+  setAuthMode(b.dataset.auth); $('#codeForm').classList.add('hide'); $('#authForm').classList.remove('hide');
+  $('#authForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => (b.dataset.auth === 'signup' ? $('#afName') : $('#afEmail')).focus({ preventScroll: true }), 350);
+});
+let captchaLoaded = false;
+function loadCaptcha() {
+  if (!CFG.turnstileSiteKey || captchaLoaded) return; captchaLoaded = true;
+  window.onDailiesCaptcha = () => { try { window.turnstile.render('#afCaptcha', { sitekey: CFG.turnstileSiteKey, theme: 'dark', callback: t => { auth.captcha = t; }, 'expired-callback': () => { auth.captcha = ''; } }); } catch (e) {} };
+  const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onDailiesCaptcha&render=explicit'; sc.async = true; document.head.appendChild(sc);
+}
+function resetCaptcha() { auth.captcha = ''; try { if (window.turnstile) window.turnstile.reset('#afCaptcha'); } catch (e) {} }
+const cleanPhone = p => String(p || '').replace(/[^0-9+]/g, '');
+async function sendCode() {
+  const body = { email: auth.email, create_user: auth.mode === 'signup' };
+  if (auth.mode === 'signup') body.data = { name: $('#afName').value.trim().slice(0, 80), phone: cleanPhone($('#afPhone').value).slice(0, 20) };
+  if (CFG.turnstileSiteKey) body.gotrue_meta_security = { captcha_token: auth.captcha };
+  await gotrue('otp', body);
+  auth.resendAt = Date.now() + 60000;
+}
+$('#authForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('#afErr'); err.textContent = '';
+  const email = $('#afEmail').value.trim().toLowerCase();
+  if (auth.mode === 'signup') {
+    if ($('#afName').value.trim().length < 2) return err.textContent = 'Add your name.';
+    const ph = cleanPhone($('#afPhone').value).replace(/^\+/, '');
+    if (ph.length < 10 || ph.length > 15) return err.textContent = 'Add a mobile number with area code.';
+    if (!$('#afAgree').checked) return err.textContent = 'Agree to the Terms and Privacy Policy to continue.';
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err.textContent = 'Check your email address.';
+  if (CFG.turnstileSiteKey && !auth.captcha) return err.textContent = 'Finish the check above first.';
+  auth.email = email; $('#afGo').disabled = true; $('#afGo').textContent = 'Sending…';
+  try {
+    await sendCode();
+    $('#authForm').classList.add('hide'); $('#codeForm').classList.remove('hide');
+    $('#cfNote').textContent = `We sent a code to ${email}. It can take a minute to arrive, and may land in spam.`;
+    $('#cfCode').value = ''; $('#cfErr').textContent = ''; setTimeout(() => $('#cfCode').focus(), 50);
+  } catch (e) { err.textContent = e.message; }
+  finally { $('#afGo').disabled = false; $('#afGo').textContent = 'Email me a code'; resetCaptcha(); }
+});
+$('#codeForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const code = $('#cfCode').value.replace(/\D/g, '');
+  if (code.length < 6) return $('#cfErr').textContent = 'Enter the code from the email.';
+  $('#cfGo').disabled = true; $('#cfGo').textContent = 'Checking…'; $('#cfErr').textContent = '';
+  try {
+    keepSession(await gotrue('verify', { type: 'email', email: auth.email, token: code }));
+    hideLanding(); await refreshStatus(); route();
+    toast(auth.mode === 'signup' ? 'Welcome to Dailies' : 'Signed in');
+    if (!state.channels.length) setTimeout(() => openPlan(null), 400);
+  } catch (e) { $('#cfErr').textContent = e.message; }
+  finally { $('#cfGo').disabled = false; $('#cfGo').textContent = 'Continue'; }
+});
+$('#cfBack').addEventListener('click', () => { $('#codeForm').classList.add('hide'); $('#authForm').classList.remove('hide'); });
+$('#cfResend').addEventListener('click', async () => {
+  const wait = Math.ceil((auth.resendAt - Date.now()) / 1000);
+  if (wait > 0) return $('#cfErr').textContent = `You can ask for a new code in ${wait} seconds.`;
+  if (CFG.turnstileSiteKey && !auth.captcha) { $('#codeForm').classList.add('hide'); $('#authForm').classList.remove('hide'); $('#afErr').textContent = 'Finish the check, then send the code again.'; return; }
+  try { await sendCode(); $('#cfErr').textContent = ''; toast('New code sent'); } catch (e) { $('#cfErr').textContent = e.message; }
+});
+async function signOut() {
+  const t = auth.session && auth.session.access_token;
+  if (t) fetch(CFG.supabaseUrl + '/auth/v1/logout', { method: 'POST', headers: { apikey: CFG.supabaseAnonKey, authorization: 'Bearer ' + t } }).catch(() => {});
+  saveSession(null); signedOut(); setAuthMode('signin');
+}
+function acctHtml() {
+  const st = auth.status, pro = st && st.plan === 'pro';
+  const email = (st && st.email) || (auth.session && auth.session.email) || '';
+  let meter = '';
+  if (st && st.limits && st.used) {
+    const L = st.limits, U = st.used;
+    const row = (label, used, max) => { const pct = Math.min(100, Math.round(used / Math.max(1, max) * 100)); return `<div><span>${label}</span><b>${used} of ${max}</b></div><div class="bar"><i class="${pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></div>`; };
+    meter = `<div class="meter">${pro ? row('Plans this month', U.plans, L.plans_month) + row('Shot lists this month', U.scripts, L.scripts_month) : row('AI plans', U.plans, L.plans_total) + row('AI shot lists', U.scripts, L.scripts_total)}</div>`;
+  }
+  const renew = pro && st.current_period_end ? `<p class="small" style="margin:0">${st.subscription_status === 'active' ? 'Renews' : 'Paid through'} ${new Date(st.current_period_end).toLocaleDateString()}</p>` : '';
+  return `<div class="acct-top"><div><b>${esc((st && st.name) || 'Your account')}</b><span>${esc(email)}</span></div><span class="badge ${pro ? 'pro' : ''}">${pro ? 'Pro' : 'Free'}</span></div>
+    ${meter}${renew}<p class="ld-err" id="acErr"></p>
+    ${pro ? (st.subscription_status ? '<button type="button" class="btn wide" id="acBill">Manage billing</button>' : '') : `<button type="button" class="btn primary wide" id="acUp">Upgrade to Pro, ${PRO_PRICE}/month</button>`}
+    <div class="acct-links"><a href="terms.html" target="_blank" rel="noopener">Terms</a><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><button type="button" id="acOut">Sign out</button></div>`;
+}
+$('#dlgSettings').addEventListener('click', ev => {
+  if (ev.target.closest('#acUp')) return openUpgrade('Pro takes the limits off.');
+  if (ev.target.closest('#acBill')) return goBilling('portal', $('#acBill'), $('#acErr'));
+  if (ev.target.closest('#acOut')) return signOut();
+});
+
 /* --- planning a channel --- */
 let planFor = null, planAbort = null, planBusy = false;
 const PLAN_EXAMPLES = ["I'm a UGC creator for Bloom Energy, make me 100 pieces", 'Grow my med spa marketing brand, a month of content, 2 a day'];
 function openPlan(c) {
+  if (!c && PUBLIC && !canAddChannel()) return openUpgrade('The free plan has one channel. Pro gives you as many as you need.');
   planFor = c || null;
   $('#plTitle').textContent = c ? `Plan ${c.name}` : 'New channel';
   $('#plPrompt').value = c ? (c.plan && c.plan.prompt) || c.objective || '' : '';
   $('#plWarn').classList.toggle('hide', !(c && c.plan));
   $('#plLog').classList.toggle('hide', !!c);
   $('#plEx').innerHTML = PLAN_EXAMPLES.map(x => `<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('');
-  $('#plNoKey').classList.toggle('hide', !!state.apiKey);
+  const nk = $('#plNoKey');
+  if (PUBLIC) { nk.textContent = isPro() ? '' : freeLimitNote() + ' Go Pro for up to 30.'; nk.classList.toggle('hide', isPro()); }
+  else nk.classList.toggle('hide', !!state.apiKey);
   setPlanBusy(false); $('#plErr').textContent = '';
   $('#dlgPlan').showModal(); showReady();
 }
@@ -1398,7 +1721,7 @@ async function showReady() {
   const box = $('#plReady');
   try {
     try { const res = await fetch('plans/index.json', { cache: 'no-cache' }); if (res.ok) readyList = await res.json(); } catch (e) {}
-    if (!readyList || !readyList.length) throw 0;
+    if (!readyList || !readyList.length || !isAdmin()) throw 0;
     box.innerHTML = '<span class="lbl">Or load a ready-made plan</span>' + readyList.map(x => `<button type="button" data-ready="${esc(x.file)}"><b>${esc(x.title)}</b><small>${esc(x.about || '')}</small></button>`).join('');
     box.classList.remove('hide');
   } catch (e) { box.classList.add('hide'); }
@@ -1420,10 +1743,11 @@ $('#formPlan').addEventListener('submit', async ev => {
   if (!text) { $('#plErr').textContent = 'Say what you want to grow first.'; return; }
   if (planBusy) return;
   stopListening(); $('#plErr').textContent = '';
-  setPlanBusy(true, state.apiKey ? 'Planning your channel…' : 'Waiting for Claude’s reply…');
+  setPlanBusy(true, PUBLIC || state.apiKey ? 'Planning your channel…' : 'Waiting for Claude’s reply…');
   planAbort = new AbortController();
   try {
     const r = await askClaude({ system: PLAN_SYS, prompt: planPrompt(text, planFor), tool: PLAN_TOOL, maxTokens: 32000, signal: planAbort.signal,
+      server: { action: 'plan', text, channel: planFor ? { name: planFor.name, objective: planFor.objective || '' } : null },
       normalize: o => normPlan(o, text),
       onProgress: j => { const n = (j.match(/"hook"/g) || []).length; setPlanBusy(true, n ? `Planning… ${n} video${n > 1 ? 's' : ''} so far` : 'Planning the audience, tone and themes…'); } });
     planAbort = null; await applyPlan(r);
@@ -1459,6 +1783,7 @@ async function writeScript(vid) {
   writingScripts.set(vid, ctl); scriptErrors.delete(vid); refreshVideo(vid);
   try {
     const s = await askClaude({ system: SCRIPT_SYS, prompt: scriptPrompt(f.c, f.v), tool: SCRIPT_TOOL, maxTokens: 8000, signal: ctl.signal, normalize: normScript,
+      server: { action: 'script', channel: { name: f.c.name, objective: f.c.objective || '', audience: (f.c.plan || {}).audience || '', tone: (f.c.plan || {}).tone || '' }, video: { n: f.v.n, title: f.v.title, format: f.v.format, seconds: f.v.seconds, theme: f.v.theme || '', hook: f.v.hook || '' } },
       onProgress: j => { const n = (j.match(/"edit"/g) || []).length, el = $('#wrStatus'); if (el) el.textContent = n ? `${n} shot${n > 1 ? 's' : ''} written…` : 'Working out the shots…'; } });
     for (const t of state.takes.filter(t => t.videoId === vid)) await dropTake(t);
     s.videoId = vid; s.createdAt = Date.now();
@@ -1503,10 +1828,10 @@ function renderVideo(c, v) {
   state.activeId = c.id;
   const s = state.scripts.get(v.id), st = videoStatus(v), shots = shotsOf(s);
   const writing = writingScripts.has(v.id), err = scriptErrors.get(v.id);
-  const auto = !s && !writing && !err && state.apiKey && !autoTried.has(v.id);
+  const auto = !s && !writing && !err && (PUBLIC || state.apiKey) && !autoTried.has(v.id);
   if (auto) { autoTried.add(v.id); setTimeout(() => writeScript(v.id), 0); }
   let body;
-  if (writing || auto) body = `<div class="empty wr"><span class="spin" aria-hidden="true"></span><b>Writing the shot list</b><span id="wrStatus">${state.apiKey ? 'Working out the shots…' : 'Waiting for Claude’s reply…'}</span></div>`;
+  if (writing || auto) body = `<div class="empty wr"><span class="spin" aria-hidden="true"></span><b>Writing the shot list</b><span id="wrStatus">${PUBLIC || state.apiKey ? 'Working out the shots…' : 'Waiting for Claude’s reply…'}</span></div>`;
   else if (err) body = `<div class="empty"><b>Couldn't write the shot list</b><span>${esc(err)}</span><button class="btn primary" type="button" data-act="write">Try again</button></div>`;
   else if (!s) body = `<div class="empty"><b>No shot list yet</b><span>Claude breaks this video into shots: which camera, how to frame it, how long, and the exact lines.</span><button class="btn primary" type="button" data-act="write">Write the shot list</button></div>`;
   else {
@@ -1860,6 +2185,7 @@ $('#dlgShoot').addEventListener('close', () => {
 /* ---------- channels ---------- */
 let editing = null;
 function openChannel(c) {
+  if (!c && PUBLIC && !canAddChannel()) return openUpgrade('The free plan has one channel. Pro gives you as many as you need.');
   editing = c || null;
   $('#chTitle').textContent = c ? 'Edit channel' : 'New channel';
   $('#chSave').textContent = c ? 'Save changes' : 'Create channel';
@@ -1902,6 +2228,10 @@ async function openSettings() {
     <div><span>Protected from automatic cleanup</span><span>${store.durable ? kept : 'No, preview mode'}</span></div>`;
   $('#setInstall').classList.toggle('hide', standalone);
   $('#setKey').value = state.apiKey; keyNote();
+  $('#setKeyF').classList.toggle('hide', PUBLIC);
+  $('#setTitle').textContent = PUBLIC ? 'Account and storage' : 'Storage and setup';
+  const ac = $('#setAcct'); ac.classList.toggle('hide', !PUBLIC);
+  if (PUBLIC) { ac.innerHTML = acctHtml(); refreshStatus().then(() => { if ($('#dlgSettings').open) ac.innerHTML = acctHtml(); }); }
   $('#dlgSettings').showModal();
 }
 
@@ -1983,8 +2313,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !d
     state.takes = (await store.getPrefix('meta', 'take:')) || [];
     state.proof = (await store.getPrefix('meta', 'proof:')) || [];
     ((await store.getPrefix('meta', 'script:')) || []).forEach(x => state.scripts.set(x.videoId, x));
-    state.apiKey = (await store.get('meta', 'apiKey')) || '';
-    if (!state.channels.length && !(await store.get('meta', 'seeded'))) {
+    state.apiKey = PUBLIC ? '' : (await store.get('meta', 'apiKey')) || '';
+    if (!PUBLIC && !state.channels.length && !(await store.get('meta', 'seeded'))) {
       const now = Date.now();
       const seed = [
         ['Grokbot', 'Get Grokbot making me $10,000 a month', COLORS[0]],
@@ -1996,6 +2326,22 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !d
       state.channels = seed;
     }
   } catch (e) {}
+  if (PUBLIC) {
+    loadSession();
+    if (!auth.session) showLanding(location.hash === '#signin' ? 'signin' : 'signup');
+    else {
+      await refreshStatus();
+      const h = location.hash;
+      if (h === '#upgraded' || h === '#account') {
+        history.replaceState(null, '', location.pathname);
+        if (h === '#upgraded') {
+          // Stripe's webhook can land a moment after the redirect.
+          for (let i = 0; i < 6 && !isPro(); i++) { await new Promise(r => setTimeout(r, 1500)); await refreshStatus(); }
+          toast(isPro() ? "You're on Pro. Enjoy." : 'Payment received. Pro will switch on in a minute.');
+        } else setTimeout(() => $('#btnSettings') && $('#btnSettings').click(), 300);
+      }
+    }
+  }
   route();
   try { if (store.durable && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
   try { if (!inFrame && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}

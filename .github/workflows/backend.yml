@@ -1,0 +1,46 @@
+# Deploys the Dailies backend (database rules and server functions) to Supabase.
+# Runs when backend files change on main, or by hand from the Actions tab.
+# All keys live in GitHub > Settings > Secrets and variables > Actions; none are in this repo.
+name: Deploy backend
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['supabase/**', '.github/workflows/backend.yml']
+concurrency: backend
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Link project
+        run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+      - name: Apply database changes
+        run: supabase db push --password "$SUPABASE_DB_PASSWORD"
+      - name: Set server secrets
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          STRIPE_PRICE_ID: ${{ secrets.STRIPE_PRICE_ID }}
+        run: |
+          f=$(mktemp); chmod 600 "$f"
+          for k in ANTHROPIC_API_KEY STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET STRIPE_PRICE_ID; do
+            v="${!k}"; [ -n "$v" ] && printf '%s=%s\n' "$k" "$v" >> "$f"
+          done
+          printf 'APP_URL=%s\nAPP_ORIGINS=%s\nDAILY_SPEND_CAP_USD=%s\n' \
+            "${{ vars.APP_URL || 'https://colemer.github.io/Dailies/' }}" \
+            "${{ vars.APP_ORIGINS || 'https://colemer.github.io' }}" \
+            "${{ vars.DAILY_SPEND_CAP_USD || '15' }}" >> "$f"
+          supabase secrets set --env-file "$f" --project-ref "$PROJECT_REF"
+          rm -f "$f"
+      - name: Deploy functions
+        run: supabase functions deploy --project-ref "$PROJECT_REF"
