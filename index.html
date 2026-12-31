@@ -679,6 +679,8 @@ textarea.qz-in{resize:none;padding-right:58px}
   <p class="small"><b>Your videos and photos live on this phone only.</b> Nothing is uploaded anywhere. Removing Dailies from your Home Screen or clearing website data deletes them, so use Save a copy on any clip you can't lose.</p>
   <p class="small"><b>How long can a video be?</b> Recording in Dailies stops itself at 10:00 and makes small files. Uploads from your camera roll have no time limit; they only need to fit in the space shown above.</p>
   <p class="small" id="setInstall"><b>Put it on your Home Screen:</b> in Safari tap Share, then Add to Home Screen. Open Dailies from that icon from then on, so your videos stay in one place.</p>
+  <button class="btn danger wide" type="button" id="setWipe">Start fresh</button>
+  <p class="small" style="margin-top:-8px">Erases every channel, plan, video and photo in Dailies on this phone. It can't be undone.</p>
   <p class="small"><b>Daily nudge:</b> the ring on the home screen shows what's missing today. For a ping at a set time, add a repeating reminder in the Reminders or Clock app.</p>
 </div></dialog>
 
@@ -2022,6 +2024,20 @@ $('#setKeySave').addEventListener('click', async () => {
   if (k && !/^sk-ant-/.test(k)) { $('#setKeyNote').textContent = 'That doesn\'t look like a Claude API key. They start with sk-ant-.'; return; }
   state.apiKey = k; try { await store.put('meta', 'apiKey', k); } catch (e) {}
   keyNote(); toast(k ? 'API key saved' : 'API key removed');
+});
+
+$('#setWipe').addEventListener('click', async ev => {
+  const b = ev.currentTarget;
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Tap again to erase everything'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Start fresh'; } }, 5000); return; }
+  b.disabled = true; b.textContent = 'Erasing…';
+  try {
+    if (store.db) await new Promise((res, rej) => { const t = store.db.transaction(['channels', 'entries', 'videos', 'meta'], 'readwrite'); ['channels', 'entries', 'videos', 'meta'].forEach(n => t.objectStore(n).clear()); t.oncomplete = res; t.onerror = () => rej(t.error); });
+    else Object.values(store.mem).forEach(m => m.clear());
+    try { const dir = await navigator.storage.getDirectory(); for await (const name of dir.keys()) await dir.removeEntry(name, { recursive: true }).catch(() => {}); } catch (e) {}
+    await store.put('meta', 'seeded', true);
+    Object.assign(state, { channels: [], entries: [], takes: [], proof: [], apiKey: '', activeId: null, tab: {} }); state.scripts.clear();
+    $('#dlgSettings').close(); history.replaceState(null, '', location.pathname); route(); toast('Dailies is fresh');
+  } catch (e) { b.disabled = false; b.dataset.armed = ''; b.textContent = 'Start fresh'; toast("Couldn't erase everything. Try again."); }
 });
 
 /* ---------- events ---------- */
