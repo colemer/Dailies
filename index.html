@@ -463,6 +463,51 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .checks label{display:flex;align-items:center;gap:12px;font-size:15px;padding:8px 0;cursor:pointer}
 .checks input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+
+/* ---------- glass + new-channel quiz ---------- */
+dialog.glass{background:rgba(26,26,34,.62);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.12);border-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -20px 60px rgba(0,0,0,.45)}
+dialog.glass::backdrop{background:radial-gradient(60% 45% at 15% 20%,rgba(255,77,94,.38),transparent 70%),radial-gradient(55% 40% at 90% 45%,rgba(120,90,255,.32),transparent 70%),radial-gradient(60% 40% at 40% 95%,rgba(61,220,151,.22),transparent 70%),rgba(6,6,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#dlgPlan{min-height:90%}
+.qz{min-height:calc(90vh - 2px);padding-top:16px;gap:0}
+.qz-top{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.qz-back{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.qz-back svg{width:18px;height:18px}
+.qz-back.off{visibility:hidden}
+.qz-bar{flex:1;display:flex;gap:6px}
+.qz-bar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+.qz-bar i.on::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ff4d5e,#ff8a6b);border-radius:9px;animation:qzfill .35s ease-out both}
+@keyframes qzfill{from{transform:translateX(-100%)}to{transform:none}}
+.qz-step{display:none;flex-direction:column;gap:14px}
+.qz-step.on{display:flex;animation:qzin .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes qzin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.qz-k{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#ff8a8f}
+.qz-step h3{font:700 30px/1.12 var(--display);letter-spacing:-.025em;margin:0 0 10px}
+.qz-in{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;font:600 20px/1.35 var(--body);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .2s,background .2s}
+.qz-in:focus{outline:none;border-color:rgba(255,120,130,.75);background:rgba(255,255,255,.09)}
+.qz-in::placeholder{color:rgba(255,255,255,.3)}
+textarea.qz-in{resize:none;padding-right:58px}
+.qz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.qz-opts button{height:112px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:16px 18px;gap:2px;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s,background .2s,border-color .2s}
+.qz-opts button:active{transform:scale(.97)}
+.qz-opts button b{font:700 38px/1 var(--display);letter-spacing:-.03em}
+.qz-opts button span{color:var(--muted);font-size:15px;font-weight:500}
+.qz-opts button.sel{background:linear-gradient(150deg,rgba(255,77,94,.38),rgba(255,138,107,.16));border-color:rgba(255,120,130,.8)}
+.qz-opts button.sel span{color:#fff}
+.qz-sum{display:flex;flex-direction:column;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.qz-sum button{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px;text-align:left;border-top:1px solid rgba(255,255,255,.08)}
+.qz-sum button:first-child{border-top:0}
+.qz-sum span{color:var(--muted);font-size:14px;flex:none}
+.qz-sum b{font-weight:600;font-size:16px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qz-foot{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:6px}
+.qz-foot .btn.primary{height:58px;font-size:17px;box-shadow:0 10px 30px rgba(255,255,255,.12)}
+.qz-skip{color:var(--muted);font-size:15px;font-weight:500;padding:12px}
+.qz .busy{margin-top:16px}
+.top .brand{display:flex;align-items:center;gap:12px;margin-top:6px}
+.top .brand img{width:44px;height:44px;border-radius:13px;box-shadow:0 6px 22px rgba(255,77,94,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
+.top .brand h1{margin:0}
+.top .iconbtn{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1)}
+.slide.add{background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.slide.add .plus{background:linear-gradient(150deg,#ff4d5e,#ff8a6b);color:#fff;box-shadow:0 10px 30px rgba(255,77,94,.4)}
 </style>
 </head>
 <body>
@@ -533,21 +578,39 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 </div></dialog>
 
 <!-- Plan a channel with Claude -->
-<dialog id="dlgPlan"><form class="sheet" id="formPlan">
-  <div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2 id="plTitle">New channel</h2><button type="button" class="iconbtn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p class="small">Say what you're trying to grow. Claude plans who it's for, the tone, the themes and every video.</p>
-  <div class="field"><label class="lbl" for="plPrompt">What are you trying to grow?</label>
-    <div class="ta-wrap"><textarea id="plPrompt" rows="4" placeholder="Grow my med spa marketing brand, a month of content, 2 a day"></textarea>
-    <button type="button" class="mic hide" id="plMic" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
-  </div>
-  <div class="ex" id="plEx"></div>
-  <p class="note hide" id="plWarn">This replaces the current plan and deletes its shot lists and kept takes.</p>
-  <p class="small hide" id="plNoKey">No Claude API key is set, so Dailies will hand you a request to paste into the Claude app. Add a key in Settings to skip that.</p>
+<dialog id="dlgPlan" class="glass"><form class="sheet qz" id="formPlan" novalidate>
+  <div class="qz-top"><button type="button" class="qz-back" id="qzBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="qz-bar" id="qzBar"></div><button type="button" class="qz-back" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <h2 class="hide" id="plTitle">New channel</h2>
+  <section class="qz-step" data-step="name">
+    <span class="qz-k">New channel</span><h3>What should we call it?</h3>
+    <input class="qz-in" id="qzName" maxlength="40" placeholder="BlueWater" autocomplete="off" enterkeyhint="next">
+  </section>
+  <section class="qz-step" data-step="goal">
+    <span class="qz-k" id="qzGoalK">Step 2</span><h3>What are you trying to grow?</h3>
+    <div class="ta-wrap"><textarea class="qz-in" id="qzGoal" rows="3" maxlength="300" placeholder="My med spa's Instagram and TikTok"></textarea><button type="button" class="mic hide" id="plMic" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
+  </section>
+  <section class="qz-step" data-step="pace">
+    <span class="qz-k">Step 3</span><h3>How often will you post?</h3>
+    <div class="qz-opts" data-q="pace"><button type="button" data-v="1 video a day"><b>1</b><span>a day</span></button><button type="button" data-v="2 videos a day"><b>2</b><span>a day</span></button><button type="button" data-v="3 videos a day"><b>3</b><span>a day</span></button><button type="button" data-v="5 videos a day, the same body with 5 different hooks"><b>5</b><span>hooks a day</span></button></div>
+  </section>
+  <section class="qz-step" data-step="len">
+    <span class="qz-k">Step 4</span><h3>How far ahead should we plan?</h3>
+    <div class="qz-opts" data-q="len"><button type="button" data-v="1 week"><b>1</b><span>week</span></button><button type="button" data-v="2 weeks"><b>2</b><span>weeks</span></button><button type="button" data-v="30 days"><b>30</b><span>days</span></button></div>
+  </section>
+  <section class="qz-step" data-step="go">
+    <span class="qz-k">Ready</span><h3 id="qzSumT">Your channel</h3>
+    <div class="qz-sum" id="qzSum"></div>
+    <p class="note hide" id="plWarn">This replaces the current plan, its shot lists and kept takes.</p>
+  </section>
+  <textarea id="plPrompt" class="hide" aria-hidden="true" tabindex="-1"></textarea>
+  <div class="hide" id="plEx"></div><div class="hide" id="plReady"></div><p class="hide" id="plNoKey"></p>
   <p class="err" id="plErr" role="alert"></p>
   <div class="busy hide" id="plBusy" role="status"><span class="spin" aria-hidden="true"></span><span id="plBusyT">Planning…</span></div>
-  <button class="btn primary wide" type="submit" id="plGo">Plan it with Claude</button>
-  <div class="ready hide" id="plReady"></div>
-  <button class="btn ghost wide" type="button" id="plLog">Make a log-only channel instead</button>
+  <div class="qz-foot">
+    <button class="btn primary wide" type="button" id="qzNext">Continue</button>
+    <button class="btn primary wide hide" type="submit" id="plGo">Plan my videos</button>
+    <button class="qz-skip hide" type="button" id="plLog">Skip planning, just log videos</button>
+  </div>
 </form></dialog>
 
 <!-- Ask Claude through the Claude app (no API key) -->
@@ -765,7 +828,7 @@ function renderHome() {
   const dots = [...state.channels, null].map((c, i) => `<button type="button" data-dot="${i}" aria-label="${c ? esc(c.name) : 'New channel'}"><i></i></button>`).join('');
 
   app.innerHTML = `
-    <header class="top"><div><div class="when">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][today.getDay()]}, ${MONTHS[today.getMonth()]} ${today.getDate()}</div><h1>Dailies</h1></div><button class="iconbtn" id="btnSettings" aria-label="Storage and setup">${I.gear}</button></header>
+    <header class="top"><div><div class="when">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][today.getDay()]}, ${MONTHS[today.getMonth()]} ${today.getDate()}</div><div class="brand"><img src="icon-180.png" alt=""><h1>Dailies</h1></div></div><button class="iconbtn" id="btnSettings" aria-label="Storage and setup">${I.gear}</button></header>
     <section class="today" aria-label="Today">
       <div class="ring${missing.length ? ' todo' : ''}"><svg viewBox="0 0 68 68"><circle class="track" cx="34" cy="34" r="29"/><circle class="bar" cx="34" cy="34" r="29" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}"/></svg><b>${logged}<small>/${total}</small></b></div>
       <div class="today-txt"><strong>${head}</strong><span>${sub}</span></div>
@@ -1348,24 +1411,68 @@ Write its shot list.`;
 /* --- planning a channel --- */
 let planFor = null, planAbort = null, planBusy = false;
 const PLAN_EXAMPLES = ["I'm a UGC creator for Bloom Energy, make me 100 pieces", 'Grow my med spa marketing brand, a month of content, 2 a day'];
+const quiz = { steps: [], i: 0, name: '', goal: '', pace: '', len: '' };
 function openPlan(c) {
   planFor = c || null;
-  $('#plTitle').textContent = c ? `Plan ${c.name}` : 'New channel';
-  $('#plPrompt').value = c ? (c.plan && c.plan.prompt) || c.objective || '' : '';
+  Object.assign(quiz, { name: c ? c.name : '', goal: c ? (c.objective || '') : '', pace: '', len: '', i: 0 });
+  quiz.steps = c ? ['goal', 'pace', 'len', 'go'] : ['name', 'goal', 'pace', 'len', 'go'];
+  $('#qzName').value = quiz.name; $('#qzGoal').value = quiz.goal;
+  document.querySelectorAll('.qz-opts button').forEach(b => b.classList.remove('sel'));
   $('#plWarn').classList.toggle('hide', !(c && c.plan));
-  $('#plLog').classList.toggle('hide', !!c);
-  $('#plEx').innerHTML = PLAN_EXAMPLES.map(x => `<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('');
-  $('#plNoKey').classList.toggle('hide', !!state.apiKey);
+  $('#plLog').textContent = 'Skip planning, just log videos'; $('#plLog').classList.toggle('hide', !!c);
   setPlanBusy(false); $('#plErr').textContent = '';
-  $('#dlgPlan').showModal(); showReady();
+  $('#dlgPlan').showModal(); qzShow();
 }
+function qzShow() {
+  const id = quiz.steps[quiz.i], last = id === 'go';
+  document.querySelectorAll('.qz-step').forEach(x => x.classList.toggle('on', x.dataset.step === id));
+  $('#qzBar').innerHTML = quiz.steps.map((_, k) => `<i class="${k <= quiz.i ? 'on' : ''}"></i>`).join('');
+  $('#qzBack').classList.toggle('off', quiz.i === 0);
+  $('#qzGoalK').textContent = planFor ? 'Replan ' + planFor.name : 'Step 2';
+  const opt = id === 'pace' || id === 'len';
+  $('#qzNext').classList.toggle('hide', last || opt);
+  $('#plGo').classList.toggle('hide', !last);
+  $('#plLog').classList.toggle('hide', !last || !!planFor);
+  $('#plErr').textContent = '';
+  if (last) {
+    $('#qzSumT').textContent = quiz.name || 'Your channel';
+    const rows = [['goal', 'Goal', quiz.goal], ['pace', 'Posting', quiz.pace.replace(/, the same.*/, ' (hooks)')], ['len', 'Plan', quiz.len]];
+    $('#qzSum').innerHTML = rows.map(([k, l, v]) => `<button type="button" data-jump-q="${k}"><span>${l}</span><b>${esc(v)}</b></button>`).join('');
+    $('#plPrompt').value = `${quiz.goal}. Post ${quiz.pace}. Plan ${quiz.len} of content.`;
+  }
+  const inp = id === 'name' ? $('#qzName') : id === 'goal' ? $('#qzGoal') : null;
+  if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 320);
+}
+function qzNext() {
+  const id = quiz.steps[quiz.i];
+  if (id === 'name') { quiz.name = $('#qzName').value.trim(); if (!quiz.name) return $('#plErr').textContent = 'Give it a name.'; }
+  if (id === 'goal') { quiz.goal = $('#qzGoal').value.trim(); if (!quiz.goal) return $('#plErr').textContent = 'Add a few words about the goal.'; stopListening(); }
+  if (quiz.i < quiz.steps.length - 1) { quiz.i++; qzShow(); }
+}
+$('#qzNext').addEventListener('click', qzNext);
+$('#qzName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); qzNext(); } });
+$('#qzBack').addEventListener('click', () => { if (planBusy || quiz.i === 0) return; quiz.i--; qzShow(); });
+$('#formPlan').addEventListener('click', ev => {
+  const b = ev.target.closest('.qz-opts button');
+  if (b && !planBusy) {
+    const box = b.parentElement; box.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+    quiz[box.dataset.q] = b.dataset.v; setTimeout(() => { quiz.i++; qzShow(); }, 220); return;
+  }
+  const j = ev.target.closest('[data-jump-q]');
+  if (j && !planBusy) { quiz.i = quiz.steps.indexOf(j.dataset.jumpQ); qzShow(); }
+});
 function setPlanBusy(on, text) {
   planBusy = on;
   $('#plBusy').classList.toggle('hide', !on); if (text) $('#plBusyT').textContent = text;
-  $('#plGo').disabled = on; $('#plPrompt').readOnly = on;
+  $('#plGo').disabled = on; $('#plPrompt').readOnly = on; $('#plLog').classList.toggle('hide', on || !!planFor || quiz.steps[quiz.i] !== 'go');
+  if (on) $('#plGo').textContent = 'Planning…'; else $('#plGo').textContent = 'Plan my videos';
 }
-$('#plEx').addEventListener('click', ev => { const b = ev.target.closest('[data-ex]'); if (b) { $('#plPrompt').value = b.dataset.ex; $('#plPrompt').focus(); } });
-$('#plLog').addEventListener('click', () => { $('#dlgPlan').close(); openChannel(null); });
+$('#plLog').addEventListener('click', async () => {
+  const used = state.channels.map(x => x.color);
+  const c = { id: uid(), createdAt: Date.now(), name: quiz.name || 'New channel', objective: quiz.goal, color: COLORS.find(x => !used.includes(x)) || COLORS[state.channels.length % COLORS.length] };
+  state.channels.push(c); await store.put('channels', c.id, c);
+  $('#dlgPlan').close(); location.hash = '#c-' + c.id; toast('Channel created');
+});
 $('#dlgPlan').addEventListener('close', () => { if (planAbort) planAbort.abort(); planAbort = null; stopListening(); });
 async function deletePlanData(c) {
   if (!c.plan) return;
@@ -1395,7 +1502,7 @@ async function applyPlan(r, scripts, readyMade) {
 }
 let readyList = null;
 async function showReady() {
-  const box = $('#plReady');
+  const box = $('#plReady'); box.classList.add('hide'); return;
   try {
     try { const res = await fetch('plans/index.json', { cache: 'no-cache' }); if (res.ok) readyList = await res.json(); } catch (e) {}
     if (!readyList || !readyList.length) throw 0;
@@ -1426,7 +1533,7 @@ $('#formPlan').addEventListener('submit', async ev => {
     const r = await askClaude({ system: PLAN_SYS, prompt: planPrompt(text, planFor), tool: PLAN_TOOL, maxTokens: 32000, signal: planAbort.signal,
       normalize: o => normPlan(o, text),
       onProgress: j => { const n = (j.match(/"hook"/g) || []).length; setPlanBusy(true, n ? `Planning… ${n} video${n > 1 ? 's' : ''} so far` : 'Planning the audience, tone and themes…'); } });
-    planAbort = null; await applyPlan(r);
+    planAbort = null; if (quiz.name && !planFor) r.name = quiz.name; await applyPlan(r);
   } catch (e) {
     setPlanBusy(false); planAbort = null;
     if (e.name !== 'AbortError') $('#plErr').textContent = e.message;
@@ -1441,7 +1548,7 @@ if (SR) $('#plMic').classList.remove('hide');
 $('#plMic').addEventListener('click', () => {
   if (listening) return stopListening();
   try {
-    const r = new SR(), ta = $('#plPrompt'), before = ta.value.trim();
+    const r = new SR(), ta = $('#qzGoal'), before = ta.value.trim();
     r.lang = navigator.language || 'en-US'; r.interimResults = true; r.continuous = true;
     r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; ta.value = (before ? before + ' ' : '') + t.trim(); };
     r.onend = () => { listening = null; $('#plMic').classList.remove('on'); };
