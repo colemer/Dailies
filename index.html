@@ -237,8 +237,34 @@ video,.shot{width:100%;max-height:48vh;background:#000;border-radius:22px;displa
 /* in-app camera */
 dialog.rec{max-width:none;width:100%;height:100%;max-height:100%;margin:0;border-radius:0;background:#000;overflow:hidden;animation:none}
 .rec-wrap{position:relative;width:100%;height:100%}
-#recVideo{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
-#recVideo.mirror{transform:scaleX(-1)}
+/* The stage is exactly the 9:16 frame that gets recorded. The guides on it follow the posting layout:
+   keep-clear bands top and bottom and behind the app buttons, a safe zone, the eyeline at 40%,
+   and the text hook, caption and image zones the editor uses. */
+.stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh * 9 / 16));aspect-ratio:9/16;overflow:hidden;background:#000}
+.stage video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
+.guides{position:absolute;inset:0;pointer-events:none;z-index:1;transition:opacity .3s ease}
+.guides i{position:absolute;display:block}
+.guides b{position:absolute;font:700 10px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.g-no{left:0;right:0;background:rgba(170,25,45,.32)}
+.g-top{top:0;height:14%}
+.g-bot{top:85.3%;bottom:0}
+.g-no b{right:10px;bottom:8px;color:rgba(255,255,255,.75)}
+.g-bot b{top:8px;bottom:auto}
+.g-right{left:93%;right:0;top:40.5%;bottom:14.7%}
+.g-safe{left:16%;right:8%;top:14.3%;bottom:18%;border:2px solid rgba(90,225,120,.8);border-radius:14px}
+.g-eye{left:16%;right:8%;top:40%;border-top:2.5px dashed #5fe07a;display:none!important}
+.g-eye b{left:50%;transform:translate(-50%,-50%);top:0;background:#5fe07a;color:#0a2a12;padding:4px 8px;border-radius:999px}
+.guides.eye .g-eye{display:block!important}
+.g-zone{border:1.5px dashed rgba(255,205,80,.85);border-radius:10px;display:none!important}
+.g-zone b{left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(255,215,110,.95)}
+.z-hook{left:20.5%;right:12%;top:17%;height:7%}
+.z-cap{left:29%;right:12.5%;top:58%;height:7%}
+.z-img1{left:24%;right:11%;top:15.3%;height:16.8%}
+.z-img2{left:21%;right:12.5%;top:67%;height:13.5%}
+.guides.hook .z-hook,.guides.cap .z-cap,.guides.img .z-img1,.guides.img .z-img2{display:block!important}
+.guides.img .z-img1 b{top:auto;bottom:6px;transform:translateX(-50%)}
+.rec.live .guides,.shoot[data-phase="rec"] .guides{opacity:.3}
+.stage video.mirror{transform:scaleX(-1)}
 .rec-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 16px 30px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
 .rec-top .iconbtn{background:rgba(0,0,0,.45);border:0}
 .rec-sp{width:44px}
@@ -391,8 +417,6 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 .cut li.pr .take{border:1.5px dashed rgba(255,255,255,.22)}
 .keyrow{display:flex;gap:8px}
 .keyrow input{flex:1;min-width:0}
-#shVideo{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
-#shVideo.mirror{transform:scaleX(-1)}
 
 /* guided recorder */
 .shoot .sh-top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 18px;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.5) 70%,transparent);display:flex;flex-direction:column;gap:10px;z-index:2}
@@ -412,16 +436,6 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 .sh-prompter span.now{color:rgba(255,255,255,.75);text-decoration:underline;text-decoration-color:var(--rec);text-underline-offset:5px;text-decoration-thickness:3px}
 .sh-prompter em{font:500 16px/1.4 var(--body);font-style:normal;color:rgba(255,255,255,.8)}
 .shoot[data-phase="idle"] .sh-prompter{color:rgba(255,255,255,.85)}
-.sh-frame{position:absolute;border:2.5px dashed rgba(255,255,255,.7);border-radius:28px;pointer-events:none;z-index:1;transition:all .3s ease}
-.sh-frame span{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font:600 12px/1 var(--body);color:rgba(255,255,255,.8);background:rgba(0,0,0,.45);padding:5px 9px;border-radius:999px;white-space:nowrap}
-.sh-frame.f-face{left:22%;right:22%;top:30%;bottom:34%;border-radius:50%}
-.sh-frame.f-chest{left:14%;right:14%;top:28%;bottom:24%;border-radius:46% 46% 24px 24px}
-.sh-frame.f-waist{left:9%;right:9%;top:26%;bottom:20%}
-.sh-frame.f-wide{left:5%;right:5%;top:24%;bottom:18%}
-.sh-frame.f-product{left:22%;right:22%;top:38%;bottom:30%}
-.sh-frame.f-hands{left:16%;right:16%;top:40%;bottom:26%}
-.sh-frame.f-screen{left:18%;right:18%;top:32%;bottom:26%;border-radius:18px}
-.shoot[data-phase="rec"] .sh-frame{opacity:.35}
 .sh-count{position:absolute;inset:0;display:grid;place-items:center;font:700 140px/1 var(--display);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5);pointer-events:none;z-index:3}
 .sh-count:empty{display:none}
 .sh-dir{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 136px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;z-index:2}
@@ -497,7 +511,12 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 
 <!-- In-app camera -->
 <dialog id="dlgRec" class="rec"><div class="rec-wrap">
-  <video id="recVideo" playsinline muted autoplay></video>
+  <div class="stage"><video id="recVideo" playsinline muted autoplay></video>
+  <div class="guides eye" id="recGuides" aria-hidden="true">
+    <i class="g-no g-top"><b>Keep clear</b></i><i class="g-no g-bot"><b>Keep clear</b></i><i class="g-no g-right"></i>
+    <i class="g-safe"></i><i class="g-eye"><b>Eyes here</b></i>
+    <i class="g-zone z-img1"><b>Images</b></i><i class="g-zone z-hook"><b>Text hook</b></i><i class="g-zone z-cap"><b>Captions</b></i><i class="g-zone z-img2"><b>Images</b></i>
+  </div></div>
   <div class="rec-top">
     <button type="button" class="iconbtn" id="recClose" aria-label="Close camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="rec-info"><b id="recFor"></b><span id="recTime">0:00 / 10:00</span></div>
@@ -544,8 +563,12 @@ textarea.req{background:var(--bg);border:1px solid var(--line);border-radius:16p
 
 <!-- Guided recorder -->
 <dialog id="dlgShoot" class="rec shoot" data-phase="idle"><div class="rec-wrap">
-  <video id="shVideo" playsinline muted autoplay></video>
-  <div class="sh-frame" id="shFrame" aria-hidden="true"><span id="shFrameL"></span></div>
+  <div class="stage"><video id="shVideo" playsinline muted autoplay></video>
+  <div class="guides" id="shGuides" aria-hidden="true">
+    <i class="g-no g-top"><b>Keep clear</b></i><i class="g-no g-bot"><b>Keep clear</b></i><i class="g-no g-right"></i>
+    <i class="g-safe"></i><i class="g-eye"><b>Eyes here</b></i>
+    <i class="g-zone z-img1"><b>Images</b></i><i class="g-zone z-hook"><b>Text hook</b></i><i class="g-zone z-cap"><b>Captions</b></i><i class="g-zone z-img2"><b>Images</b></i>
+  </div></div>
   <div class="sh-top">
     <div class="sh-bar" id="shBar" role="group" aria-label="Shots"></div>
     <div class="sh-row">
@@ -1724,8 +1747,7 @@ function shUI() {
   $('#shBar').innerHTML = sh.shots.map((x, j) => `<button type="button" data-seg="${j}" class="${takeFor(sh.v.id, x.id) ? 'kept' : ''}${j === sh.i ? ' cur' : ''}" aria-label="Shot ${j + 1}${takeFor(sh.v.id, x.id) ? ', kept' : ''}"></button>`).join('');
   $('#shTitle').textContent = `Shot ${sh.i + 1} of ${sh.shots.length}`;
   $('#shSub').textContent = shot.hook ? `Hook ${ABC(shot.hook)} of ${sh.shots.filter(x => x.hook).length} · ${shot.camera === 'back' ? 'Back' : 'Front'} camera` : `${shot.group} · ${shot.camera === 'back' ? 'Back' : 'Front'} camera`;
-  $('#shFrame').className = 'sh-frame f-' + shot.frame;
-  $('#shFrameL').textContent = FRAMES[shot.frame];
+  $('#shGuides').className = 'guides' + (shot.camera === 'front' ? ' eye' : '') + (shot.role === 'hook' ? ' hook' : '') + (shot.lines ? ' cap' : '') + (shot.role === 'intro' ? ' img' : '');
   $('#shDir').innerHTML = `<b>${esc(shot.direction)}</b>${shot.tip ? `<span>${esc(shot.tip)}</span>` : ''}`;
   $('#shGo').setAttribute('aria-label', ph === 'rec' ? 'Stop recording' : ph === 'count' ? 'Cancel countdown' : 'Start the countdown');
 }
